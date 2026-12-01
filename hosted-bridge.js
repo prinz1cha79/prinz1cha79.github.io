@@ -52,7 +52,7 @@
     if (downloadButton.disabled) return;
     downloadButton.disabled = true; downloadState.textContent = " 설치 파일을 확인하고 있습니다…";
     const names = ["part01", "part02", "part03", "part04"];
-    const expectedSizes = [16777216, 16777216, 16777216, 14919592];
+    const expectedSizes = [16777216, 16777216, 16777216, 14899990];
     try {
       const buffers = [];
       for (let index = 0; index < names.length; index += 1) {
@@ -65,7 +65,7 @@
       }
       const blob = new Blob(buffers, {type:"application/vnd.microsoft.portable-executable"});
       const digest = hex(new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer())));
-      if (digest !== "20e8e5885d122f665c0cc8d2ec119979e6292327bd34ce0d0df37314f842c8c4") throw new Error("설치 파일 검증에 실패했습니다.");
+      if (digest !== "d2c768d2dcf34c12a4339e188ba04d3db14d69f0cc3091ce8aa144f641ed3903") throw new Error("설치 파일 검증에 실패했습니다.");
       installerUrl = URL.createObjectURL(blob); saveLink.href = installerUrl; saveLink.hidden = false; downloadButton.hidden = true;
       downloadState.textContent = " 준비가 끝났습니다. ‘설치 파일 저장하기’를 눌러 주세요.";
       clearTimeout(installerUrlTimer); installerUrlTimer = setTimeout(() => {
@@ -115,7 +115,7 @@
     restartButton.hidden = available || !token;
     recheckButton.hidden = available || !token;
     headerRetry.hidden = available || !token;
-    document.querySelector("#privacy-status-text").textContent = available ? "같은 PC의 로컬 AI에 연결됨" : (token ? "로컬 AI 연결 끊김" : "PC 승인 대기");
+    document.querySelector("#privacy-status-text").textContent = available ? "로컬 AI에 연결됨" : (token ? "로컬 AI 연결 끊김" : "PC 승인 대기");
     if (message) status.textContent = message;
     else if (available) status.textContent = "로컬 AI 연결됨 · 같은 PC에서 처리·저장 · 승인 취소 전까지 유지";
     else if (token) status.textContent = "승인은 유지되어 있습니다. PC 앱을 자동으로 다시 확인하고 있습니다.";

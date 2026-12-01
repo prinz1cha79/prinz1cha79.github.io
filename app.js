@@ -3606,7 +3606,7 @@ async function applyMode() {
     if (recordTab) recordTab.textContent = "생기부 점검";
     $("#record h1").textContent = "생기부 활동 자기점검";
     $("#record .record-lead").textContent = "생활기록부 파일을 올리지 않고 자신의 활동 기록을 보며 직접 표시합니다. 결과는 평가 점수가 아닙니다.";
-    $("#privacy-status-text").textContent = hostedAppReady ? "같은 PC의 로컬 AI에 연결됨" : "로컬 AI 연결 확인 중";
+    $("#privacy-status-text").textContent = hostedAppReady ? "로컬 AI에 연결됨" : "로컬 AI 연결 확인 중";
     $("#privacy-detail").textContent = "화면만 웹에서 받습니다. 상담·설문은 같은 PC의 로컬 앱에서 처리·저장하며 Vercel이나 외부 AI로 보내지 않습니다. 개인 식별 정보는 입력하지 마세요.";
     $("#survey-privacy").textContent = "같은 PC의 로컬 앱에 저장";
     $("#tool-panel-footnote").textContent = "이 웹 연결에서는 별도 도구를 열 수 없습니다";
