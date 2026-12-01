@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f9fc; color: #23314b; font: 1rem/1.55 system-ui, sans-serif; }
+main { width: min(100% - 1.25rem, 53rem); margin: 1rem auto; }
+h1 { margin: .4rem 0; font-size: 1.25rem; }
+p { margin: .55rem 0; }
+button { font: inherit; color: white; background: #2751b8; padding: .55rem .85rem; border: 0; border-radius: .55rem; }
+button:disabled { opacity: .55; }
+iframe { width: 100%; height: min(85dvh, 860px); min-height: 34rem; display: block; border: 1px solid #dbe1ed; border-radius: .7rem; }

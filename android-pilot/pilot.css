@@ -1,0 +1,11 @@
+body { margin: 0; min-height: 100dvh; background: #f7f9fc; }
+.pilot-header { background: #162032; color: #fff; padding: .8rem 1.25rem; font-weight: 700; }
+.pilot-header span { margin-inline-start: .5rem; font-weight: 400; color: #d0d9e9; }
+.pilot-main { width: min(100% - 2rem, 44rem); margin: 1.5rem auto; color: #253044; }
+.pilot-main h1 { font-size: 1.2rem; }
+.pilot-main p { font-size: .875rem; line-height: 1.6; }
+.pilot-chat { display: grid; gap: .6rem; margin: 1rem 0; }
+.pilot-chat .message-row { margin: 0; max-width: 100%; }
+.pilot-chat .message-content { max-width: 100%; overflow-wrap: anywhere; }
+#pilot-start { border: 0; border-radius: .5rem; padding: .65rem 1rem; background: #2e5bc7; color: white; }
+#pilot-start:disabled { opacity: .55; }

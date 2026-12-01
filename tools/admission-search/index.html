@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>입결 검색</title>
+<style>
+:root{
+  --navy:#1F3864;--blue:#2E5BA0;--blue-light:#E3F2FD;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-400:#9ca3af;--gray-600:#4b5563;--gray-800:#1f2937;
+  --green:#1a7a3a;--red:#cc3300;--amber:#b8860b;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;
+  background:var(--gray-50);color:var(--gray-800);min-height:100vh;font-size:14px}
+.header{background:var(--navy);color:#fff;padding:0 24px;height:56px;
+  display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.header h1{font-size:16px;font-weight:700;letter-spacing:-0.3px}
+.header a{margin-left:auto;color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px}
+.header a:hover{color:#fff}
+.main{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--gray-200);margin-bottom:20px}
+.tab{padding:12px 20px;font-size:14px;font-weight:600;color:var(--gray-600);
+  background:transparent;border:none;cursor:pointer;border-bottom:3px solid transparent;
+  margin-bottom:-2px;font-family:inherit}
+.tab.active{color:var(--navy);border-bottom-color:var(--blue)}
+.tab:hover:not(.active){color:var(--blue)}
+.adm-norm-display{font-weight:600;color:var(--navy);font-size:13px;line-height:1.3}
+.adm-norm-detail{font-size:11px;color:var(--gray-600);margin-top:2px;line-height:1.2}
+.pane{display:none}.pane.active{display:block}
+
+.card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);
+  padding:20px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.row:last-child{margin-bottom:0}
+.label{font-size:13px;color:var(--gray-600);font-weight:500;min-width:68px}
+.btn-group{display:flex;gap:4px;flex-wrap:wrap}
+.btn-group button{padding:7px 14px;background:#fff;border:1px solid var(--gray-200);
+  border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--gray-800);
+  transition:all .15s}
+.btn-group button:hover{background:var(--blue-light)}
+.btn-group button.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+input[type=number],input[type=text],select{padding:7px 12px;border:1px solid var(--gray-200);
+  border-radius:8px;font-size:13px;font-family:inherit;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+input[type=number]{width:80px}
+input[type=text]{width:160px}
+.search-btn{padding:9px 24px;background:var(--blue);color:#fff;border:none;border-radius:8px;
+  font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.search-btn:hover{background:var(--navy)}
+
+.grade-wrap{display:flex;align-items:center;gap:10px}
+.grade-wrap .conv{font-size:12px;color:var(--gray-400)}
+
+.result-section{margin-bottom:20px}
+.result-section h3{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.verdict-bar{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;color:#fff}
+.v-적정{background:var(--green)}.v-소신{background:var(--amber)}
+.v-안정{background:var(--blue)}.v-상향{background:var(--red)}
+.result-row{background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;
+  margin-bottom:6px;display:grid;grid-template-columns:60px 1fr 1fr 80px 70px 90px;gap:10px;align-items:center;
+  font-size:12.5px;cursor:pointer;transition:all .15s}
+.result-row:hover{border-color:var(--blue);background:var(--blue-light)}
+.result-row .univ{font-weight:600;color:var(--navy)}
+.result-row .dept{color:var(--gray-600)}
+.result-row .cut{text-align:right;font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--gray-400);padding:30px;font-size:13px}
+
+.chance-inline{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;color:#fff}
+
+/* ── 4개년 입결 탭 CSS ── */
+.search-tab-wrap{display:flex;gap:6px}
+.stab-sm{padding:5px 14px;border:1px solid #ddd;border-radius:6px;
+  cursor:pointer;background:white;font-size:12px;
+  font-family:inherit;transition:all .15s}
+.stab-sm.active{background:var(--blue);color:white;border-color:var(--blue)}
+
+.search-box-wrap{position:relative;margin-bottom:14px}
+.search-box-wrap input{
+  width:100%;padding:12px 16px;font-size:15px;
+  border:2px solid #ddd;border-radius:10px;
+  outline:none;transition:border .15s;font-family:inherit}
+.search-box-wrap input:focus{border-color:var(--blue)}
+.search-dropdown{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;
+  z-index:300;background:white;
+  border:1px solid #ddd;border-radius:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,.12);
+  max-height:300px;overflow-y:auto}
+.dd-item{display:flex;justify-content:space-between;
+  align-items:center;padding:10px 16px;
+  cursor:pointer;font-size:14px;border-bottom:1px solid #f5f5f5}
+.dd-item:hover{background:#f5f7fb}
+.dd-item:last-child{border-bottom:none}
+.dd-name{font-weight:500}
+.dd-cnt{font-size:12px;color:#888}
+
+.region-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.region-btn{padding:5px 12px;border:1px solid #ddd;
+  border-radius:16px;cursor:pointer;
+  font-size:13px;background:white;font-family:inherit;transition:all .15s}
+.region-btn.active{background:var(--blue);color:white;border-color:var(--blue)}
+
+.step-section{
+  margin-bottom:16px;padding:16px 20px;
+  background:white;border-radius:12px;
+  border:1px solid #e8ecf0;
+  box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.step-header{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px solid #f0f0f0}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;background:var(--blue);color:white;
+  border-radius:50%;font-size:13px;font-weight:600;flex-shrink:0}
+.step-title{font-size:15px;font-weight:600;color:var(--navy)}
+.step-hint{font-size:12px;color:#888}
+
+.tag{
+  display:inline-block;padding:6px 14px;
+  border:1px solid #ddd;border-radius:20px;
+  cursor:pointer;font-size:13px;background:white;
+  margin:4px;transition:all .1s}
+.tag:hover{border-color:var(--blue);color:var(--blue)}
+.tag.active{background:var(--blue);color:white;border-color:var(--blue)}
+
+.chosung-bar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.csb{
+  padding:4px 8px;border:1px solid #ddd;
+  border-radius:6px;cursor:pointer;
+  font-size:12px;background:white;font-family:inherit;transition:all .15s}
+.csb.active{background:var(--blue);color:white;border-color:var(--blue)}
+.csb-disabled{opacity:0.3;cursor:default}
+
+.grp-badge{
+  display:inline-block;padding:3px 10px;border-radius:4px;
+  font-size:12px;font-weight:600;color:white;
+  background:var(--blue);margin-right:6px;vertical-align:middle}
+
+.result-controls{
+  display:flex;align-items:center;gap:20px;
+  padding:12px 0;flex-wrap:wrap;
+  border-bottom:1px solid #f0f0f0;margin-bottom:12px}
+.toggle-label{
+  display:flex;align-items:center;gap:8px;
+  cursor:pointer;font-size:13px}
+.toggle-track{
+  width:44px;height:24px;background:#ddd;
+  border-radius:12px;position:relative;
+  transition:.3s;flex-shrink:0}
+input[type=checkbox]:checked + .toggle-track{background:var(--blue)}
+.toggle-track::after{
+  content:'';position:absolute;
+  width:20px;height:20px;background:white;
+  border-radius:50%;top:2px;left:2px;transition:.3s}
+input[type=checkbox]:checked + .toggle-track::after{left:22px}
+.my-grade-wrap{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gsb{
+  padding:5px 12px;border:1px solid #ddd;
+  border-radius:6px;cursor:pointer;
+  background:white;font-size:13px;font-family:inherit;transition:all .15s}
+.gsb.active{background:var(--blue);color:white;border-color:var(--blue)}
+
+table.cutoff-table{width:100%;border-collapse:collapse;font-size:13px}
+table.cutoff-table th{
+  background:var(--blue);color:white;
+  padding:10px 12px;text-align:center;white-space:nowrap}
+.rl-th{text-align:left!important}
+table.cutoff-table td{
+  padding:8px 12px;border-bottom:1px solid #f0f0f0;
+  text-align:center}
+.rl{text-align:left;font-weight:500;color:#444;white-space:nowrap}
+.nd{color:#bbb;font-size:12px}
+.g5b{
+  display:inline-block;background:var(--blue-light);color:#1565C0;
+  font-size:11px;padding:1px 6px;border-radius:4px;margin-top:2px}
+.cr{background:#f0f7ff}
+.verdict{
+  display:inline-block;padding:2px 8px;
+  border-radius:10px;font-size:12px;font-weight:600}
+
+/* (제거됨: 학교 특정 자료) */
+.sh-item{border:1px solid #eee;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.sh-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8f9ff;cursor:pointer;font-size:13px}
+.sh-head:hover{background:#eef3ff}
+.sh-body{display:none;padding:14px;font-size:12.5px;background:#fff;border-top:1px solid var(--gray-100)}
+.sh-body.open{display:block}
+.sh-body .sh-block{margin-bottom:10px}
+.sh-body .sh-block:last-child{margin-bottom:0}
+.sh-body b{display:block;color:var(--navy);margin-bottom:4px;font-size:12px;font-weight:700}
+.sh-body .sh-content{color:var(--gray-600);line-height:1.7;background:#fffef0;padding:10px;border-radius:6px}
+.sh-body .sh-content.plain{background:transparent;padding:0}
+
+.chance-box{background:#f8f9ff;border:2px dashed var(--blue);border-radius:8px;padding:14px;
+  margin-top:12px;display:flex;align-items:center;gap:12px;font-size:13px}
+.chance-box .label{color:var(--gray-600);min-width:auto}
+
+@media (max-width:720px){
+  .result-row{grid-template-columns:1fr}
+  .result-row>*{text-align:left!important}
+  table.cutoff-table{font-size:11px}
+  table.cutoff-table th,table.cutoff-table td{padding:6px 4px}
+}
+/* Turn 31-160d: mobile polish for chart container + extended toggle button */
+#bandChartHost{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#extendedToggleWrap{max-width:100%}
+@media (max-width:480px){
+  #extendedToggleBtn{display:block;width:100%;padding:10px 12px;font-size:14px;min-height:40px;text-align:left}
+  #bandChartHost svg{min-width:420px}
+  #extendedToggleWrap [data-ext-pill]{flex:0 0 auto}
+}
+.grade-results-table-wrap{overflow-x:auto;border:1px solid #dbe3ef;border-radius:10px;background:#fff}
+.grade-results-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+.grade-results-table th,.grade-results-table td{padding:10px 9px;border-bottom:1px solid #e8edf5;text-align:left;vertical-align:middle}
+.grade-results-table th{background:#f2f6fc;color:#263f69;white-space:nowrap}
+.grade-results-table tbody tr:hover{background:#f7faff}
+.grade-results-table td:nth-child(1),.grade-results-table td:nth-child(2),.grade-results-table td:nth-child(6),.grade-results-table td:nth-child(7){white-space:nowrap}
+.grade-selection-note{font-size:13px;color:#526785}
+</style>
+</head>
+<body>
+<header class="header">
+  <h1>📊 과거 입결 조회</h1>
+</header>
+
+<div class="main">
+  <div class="tabs">
+    <button class="tab active" data-tab="detail" onclick="switchTab('detail', this)">📋 전형별 입결</button>
+    <button class="tab" data-tab="grade" onclick="switchTab('grade', this)">🎯 9등급 내신 비교</button>
+
+  </div>
+
+  <p role="note">5↔9 등급 변환은 원문과 적용 범위 확인 전까지 제공하지 않습니다. 대학별 공식 환산과 다릅니다. 모의고사 성적으로 대학을 비교하는 기능은 이 PC용 앱에 연결되어 있지 않습니다.</p>
+  <!-- ═════════════ 탭 1: 4개년 입결 보기 ═════════════ -->
+  <div class="pane active" id="pane-detail">
+
+    <!-- 상단: 제목 + 검색탭 -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+      <h2 style="font-size:18px;font-weight:600;color:var(--navy)">4개년 입결</h2>
+      <div class="search-tab-wrap">
+        <button class="stab-sm active" onclick="setSearchMode('dept',this)">📚 학과검색</button>
+        <button class="stab-sm" onclick="setSearchMode('univ',this)">🏫 대학검색</button>
+      </div>
+    </div>
+
+    <!-- 검색창 (우측 정렬) -->
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+      <div class="search-box-wrap" style="width:340px">
+        <input id="searchInput" type="text"
+          placeholder="학과명으로 검색 (예: 컴퓨터공학과)"
+          oninput="onSearchInput(this.value)"
+          autocomplete="off"
+          onblur="setTimeout(hideDropdown,200)"
+          style="font-size:13px;padding:9px 14px">
+        <div id="searchDropdown" class="search-dropdown" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- 지역 필터 -->
+    <div id="regionFilter" class="region-bar"></div>
+
+    <!-- Step 1-A: 대학 목록 (학과 선택 후) -->
+    <div id="step-univ" class="step-section" style="display:none">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <span class="step-title">대학 선택</span>
+        <span id="step-univ-hint" class="step-hint"></span>
+      </div>
+      <div id="univTags" class="tag-cloud"></div>
+    </div>
+
+    <!-- Step 2: 학과 목록 (대학 선택 후) -->
+    <div id="step-dept" class="step-section" style="display:none">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <span class="step-title">학과 선택</span>
+        <span id="step-dept-hint" class="step-hint"></span>
+      </div>
+      <div id="deptChosung" class="chosung-bar"></div>
+      <div id="deptTags" class="tag-cloud"></div>
+    </div>
+
+    <!-- Step 3: 전형 선택 -->
+    <div id="step-type" class="step-section" style="display:none">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <span class="step-title">전형 선택</span>
+      </div>
+      <div id="admTypeTags"></div>
+    </div>
+
+    <!-- Step 4: 입결 표 -->
+    <div id="step-result" class="step-section" style="display:none">
+      <div class="step-header">
+        <span class="step-num">4</span>
+        <span id="resultTitle" class="step-title"></span>
+      </div>
+
+      <div class="result-controls">
+        <div class="my-grade-wrap">
+          <span style="font-size:13px">내 내신:</span>
+          <span>9등급제</span>
+          <input type="number" id="myGradeInput" min="1" max="9" step="0.1" placeholder="입력"
+            oninput="if(selType) loadCutoffTable()"
+            style="width:65px;padding:5px 8px;border:1px solid #ddd;border-radius:6px;font-size:14px;text-align:center">
+          <span id="convertedGrade" style="font-size:12px;color:#888"></span>
+        </div>
+      </div>
+
+      <div id="jeongsi-banner" style="display:none;background:#FFF8E1;padding:8px 12px;border-radius:6px;font-size:12px;color:#666;margin-bottom:8px;border-left:3px solid #FFC107">
+        ⓘ 정시 전형입니다. 등급컷 대신 평균백분위/환산점수가 표시됩니다.
+      </div>
+      <div style="overflow-x:auto">
+        <table class="cutoff-table">
+          <thead id="cutoffHead"></thead>
+          <tbody id="cutoffBody"></tbody>
+        </table>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════ 탭 2: 내 성적으로 학과 찾기 ═════════════ -->
+  <div class="pane" id="pane-grade">
+    <div class="card">
+      <h2>9등급 내신과 과거 입결 비교</h2>
+      <p>로컬 자료에서 70% 내신 컷이 가까운 모집단위를 찾습니다. 합격 가능성을 예측하지 않습니다.</p>
+      <div class="row">
+        <span class="label">등급제</span>
+        <div class="btn-group" id="gs-grp">
+          <button class="active" data-gs="9">9등급제 자료</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">내 내신</span>
+        <div class="grade-wrap">
+          <input type="number" id="my-grade" step="0.1" min="1" max="9" value="2.5">
+          <span id="grade-conv" class="conv"></span>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">지역</span>
+        <div class="btn-group" id="region-filter"><button class="active" data-region="">전체</button></div>
+      </div>
+      <div class="row">
+        <span class="label">전형</span>
+        <div class="btn-group" id="cat-filter">
+          <button class="active" data-cat="">전체</button>
+          <button data-cat="교과">교과</button>
+          <button data-cat="종합">종합</button>
+          <button data-cat="논술">논술</button>
+        </div>
+      </div>
+      <div class="row">
+
+        <button class="search-btn" style="margin-left:auto" onclick="runGradeSearch()">🔍 검색</button>
+      </div>
+    </div>
+    <div id="grade-results"></div>
+  </div>
+
+  <!-- ═════════════ 탭 3: 적정 대학 탐색 ═════════════ -->
+  <div class="pane" id="pane-fitSearch" hidden inert>
+    <div style="max-width:700px;margin:0 auto;">
+      <h2>📝 수시 커트라인</h2>
+      <div style="display:flex;flex-direction:column;gap:14px;background:#fff;padding:20px;border-radius:12px;border:1px solid #e5e7eb;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="width:80px;font-weight:600;font-size:13px;">학년</label>
+          <div id="fs-grade-grp" style="display:flex;gap:4px;">
+            <button class="stab-sm active" onclick="fSetGrade('g5',this)">고1·2 (5등급)</button>
+            <button class="stab-sm" onclick="fSetGrade('g9',this)">고3 (9등급)</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label id="fs-slider-label" style="width:80px;font-weight:600;font-size:13px;">5등급 내신</label>
+          <input type="range" id="fs-slider" min="1" max="5" step="0.1" value="2.0" oninput="fUpdateGrade()" style="flex:1;">
+          <span id="fs-val" style="font-weight:700;min-width:40px;">2.0</span>
+          <span id="fs-conv" style="font-size:12px;color:#888;">→ 9등급 약 3.0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="width:80px;font-weight:600;font-size:13px;">계열</label>
+          <div id="fs-track-grp" style="display:flex;gap:4px;">
+            <button class="stab-sm active" onclick="fSet('track','전체',this,'fs-track-grp')">전체</button>
+            <button class="stab-sm" onclick="fSet('track','인문',this,'fs-track-grp')">인문</button>
+            <button class="stab-sm" onclick="fSet('track','자연',this,'fs-track-grp')">자연</button>
+            <button class="stab-sm" onclick="fSet('track','예체능',this,'fs-track-grp')">예체능</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="width:80px;font-weight:600;font-size:13px;">검색 범위</label>
+          <div id="fs-range-grp" style="display:flex;gap:4px;">
+            <button class="stab-sm" onclick="fSet('range','0.1',this,'fs-range-grp')">±0.1</button>
+            <button class="stab-sm active" onclick="fSet('range','0.3',this,'fs-range-grp')">±0.3</button>
+            <button class="stab-sm" onclick="fSet('range','0.5',this,'fs-range-grp')">±0.5</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="width:80px;font-weight:600;font-size:13px;">지역</label>
+          <div id="fs-region-grp" style="display:flex;gap:4px;">
+            <button class="stab-sm active" onclick="fSet('region','전국',this,'fs-region-grp')">전국</button>
+            <button class="stab-sm" onclick="fSet('region','서울',this,'fs-region-grp')">서울</button>
+            <button class="stab-sm" onclick="fSet('region','수도권',this,'fs-region-grp')">수도권</button>
+          </div>
+        </div>
+        <div id="fs-atype-row" style="display:flex;align-items:center;gap:12px;">
+          <label style="width:80px;font-weight:600;font-size:13px;">전형</label>
+          <div id="fs-atype-grp" style="display:flex;gap:4px;">
+            <button class="stab-sm active" onclick="fSet('atype','수시',this,'fs-atype-grp')">수시</button>
+            <button id="fs-atype-jeongsi-btn" class="stab-sm" onclick="fSet('atype','정시',this,'fs-atype-grp')">정시</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="width:80px;"></label>
+          <button onclick="fRunSearch()" style="padding:10px 24px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">🔍 수시 커트라인 검색</button>
+          <span id="fs-status" style="font-size:12px;color:#888;"></span>
+        </div>
+      </div>
+      <div id="fs-results" style="margin-top:16px;"></div>
+      <!-- Turn 31-144: 대학별 가능권 차트 (수시 university-summary MVP) -->
+      <!-- Turn 31-146b: 학과·전형별 상세 토글 추가 -->
+      <div id="bandChartWrap" style="margin-top:20px;display:none;" data-track="susi">
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h3 id="bandChartHeading" style="margin:0;font-size:15px;color:#1f2937;">대학별 가능권 차트</h3>
+          <span id="bandChartSubtitle" style="font-size:11px;color:#6b7280;">검색된 학과·전형의 대학별 요약 · 50~70%컷 기준</span>
+          <button id="bandViewToggle" type="button" onclick="toggleBandView()"
+            style="margin-left:auto;padding:6px 12px;font-size:12px;background:#eef2ff;color:#1e40af;border:1px solid #c7d2fe;border-radius:6px;cursor:pointer;font-weight:600;"
+            data-view="university_summary">학과·전형별 상세 보기</button>
+        </div>
+        <!-- Turn 31-147: 수시/정시 트랙 토글 (band chart 내부) -->
+        <div id="trackTabs" style="display:flex;gap:6px;margin-bottom:8px;">
+          <button id="trackTabSusi" type="button" onclick="switchTrack('susi')" data-active="1"
+            style="padding:5px 12px;font-size:12px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">수시 (내신)</button>
+          <button id="trackTabJeongsi" type="button" onclick="switchTrack('jeongsi')"
+            style="padding:5px 12px;font-size:12px;background:#e5e7eb;color:#1f2937;border:none;border-radius:6px;cursor:pointer;font-weight:600;">정시 (백분위)</button>
+        </div>
+        <!-- 정시 입력 패널 -->
+        <div id="jeongsiInputPanel" style="display:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-bottom:8px;">
+          <div style="font-size:12px;color:#374151;margin-bottom:6px;font-weight:600;">국·수·탐 백분위 입력 (0~100)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="font-size:12px;">국어 <input id="js_k" type="number" min="0" max="100" step="0.1" value="88" style="width:60px;padding:3px;border:1px solid #d1d5db;border-radius:4px;"/></label>
+            <label style="font-size:12px;">수학 <input id="js_m" type="number" min="0" max="100" step="0.1" value="84" style="width:60px;padding:3px;border:1px solid #d1d5db;border-radius:4px;"/></label>
+            <label style="font-size:12px;">탐구1 <input id="js_i1" type="number" min="0" max="100" step="0.1" value="90" style="width:60px;padding:3px;border:1px solid #d1d5db;border-radius:4px;"/></label>
+            <label style="font-size:12px;">탐구2 <input id="js_i2" type="number" min="0" max="100" step="0.1" value="86" style="width:60px;padding:3px;border:1px solid #d1d5db;border-radius:4px;"/></label>
+            <span id="js_avg" style="font-size:12px;color:#1d4ed8;font-weight:600;">평균 -</span>
+            <button type="button" onclick="runJeongsiSearch()" style="padding:5px 12px;font-size:12px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">정시 차트 그리기</button>
+          </div>
+          <div style="font-size:11px;color:#6b7280;margin-top:4px;">국수탐 단순 평균 백분위입니다. 실제 대학별 환산점수와 반영비율은 다를 수 있습니다.</div>
+        </div>
+        <div id="bandChartHost" style="overflow-x:auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px;"></div>
+        <div id="bandCaveat" style="font-size:11px;color:#6b7280;margin-top:8px;line-height:1.5;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Hosted review keeps the screen on HTTPS while cutoff data stays on the
+// approved local PC. The parent bridge applies its origin/token allowlist.
+const nativeFetch = window.fetch.bind(window);
+window.fetch = (input, options = {}) => {
+  const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+  if (location.hostname.endsWith('.chatgpt.site') && url.origin === location.origin
+      && url.pathname.startsWith('/cutoff/') && window.parent?.JCBridge?.request) {
+    return window.parent.JCBridge.request(url.pathname + url.search, options);
+  }
+  return nativeFetch(input, options);
+};
+const API = location.origin;
+// Turn 31-144: feature flag — flip false to fully suppress band chart UI.
+const ENABLE_BAND_CHART = true;
+
+// ── Turn 31-103: admission_type normalizer (JS mirror of core/tools/admission_type_normalizer.py) ──
+// Rule priority (lower number = higher priority); raw 전형명 is ALWAYS preserved.
+const _ADM_NORM_RULES = [
+  [10, '고른기회', '고른기회·사회배려', /(고른기회|사회배려|농어촌|기회균형|특수교육|특성화고|북한이탈|다문화|재외국민)/],
+  [20, '실기실적', '실기·실적',       /(실기|실적|특기자|예체능|체육|예술|디자인|음악)/],
+  [30, '정시',     '정시(수능)',      /(정시|수능|가군|나군|다군)/],
+  [40, '논술',     '논술전형',        /(논술)/],
+  [50, '교과',     '학생부교과',       /(학교추천|지역균형|교과우수|학생부\s*교과|교과\s*전형|교과)/],
+  [60, '종합',     '학생부종합',       /(학업우수|계열적합|학생부\s*종합|종합\s*전형|네오르네상스|일반전형\s*\(\s*학종\s*\))/],
+  [70, '종합',     '학생부종합',       /(일반전형|학종)/],
+];
+function normalizeAdmType(rawName){
+  if (!rawName) return {raw:'', normalized:'기타', display:'기타', detail:''};
+  const raw = String(rawName).trim();
+  if (!raw) return {raw:'', normalized:'기타', display:'기타', detail:''};
+  for (const [, norm, disp, pat] of _ADM_NORM_RULES){
+    if (pat.test(raw)) return {raw, normalized:norm, display:disp, detail:raw};
+  }
+  return {raw, normalized:'기타', display:'기타', detail:raw};
+}
+// Render helper: large `display` line + small raw line. Tooltip = raw.
+function renderAdmTypeDual(rawName){
+  const n = normalizeAdmType(rawName);
+  if (!n.raw) return '';
+  const rawHtml = escapeHtml(n.raw);
+  const dispHtml = escapeHtml(n.display);
+  // If display == raw (mostly 기타 fallback or odd cases), render just one line.
+  if (n.display === n.raw) return `<div class="adm-norm-display">${dispHtml}</div>`;
+  return `<div class="adm-norm-display" title="${rawHtml}">${dispHtml}</div>` +
+         `<div class="adm-norm-detail">${rawHtml}</div>`;
+}
+
+const REGION_ORDER = [
+  '전체','서울','경기','인천','강원',
+  '충북','충남','대전','세종',
+  '경북','대구','경남','부산','울산',
+  '전북','광주','전남','제주','기타'
+];
+
+// ── 탭 전환 (Turn 31-100: trigger param 지원, event.target 의존 제거) ──
+function switchTab(name, triggerEl){
+  if (name === "fitSearch") return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  let btn = triggerEl || null;
+  if (!btn) {
+    btn = document.querySelector(`.tab[data-tab="${name}"]`)
+       || document.querySelector(`[data-tab="${name}"]`);
+  }
+  if (btn && btn.classList) btn.classList.add('active');
+  const pane = document.getElementById('pane-' + name);
+  if (pane) pane.classList.add('active');
+}
+
+// ═════════════════════════════════════════════════════════════════
+// 4개년 입결 탭
+// ═════════════════════════════════════════════════════════════════
+
+let searchMode = 'dept';
+let selRegion = '';
+let selDept = '';
+let selUniv = '';
+let selType = '';
+let _deptCache = {};
+let _timer = null;
+
+function setSearchMode(mode, btn){
+  searchMode = mode;
+  // Turn 31-134 Issue 5: 검색 sub-tab(.stab-sm) 의 active 토글은 같은 group 내에서만.
+  // 종전 querySelectorAll('.stab-sm') 전역 클리어는 다른 pane 의 sub-tab 상태도 같이
+  // 지워서, 사용자가 4개년 입결 탭에서 '🏫 대학검색' 을 눌렀을 때 결과 진입 후
+  // 시각적 active 표시가 일관되지 않았다.
+  const grp = btn && btn.parentElement ? btn.parentElement : document;
+  grp.querySelectorAll('.stab-sm').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchInput').placeholder =
+    mode === 'dept'
+      ? '학과명으로 검색 (예: 컴퓨터공학과)'
+      : '대학명으로 검색 (예: 고려대, 연세)';
+  document.getElementById('searchInput').value = '';
+  hideDropdown();
+  // Turn 31-134 Issue 5: '대학검색' 진입 즉시 전체 대학 목록을 노출 (이전엔
+  // 사용자가 타이핑하기 전까지 화면이 비어 있어서 '미작동' 으로 인식되었다).
+  if (mode === 'univ') {
+    try { showUnivsByRegion(selRegion || ''); } catch(_) {}
+  }
+}
+
+async function selectRegion(region, btn){
+  selRegion = region === '전체' ? '' : region;
+  document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchInput').value = '';
+  hideDropdown();
+  // step-dept, step-type, step-result 초기화 (step-univ는 showUnivsByRegion이 갱신)
+  ['step-dept','step-type','step-result'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  selDept = selUniv = selType = '';
+  await showUnivsByRegion(selRegion);
+}
+
+function resetAll(){
+  selDept = selUniv = selType = '';
+  document.getElementById('searchInput').value = '';
+  ['step-univ','step-dept','step-type','step-result'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+}
+
+function resetSteps(){
+  ['step-univ','step-dept','step-type','step-result'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  selUniv = selDept = selType = '';
+}
+
+// ── 지역별 대학 즉시 표시 ──
+async function showUnivsByRegion(region){
+  const params = region ? `?region=${encodeURIComponent(region)}` : '';
+  const res = await fetch(`${API}/cutoff/universities${params}`);
+  const data = await res.json();
+  if (!data.universities?.length){
+    document.getElementById('step-univ-hint').textContent = '해당 지역 대학 없음';
+    document.getElementById('univTags').innerHTML = '';
+    document.getElementById('step-univ').style.display = '';
+    return;
+  }
+  const label = region || '전체';
+  document.getElementById('step-univ-hint').textContent = `${label} 대학 ${data.universities.length}개`;
+  document.getElementById('univTags').innerHTML =
+    data.universities.map(u => `
+      <span class="tag" data-univ="${u.replace(/"/g,'&quot;')}">${u}</span>
+    `).join('');
+  document.getElementById('step-univ').style.display = '';
+
+  ['step-dept','step-type','step-result'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  selUniv = selDept = selType = '';
+}
+
+// ── 실시간 검색 (300ms debounce) ──
+function onSearchInput(val){
+  clearTimeout(_timer);
+  const dd = document.getElementById('searchDropdown');
+  if (!val.trim()){ dd.style.display='none'; return; }
+  _timer = setTimeout(() => doSearch(val), 300);
+}
+
+async function doSearch(val){
+  const ep = searchMode === 'dept'
+    ? `${API}/cutoff/search_dept?q=${encodeURIComponent(val)}&region=${selRegion}`
+    : `${API}/cutoff/search_univ?q=${encodeURIComponent(val)}`;
+  const res = await fetch(ep);
+  const data = await res.json();
+  renderDropdown(data.results);
+}
+
+function renderDropdown(items){
+  const dd = document.getElementById('searchDropdown');
+  if (!items.length){ dd.style.display='none'; return; }
+  dd.style.display = '';
+  dd.innerHTML = items.map(item => `
+    <div class="dd-item" onclick="${
+      searchMode==='dept'
+        ? `pickDept('${item.name.replace(/'/g,"\\'")}')`
+        : `pickUniv('${item.name.replace(/'/g,"\\'")}')`
+    }">
+      <span class="dd-name">${item.name}</span>
+      <span class="dd-cnt">${item.count}개 ${searchMode==='dept'?'대학':'학과'}</span>
+    </div>`).join('');
+}
+
+function hideDropdown(){
+  document.getElementById('searchDropdown').style.display='none';
+}
+
+// ── 학과 선택 → 대학 목록 ──
+async function pickDept(dept){
+  selDept = dept;
+  hideDropdown();
+  resetSteps();
+
+  const res = await fetch(`${API}/cutoff/univs_by_dept?dept=${encodeURIComponent(dept)}&region=${selRegion}`);
+  const data = await res.json();
+
+  document.getElementById('step-univ-hint').textContent =
+    `"${dept}" 학과가 있는 대학 ${data.universities.length}개`;
+  document.getElementById('univTags').innerHTML =
+    data.universities.map(u => `
+      <span class="tag" data-univ="${u.replace(/"/g,'&quot;')}">${u}</span>
+    `).join('');
+  document.getElementById('step-univ').style.display = '';
+}
+
+// ── 대학 선택 → 학과 목록 ──
+async function pickUniv(univ){
+  document.querySelectorAll('#univTags .tag').forEach(t => {
+    t.classList.toggle('active', t.dataset.univ === univ);
+  });
+
+  selUniv = univ;
+  selDept = '';
+  selType = '';
+
+  // 하위 단계 완전 초기화
+  document.getElementById('step-dept').style.display = 'none';
+  document.getElementById('step-dept-hint').textContent = '';
+  document.getElementById('deptTags').innerHTML = '';
+  document.getElementById('deptChosung').innerHTML = '';
+  document.getElementById('step-type').style.display = 'none';
+  document.getElementById('admTypeTags').innerHTML = '';
+  document.getElementById('step-result').style.display = 'none';
+
+  let depts = _deptCache[univ];
+  if (!depts) {
+    const res = await fetch(`${API}/cutoff/departments?university=${encodeURIComponent(univ)}`);
+    const data = await res.json();
+    depts = data.departments;
+    _deptCache[univ] = depts;
+  }
+  renderDeptStep(depts, univ);
+}
+
+// ── 초성 전역 상수 ──
+const CHOSUNG_ALL = [
+  'ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ',
+  'ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'
+];
+const CHOSUNG_DISPLAY = [
+  'ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ',
+  'ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'
+];
+const CS_GROUP = {
+  'ㄱ':['ㄱ','ㄲ'],'ㄷ':['ㄷ','ㄸ'],
+  'ㅂ':['ㅂ','ㅃ'],'ㅅ':['ㅅ','ㅆ'],'ㅈ':['ㅈ','ㅉ']
+};
+function getChosung(str){
+  const c = str.charCodeAt(0) - 0xAC00;
+  if (c < 0 || c > 11171) return str[0];
+  return CHOSUNG_ALL[Math.floor(c / 588)];
+}
+
+function renderDeptStep(depts, univ){
+  // 캐시 동기화
+  _deptCache[univ] = depts;
+  selUniv = univ;
+
+  const existCS = new Set(depts.map(d => {
+    const cs = getChosung(d);
+    for (const [rep, group] of Object.entries(CS_GROUP)) {
+      if (group.includes(cs)) return rep;
+    }
+    return cs;
+  }));
+
+  // 힌트
+  document.getElementById('step-dept-hint').textContent =
+    `"${univ}" 학과 ${depts.length}개`;
+
+  // 초성 바 (전체 선택 상태로 리셋)
+  document.getElementById('deptChosung').innerHTML =
+    ['전체',...CHOSUNG_DISPLAY].map(cs => {
+      const has = cs === '전체' || existCS.has(cs);
+      return `<button class="csb ${cs==='전체'?'active':''} ${!has?'csb-disabled':''}"
+        ${has ? `onclick="filterCS(this,'${cs}')"` : 'disabled'}>${cs}</button>`;
+    }).join('');
+
+  // 전체 학과 표시
+  document.getElementById('deptTags').innerHTML =
+    depts.map(d => `
+      <span class="tag ${selDept===d?'active':''}" data-dept="${d.replace(/"/g,'&quot;')}">${d}</span>
+    `).join('');
+
+  document.getElementById('step-dept').style.display = '';
+}
+
+function filterCS(btn, cs){
+  document.querySelectorAll('.csb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const depts = _deptCache[selUniv] || [];
+  const targets = CS_GROUP[cs] || [cs];
+  const filtered = cs === '전체' ? depts : depts.filter(d => targets.includes(getChosung(d)));
+
+  document.getElementById('deptTags').innerHTML =
+    filtered.length
+      ? filtered.map(d => `
+          <span class="tag ${selDept===d?'active':''}"
+            data-dept="${d.replace(/"/g,'&quot;')}">${d}</span>
+        `).join('')
+      : '<span style="color:#888;font-size:13px">해당 초성 학과 없음</span>';
+}
+
+
+
+// ── 대학→학과 선택 후 전형 ──
+async function pickDeptForUniv(dept){
+  document.querySelectorAll('#deptTags .tag').forEach(t => {
+    t.classList.toggle('active', t.dataset.dept === dept);
+  });
+
+  selDept = dept;
+  selType = '';
+
+  document.getElementById('step-type').style.display = 'none';
+  document.getElementById('admTypeTags').innerHTML = '';
+  document.getElementById('step-result').style.display = 'none';
+
+  await loadAdmTypes();
+}
+
+// ── 전형 목록 ──
+async function loadAdmTypes(){
+  const res = await fetch(
+    `${API}/cutoff/admission_types?university=${encodeURIComponent(selUniv)}&department=${encodeURIComponent(selDept)}`
+  );
+  const data = await res.json();
+
+  const typeMap = data.type_map || {};
+  const catMap = data.cat_map || {};
+  const groups = {'교과':[],'종합':[],'논술':[],'실기':[],'정시':[],'기타':[]};
+  data.admission_types.forEach(t => {
+    const dtype = typeMap[t] || '';
+    const cat = catMap[t] || '';
+    if (dtype === '정시')    groups['정시'].push(t);
+    else if (cat === '교과') groups['교과'].push(t);
+    else if (cat === '종합') groups['종합'].push(t);
+    else if (cat === '논술') groups['논술'].push(t);
+    else if (cat === '실기') groups['실기'].push(t);
+    else                     groups['기타'].push(t);
+  });
+
+  document.getElementById('admTypeTags').innerHTML =
+    Object.entries(groups).filter(([,v])=>v.length).map(([g,types]) => `
+      <div style="margin-bottom:10px">
+        <span class="grp-badge">${g}</span>
+        ${types.map(t => {
+          const _n = normalizeAdmType(t);
+          const _label = (_n.display && _n.display !== '기타' && _n.display !== t)
+            ? `${escapeHtml(_n.display)} <span style="font-size:10px;color:#888">(${escapeHtml(t)})</span>`
+            : escapeHtml(t);
+          return `<span class="tag adm-tag" title="${escapeHtml(t)}" onclick="pickType('${t.replace(/'/g,"\\'")}',this)">${_label}</span>`;
+        }).join('')}
+      </div>`).join('');
+  document.getElementById('step-type').style.display = '';
+  document.getElementById('step-result').style.display = 'none';
+}
+
+// ── 전형 선택 → 입결 ──
+async function pickType(type, el){
+  selType = type;
+  document.querySelectorAll('.adm-tag').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  await loadCutoffTable();
+}
+
+async function loadCutoffTable(){
+  const grade = parseFloat(document.getElementById('myGradeInput').value) || null;
+  const params = new URLSearchParams({
+    university: selUniv,
+    department: selDept,
+    admission_name: selType,
+  });
+  if (grade){
+    params.append('student_grade', grade);
+    params.append('grade_system', '9');
+  }
+
+  const res = await fetch(`${API}/cutoff/results?${params}`);
+  const data = await res.json();
+
+  document.getElementById('resultTitle').textContent =
+    `${selUniv}  ${selDept}  /  ${selType}`;
+  renderCutoffRows(data.results);
+  // Turn 31-18: chat reintegration log — viewed (univ, dept, type) + 70%컷 단서 1건
+  // Turn 31-161 (P1-E): expand log to include 50%컷, 모집인원, 경쟁률, year so the
+  // guidance directive can produce a 5-col table instead of asterisk-only summary.
+  try {
+    const _rows = data.results || [];
+    // 최근 연도 우선 (이미 server 가 year desc 로 정렬). 70%/50%컷 중 하나라도 있는 첫 행.
+    const _recent = _rows.find(r => r && (
+      r.gpa_70pct != null || r.gpa_50pct != null ||
+      r.avg_pct_70 != null || r.avg_pct_50 != null
+    )) || _rows[0] || null;
+    _logView({
+      univ: selUniv, dept: selDept, type: selType,
+      year: _recent && _recent.year,
+      cutoff_50grade: _recent && _recent.gpa_50pct,
+      cutoff_70grade: _recent && _recent.gpa_70pct,
+      cutoff_50pct:   _recent && _recent.avg_pct_50,
+      cutoff_70pct:   _recent && _recent.avg_pct_70,
+      capacity:       _recent && _recent.capacity,
+      competition:    _recent && _recent.competition_rate,
+    });
+  } catch (_) {}
+  await loadAlumniCases(selUniv, selDept);
+  document.getElementById('step-result').style.display = '';
+  document.getElementById('step-result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderCutoffRows(results){
+  // ⚠️ 연도를 화면에 박아 두지 않는다. 자료가 바뀌면 여기가 옛말이 된다 —
+  //    실제로 팩을 2024~2026 으로 갈아탄 뒤에도 2022·2023 칸이 남고 2026 이 안 보였다.
+  //    받은 행에서 연도를 뽑아 **최근부터** 늘어놓는다.
+  const YEARS = [...new Set((results || []).map(r => Number(r.year)).filter(Boolean))]
+                  .sort((a, b) => b - a);
+  const byYear = {};
+  results.forEach(r => { byYear[r.year] = r; });
+  const hasJeongsi = results.some(r => r.type === '정시');
+
+  const ROWS = [
+    {label:'전형명',             key:'admission_name', norm:true},
+    {label:'50%등급컷',          key:'gpa_50pct'},
+    {label:'70%등급컷',          key:'gpa_70pct'},
+    {label:'평균백분위 70%컷',   key:'avg_pct_70'},
+    {label:'평균백분위 50%컷',   key:'avg_pct_50'},
+    {label:'평균등급 70%컷',     key:'avg_grade_70'},
+    {label:'50%환산컷',          key:'score_50pct', tooltip:'대학별 자체 환산점수'},
+    {label:'70%환산컷',          key:'score_70pct', tooltip:'대학별 자체 환산점수'},
+    {label:'모집인원',           key:'capacity'},
+    {label:'경쟁률',             key:'competition_rate'},
+    {label:'추가합격',           key:'waitlist'},
+  ];
+
+  document.getElementById('cutoffHead').innerHTML = `<tr>
+    <th class="rl-th" style="min-width:120px">구분</th>
+    ${YEARS.map(y => {
+      const d = byYear[y];
+      const typeLabel = d?.type === '정시'
+        ? '<br><span style="font-size:10px;opacity:0.8">(정시)</span>' : '';
+      return `<th style="min-width:100px">${y}년${typeLabel}</th>`;
+    }).join('')}
+  </tr>`;
+
+  document.getElementById('cutoffBody').innerHTML =
+    ROWS.map(row => {
+      const cells = YEARS.map(y => {
+        const d = byYear[y];
+        if (!d) return '<td class="nd">-</td>';
+        let val = d[row.key];
+        if (val == null || val === '') return '<td class="nd">-</td>';
+        // Turn 31-103: 전형명 dual rendering (normalized display + raw preserved)
+        if (row.norm) return `<td>${renderAdmTypeDual(val)}</td>`;
+        return `<td>${val}</td>`;
+      }).join('');
+      const tooltip = row.tooltip
+        ? ` <span title="${row.tooltip}" style="cursor:help;color:#aaa;font-size:11px">ⓘ</span>` : '';
+      return `<tr><td class="rl">${row.label}${tooltip}</td>${cells}</tr>`;
+    }).join('') +
+    (results.some(r => r.chance) ? `<tr class="cr">
+      <td class="rl" style="font-weight:600;color:var(--blue)">합격가능성</td>
+      ${YEARS.map(y => {
+        const d = byYear[y];
+        if (!d || !d.chance) return '<td class="nd">-</td>';
+        return `<td><span class="verdict v-${d.chance.verdict}">${d.chance.verdict}</span>
+          <div style="font-size:11px;color:#666;margin-top:2px">${d.chance.desc}</div></td>`;
+      }).join('')}
+    </tr>` : '');
+
+  // 정시 안내 배너
+  const bannerEl = document.getElementById('jeongsi-banner');
+  if (bannerEl) bannerEl.style.display = hasJeongsi ? '' : 'none';
+}
+
+// ── (제거됨: 학교 특정 자료는 배포판에 넣지 않는다 — WORKLOG D22) ──
+async function loadAlumniCases(){ /* 학교 특정 자료는 배포판에 넣지 않는다 */ }
+function toggleAlumniCase(){}
+function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ── 초기화 ──
+async function initDetailTab(){
+  const res = await fetch(`${API}/cutoff/regions`);
+  const data = await res.json();
+  const ordered = REGION_ORDER.filter(r => r==='전체' || data.regions.includes(r));
+  document.getElementById('regionFilter').innerHTML =
+    ordered.map(r => `
+      <button class="region-btn"
+        onclick="selectRegion('${r}',this)">${r}</button>
+    `).join('');
+
+  // 이벤트 위임: univTags — 항상 pickUniv (학과 목록 표시)
+  document.getElementById('univTags').addEventListener('click', function(e){
+    const tag = e.target.closest('.tag');
+    if (!tag || !tag.dataset.univ) return;
+    pickUniv(tag.dataset.univ);
+  });
+
+  // 이벤트 위임: deptTags
+  document.getElementById('deptTags').addEventListener('click', function(e){
+    const tag = e.target.closest('.tag');
+    if (!tag || !tag.dataset.dept) return;
+    pickDeptForUniv(tag.dataset.dept);
+  });
+}
+
+
+// ═════════════════════════════════════════════════════════════════
+// 탭 2: 내 성적으로 학과 찾기 (기존 로직 유지)
+// ═════════════════════════════════════════════════════════════════
+
+const gradeState = {
+  gradeSystem:'9', region:'', category:'', year:2025,
+};
+
+let gradeSearchEpoch = 0;
+const gradeSelected = new Map();
+function invalidateGradeSearch(){
+  gradeSearchEpoch += 1;
+  gradeSelected.clear();
+  document.getElementById('grade-results').replaceChildren();
+}
+async function runGradeSearch(){
+  const epoch = ++gradeSearchEpoch;
+  const g = Number(document.getElementById('my-grade').value);
+  const out = document.getElementById('grade-results');
+  if (!Number.isFinite(g) || g < 1 || g > 9) {
+    out.textContent = '9등급제 내신을 1.0~9.0 사이에서 입력하세요.';
+    return;
+  }
+  const params = new URLSearchParams({student_grade:g, grade_system:'9'});
+  const {region, category} = gradeState;
+  if (region) params.set('region', region);
+  if (category) params.set('category', category);
+  out.textContent = '검색 중…';
+  try {
+    const response = await fetch(`${API}/cutoff/search?${params}`);
+    if (!response.ok) throw new Error('입결 조회 오류');
+    const data = await response.json();
+    if (epoch !== gradeSearchEpoch) return;
+    const scope = document.createElement('p');
+    scope.textContent = `검색 조건: 9등급제 ${g} · 지역 ${region || '전체'} · 전형 ${category || '전체'}`;
+    const note = document.createElement('p');
+    note.textContent = [data.notice, data.category_notice].filter(Boolean).join(' ');
+    const count = document.createElement('p');
+    const rows = Array.isArray(data.results) ? data.results : [];
+    count.textContent = rows.length
+      ? `과거 70% 내신 컷 비교: ${data.count}건 중 ${rows.length}건 표시`
+      : '조건에 맞는 과거 입결을 로컬 자료에서 찾지 못했습니다.';
+    gradeSelected.clear();
+    const selectionNote = document.createElement('p');
+    selectionNote.className = 'grade-selection-note';
+    selectionNote.textContent = '상담에서 비교할 결과를 최대 5개 선택할 수 있어요. 선택하지 않은 결과는 전달하지 않습니다.';
+    const wrap = document.createElement('div');
+    wrap.className = 'grade-results-table-wrap';
+    const table = document.createElement('table');
+    table.className = 'grade-results-table';
+    const head = table.createTHead().insertRow();
+    for (const label of ['선택', '학년도', '대학', '학과', '전형', '70%컷', '경쟁률']) {
+      const th = document.createElement('th');
+      th.scope = 'col'; th.textContent = label; head.appendChild(th);
+    }
+    const body = table.createTBody();
+    rows.forEach((row, index) => {
+      const tr = body.insertRow();
+      const selectCell = tr.insertCell();
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.setAttribute('aria-label', `${row.university || ''} ${row.dept || ''} ${row.name || ''} 선택`);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked && gradeSelected.size >= 5) {
+          checkbox.checked = false;
+          selectionNote.textContent = '비교할 결과는 최대 5개까지 선택할 수 있어요.';
+          return;
+        }
+        if (checkbox.checked) {
+          gradeSelected.set(index, {
+            university: row.university, department: row.dept, admission_name: row.name,
+            year: row.year, cutoff_70: row.gpa_70pct, competition_rate: row.competition_rate ?? null,
+          });
+        } else gradeSelected.delete(index);
+        _emitted = false;
+        selectionNote.textContent = `${gradeSelected.size}개 선택 · 최대 5개까지 상담에 반영할 수 있어요.`;
+      });
+      selectCell.appendChild(checkbox);
+      for (const value of [row.year, row.university, row.dept, row.name, row.gpa_70pct,
+        row.competition_rate == null ? '—' : `${row.competition_rate}:1`]) {
+        const cell = tr.insertCell(); cell.textContent = value == null ? '—' : String(value);
+      }
+    });
+    wrap.appendChild(table);
+    out.replaceChildren(scope, note, count, selectionNote, wrap);
+  } catch (_) {
+    if (epoch === gradeSearchEpoch) out.textContent = '로컬 입결 자료를 조회하지 못했습니다.';
+  }
+}
+
+function jumpToUniv(u, d){
+  // Switch to detail tab
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelector('.tab').classList.add('active');
+  document.getElementById('pane-detail').classList.add('active');
+
+  setTimeout(async () => {
+    searchMode = 'univ';
+    document.querySelectorAll('.stab-sm').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.stab-sm')[1].classList.add('active');
+    document.getElementById('searchInput').value = u;
+    resetSteps();
+
+    selUniv = u;
+    const res = await fetch(`${API}/cutoff/departments?university=${encodeURIComponent(u)}`);
+    const data = await res.json();
+    _deptCache[u] = data.departments;
+    renderDeptStep(data.departments, u);
+
+    // auto-select dept
+    if (data.departments.includes(d)){
+      selDept = d;
+      await loadAdmTypes();
+    }
+  }, 60);
+}
+
+async function initGradeTab(){
+  document.getElementById('my-grade').addEventListener('input', invalidateGradeSearch);
+  const r = await fetch(`${API}/cutoff/regions`);
+  const {regions} = await r.json();
+  const ordered = REGION_ORDER.filter(rg => rg==='전체' || regions.includes(rg));
+
+  const g1 = document.getElementById('region-filter');
+  ordered.forEach(rg => {
+    if (rg === '전체') return; // already have 전체 button
+    g1.insertAdjacentHTML('beforeend', `<button data-region="${rg}">${rg}</button>`);
+  });
+  g1.querySelectorAll('button').forEach(b => b.onclick = () => {
+    g1.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    gradeState.region = b.dataset.region;
+    invalidateGradeSearch();
+  });
+
+  document.getElementById('cat-filter').querySelectorAll('button').forEach(b => b.onclick = () => {
+    document.getElementById('cat-filter').querySelectorAll('button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    gradeState.category = b.dataset.cat;
+    invalidateGradeSearch();
+  });
+}
+
+// ═════════════════════════════════════════════════════════════════
+// 탭 3: 적정 대학 탐색
+// ═════════════════════════════════════════════════════════════════
+const GUIDANCE_API = location.origin;
+const _fs = {mode:'g5', gpa:2.0, track:'전체', range:0.3, region:'전국', atype:'수시'};
+
+function fUpdateGrade() {}
+function fSetGrade(mode, el) {
+  _fs.mode = mode;
+  el.parentElement.querySelectorAll('.stab-sm').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const s = document.getElementById('fs-slider');
+  if (mode === 'g5') { s.min=1; s.max=5; s.step=0.1; s.value=2.0; document.getElementById('fs-slider-label').textContent='5등급 내신'; document.getElementById('fs-conv').style.display=''; }
+  else { s.min=1; s.max=9; s.step=0.1; s.value=3.0; document.getElementById('fs-slider-label').textContent='9등급 내신'; document.getElementById('fs-conv').style.display='none'; }
+  fUpdateGrade();
+}
+
+function fSet(key, val, el, grpId) {
+  _fs[key] = key === 'range' ? parseFloat(val) : val;
+  document.getElementById(grpId).querySelectorAll('.stab-sm').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+async function fRunSearch() {
+  return; // This old suite route is not supported by the local product.
+  // Turn 31-100 Path A: 동일 origin (8605) 의 GET /cutoff/search 로 직결.
+  // 종전에는 guidance-ai (8000) /api/admin/admission_search 를 호출했지만 해당 라우트 미존재 → 404.
+  // verdict (적정/소신/안정/상향) 는 서버측 _verdict(diff) 로 실측 cutoff 기반. baseless 판정 없음.
+  const st = document.getElementById('fs-status');
+  st.textContent = '검색 중…';
+  const grade = parseFloat(_fs.gpa);
+  const gsys = (_fs.mode === 'g5') ? '5' : '9';
+  const params = new URLSearchParams({
+    student_grade: String(grade),
+    grade_system: gsys,
+    limit: '300',
+  });
+  if (ENABLE_BAND_CHART) params.set('with_visual_summary', '1');
+  // 지역: 전국 → 미전달, 그 외만 전달. '수도권' 은 서버측에 매핑 없으므로 client-side 후필터.
+  if (_fs.region && _fs.region !== '전국' && _fs.region !== '수도권') {
+    params.set('region', _fs.region);
+  }
+  // 전형 카테고리 — atype=수시 면 종합/교과/논술 모두, 정시 만 별도.
+  // 단일 category 만 서버측 지원하므로 client-side post-filter.
+  try {
+    const r = await fetch(`/cutoff/search?${params.toString()}`);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    let rows = d.results || [];
+    // Client-side filters: track (인문/자연/예체능), range (±diff), region(수도권), atype(수시/정시)
+    const trackMap = { '인문':'문과', '자연':'이과' };
+    if (_fs.track && _fs.track !== '전체') {
+      if (_fs.track === '예체능') {
+        rows = rows.filter(x => (x.department_classification || '') === '예체능'
+          || /(미술|음악|체육|디자인|연극|영화|무용|조형|실기)/.test(x.department || ''));
+      } else if (trackMap[_fs.track]) {
+        rows = rows.filter(x => x.department_classification === trackMap[_fs.track]);
+      }
+    }
+    const rng = parseFloat(_fs.range);
+    if (!isNaN(rng) && rng > 0) {
+      const g9 = d.student_grade_9;
+      rows = rows.filter(x => {
+        const cut = x.gpa_50pct;
+        if (cut == null) return false;
+        return Math.abs(g9 - cut) <= rng;
+      });
+    }
+    if (_fs.region === '수도권') {
+      const cap = new Set(['서울','경기','인천']);
+      rows = rows.filter(x => cap.has(x.region));
+    }
+    if (_fs.atype === '정시') {
+      rows = rows.filter(x => (x.admission_category || '') === '정시');
+    } else if (_fs.atype === '수시') {
+      rows = rows.filter(x => ['종합','교과','논술'].includes(x.admission_category || ''));
+    }
+    // Normalize for renderer (expects cut_50/cut_70/competition/admission_name).
+    const norm = rows.slice(0, 100).map(x => ({
+      university: x.university,
+      department: x.department,
+      admission_name: x.admission_name,
+      cut_50: x.gpa_50pct,
+      cut_70: x.gpa_70pct,
+      competition: x.competition_rate,
+      verdict: (x.chance || {}).verdict || '',
+      verdict_desc: (x.chance || {}).desc || '',
+    }));
+    st.textContent = `${rows.length}건 발견 (상위 ${norm.length}건)`;
+    // Turn 31-145b: stash visual_summary BEFORE fRenderResults so the
+    // _fsWriteCompletionSnapshot it triggers can include it (previously the
+    // stash ran AFTER the snapshot write → sessionStorage payload had null).
+    try { window._fsLastVisualSummary = d.visual_summary || null; } catch(_) {}
+    // Turn 31-146b: stash detail visual_summary alongside university-summary.
+    try { window._fsLastDetailVisualSummary = d.visual_summary_detail || null; } catch(_) {}
+    try { window._fsLastStudentGrade9 = d.student_grade_9; } catch(_) {}
+    try { window._fsActiveBandView = 'university_summary'; } catch(_) {}
+    // Turn 31-149: stash alumni overlay (aggregate-only, N>=3 gated server-side).
+    try { window._fsLastAlumniOverlay = d.alumni_overlay || null; } catch(_) {}
+    fRenderResults(norm);
+    // Turn 31-144: render band chart from server-provided visual_summary.
+    try { renderBandChart(d.visual_summary, d.student_grade_9); } catch(err) { console.error('[31-144] renderBandChart:', err); }
+    // Turn 31-146b: keep toggle button label in sync with active view.
+    try {
+      const btn = document.getElementById('bandViewToggle');
+      if (btn) {
+        const hasDetail = !!(d.visual_summary_detail && (d.visual_summary_detail.detail_rows||[]).length);
+        btn.style.display = hasDetail ? 'inline-block' : 'none';
+        btn.dataset.view = 'university_summary';
+        btn.textContent = '학과·전형별 상세 보기';
+      }
+    } catch(_) {}
+  } catch(e) {
+    console.error('[Turn 31-100] fRunSearch failed:', e);
+    st.textContent = "적정 대학 탐색 기능을 준비 중입니다. 현재는 '4개년 입결보기' 또는 '내 성적으로 학과 찾기'를 먼저 이용해 주세요.";
+  }
+}
+
+// Turn 31-134 Issue 3: sortable column headers on 적정 대학 탐색 결과 테이블.
+// 헤더 클릭 → asc/desc 토글, ▲/▼ 표시, 첫 로드 기본은 cut_50 오름차순(낮은 컷 우선).
+const _fsSort = { col: 'cut_50', asc: true };
+// Turn 31-139: region tier map (mirror of api/main.py _REGION_TIER_*).
+// Tiebreaker: 인서울 lower tier comes first within same cutoff group.
+const _REGION_TIER = {
+  // Tier 1 서울 최상위
+  "서울대": 1, "연세대": 1, "고려대": 1, "서강대": 1, "성균관대": 1, "한양대": 1,
+  // Tier 2 인서울 메이저
+  "중앙대": 2, "경희대": 2, "한국외대": 2, "서울시립대": 2,
+  "건국대": 2, "동국대": 2, "홍익대": 2, "이화여대": 2, "숙명여대": 2,
+  // Tier 3 인서울 일반
+  "숭실대": 3, "국민대": 3, "서울과기대": 3, "세종대": 3, "광운대": 3,
+  "상명대": 3, "명지대": 3, "성신여대": 3, "서울여대": 3, "덕성여대": 3,
+  // Tier 4 수도권
+  "가천대": 4, "한국공학대": 4, "단국대": 4, "아주대": 4, "인하대": 4,
+  "경기대": 4, "수원대": 4, "용인대": 4, "을지대": 4, "차의과학대": 4,
+};
+function _univRegionRank(name) {
+  if (!name) return 9;
+  for (const key in _REGION_TIER) {
+    if (name.includes(key)) return _REGION_TIER[key];
+  }
+  return 5;
+}
+function _fsSortRows(rows) {
+  const k = _fsSort.col, asc = _fsSort.asc;
+  return rows.slice().sort((a, b) => {
+    const av = a[k], bv = b[k];
+    const aNull = av == null || isNaN(av);
+    const bNull = bv == null || isNaN(bv);
+    if (aNull && bNull) {
+      // Turn 31-139: tiebreaker on null group too — keep 인서울 first.
+      return _univRegionRank(a.university) - _univRegionRank(b.university);
+    }
+    if (aNull) return 1;   // null 은 항상 뒤로
+    if (bNull) return -1;
+    if (av !== bv) return asc ? av - bv : bv - av;
+    // Turn 31-139: same cutoff → region rank ascending (인서울 first).
+    return _univRegionRank(a.university) - _univRegionRank(b.university);
+  });
+}
+function fApplySort(col) {
+  if (_fsSort.col === col) _fsSort.asc = !_fsSort.asc;
+  else { _fsSort.col = col; _fsSort.asc = true; }
+  if (window._fsLastRows) fRenderResults(window._fsLastRows);
+}
+function _fsArrow(col) {
+  if (_fsSort.col !== col) return '';
+  return _fsSort.asc ? ' ▲' : ' ▼';
+}
+// Turn 31-138 Issue 2: hide 정시 rows by default in university_recommend mode (toggle exposed).
+window._fsShowJeongsi = false;
+function _fsIsJeongsi(r) {
+  if ((r.admission_category || '') === '정시') return true;
+  const nm = (r.admission_name || '');
+  return /정시|수능|[가-다]군/.test(nm);
+}
+// Turn 31-168: _fsToggleJeongsi 제거 — 31-164a 에서 결과표 정시 토글 UI 가 제거되어
+// 호출처 없음. _fsShowJeongsi 플래그는 _fsIsJeongsi 필터링 경로에서 false 로만 사용.
+// Turn 31-138 Issue 3: write sessionStorage snapshot so parent chat's
+// continueFromTool() can read it (mode: university_recommend has no per-row click log).
+function _fsWriteCompletionSnapshot(rows) {
+  try {
+    const mode = new URLSearchParams(location.search).get('mode');
+    if (mode !== 'university_recommend') return;
+    const top = (rows || []).slice(0, 10);
+    const items = top.map(r => `${r.university || ''}${r.department ? ' ' + r.department : ''}${r.admission_name ? ' (' + r.admission_name + ')' : ''}`).filter(Boolean);
+    if (!items.length) return;
+    // Turn 31-169: schema 2.1 — summary_text + 조건부 display_hint.
+    // visual_summary 가 있으면 기존 band-chart 렌더 경로(_renderToolViz 우회) 유지.
+    const _vsActive = (window._fsActiveBandView === 'detail' && window._fsLastDetailVisualSummary)
+      ? window._fsLastDetailVisualSummary
+      : (window._fsLastVisualSummary || null);
+    const _summaryText = `수시 커트라인 결과 ${items.length}건 — ${items.slice(0, 5).join(', ')}${items.length > 5 ? ' 외 ' + (items.length - 5) + '곳' : ''}`;
+    const _structured = {
+      mode: 'university_recommend',
+      view_count: items.length,
+      viewed_universities: items,
+      recent_views: top.map(r => ({
+        univ: r.university, dept: r.department, type: r.admission_name || '',
+        cutoff_70grade: r.cut_70 != null ? r.cut_70 : null,
+        cutoff_70pct: null,
+      })),
+      visual_summary: _vsActive,
+      visual_summary_view: (window._fsActiveBandView || 'university_summary'),
+      visual_summary_detail: (window._fsLastDetailVisualSummary || null),
+    };
+    // visual_summary 없을 때만 table hint — 기존 band-chart 와 충돌 방지.
+    if (!_vsActive) {
+      _structured.display_hint = { type: 'table', source: 'recent_views' };
+    }
+    const payload = {
+      type: 'TOOL_COMPLETION', tool: 'admission_search',
+      schema_version: '2.1',
+      summary_text: _summaryText,
+      summary: _summaryText,
+      completed_at: new Date().toISOString(),
+      structured: _structured,
+    };
+    _fsNormalizePayloadV21(payload);  // Turn 31-169b: 공통 정규화 (defensive)
+    sessionStorage.setItem('admission_search_last_completion', JSON.stringify(payload));
+  } catch (_) {}
+}
+// ── Turn 31-144: 수시 university-summary band chart (SVG, no external libs) ──
+// SVG patterns hand-ported from 시스템_재구성_v11.html renderBoxplotChart() L26960-L27189:
+//   inverted y-axis (1등급 top), 78px slot pitch, two-line label wrap (대학교→대 + 9자 말줄임),
+//   red dashed student baseline, in-band red label highlight, color palette
+//   (band #bfdbfe / stroke #2563eb / median #fde047 / student #dc2626 / grid #f3f4f6).
+const _BAND_COLORS = {
+  bandFill: '#bfdbfe', bandStroke: '#2563eb',
+  median: '#fde047', student: '#dc2626', grid: '#f3f4f6',
+};
+// Turn 31-148 — 정시 모집군 (admission group) palette.
+const _JEONGSI_GROUP_COLORS = {
+  '가군': '#2563eb', // blue
+  '나군': '#ea580c', // orange
+  '다군': '#16a34a', // green
+  '군 미상': '#9ca3af', // gray
+  '혼합': '#7c3aed', // purple (mixed primary)
+};
+function _shortenUniv(name) {
+  if (!name) return ['', ''];
+  let s = String(name).replace(/대학교$/, '대').trim();
+  // 괄호 분리 (분교 표기 등)
+  let extra = '';
+  const m = s.match(/^(.+?)\s*[\(（](.+?)[\)）]\s*$/);
+  if (m) { s = m[1]; extra = m[2]; }
+  if (s.length > 9) s = s.slice(0, 8) + '…';
+  if (extra.length > 8) extra = extra.slice(0, 7) + '…';
+  return [s, extra];
+}
+function _yScaleSusi(v, padTop, plotH) {
+  // 1등급=top (better), 9등급=bottom. v in [1,9].
+  const clamped = Math.max(1, Math.min(9, v));
+  return padTop + ((clamped - 1) / 8) * plotH;
+}
+// Turn 31-150: Strategy Classification helpers — pills next to univ labels.
+// 합격 판정이 아니라 지원 전략 검토용 참고 표시. NEVER mutated by alumni overlay.
+const _STRATEGY_COLORS = {
+  safety_review: '#16a34a',
+  match_review:  '#2563eb',
+  reach_review:  '#ea580c',
+  hold:          '#9ca3af',
+};
+const _STRATEGY_LABELS = {
+  safety_review: '안정 후보 검토',
+  match_review:  '비교 가능',
+  reach_review:  '상향 검토',
+  hold:          '판단 보류',
+};
+function _strategyPillSvg(cx, ly, entry) {
+  if (!entry) return '';
+  const cls = entry.strategy_class || 'hold';
+  const label = entry.strategy_label || _STRATEGY_LABELS[cls] || '판단 보류';
+  const color = _STRATEGY_COLORS[cls] || _STRATEGY_COLORS.hold;
+  const reason = entry.strategy_reason || '';
+  // place pill BELOW label (ly is label y). Place pill 4px below.
+  const py = ly + 18;
+  const pw = 8 * label.length + 14;
+  // escape simple chars for title
+  const safeReason = String(reason).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `<g class="strategy-pill" data-strategy="${cls}" data-univ="${entry.university||''}">`
+    + `<rect x="${cx - pw/2}" y="${py - 10}" width="${pw}" height="14" rx="7" fill="${color}" opacity="0.92"/>`
+    + `<text x="${cx}" y="${py + 1}" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">${label}<title>${safeReason}</title></text>`
+    + `</g>`;
+}
+function _strategyLegendHtml() {
+  const items = ['safety_review','match_review','reach_review','hold'].map(k => {
+    const c = _STRATEGY_COLORS[k];
+    const lab = _STRATEGY_LABELS[k];
+    return `<span data-strategy-legend="${k}" style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap;">`
+      + `<span style="display:inline-block;width:18px;height:11px;border-radius:5.5px;background:${c};"></span>`
+      + `<span style="color:#1f2937;">${lab}</span>`
+      + `</span>`;
+  }).join('');
+  return '<div data-strategy-legend-block="1" style="display:flex;flex-wrap:wrap;font-size:11px;margin-top:6px;line-height:1.7;">'
+    + items
+    + '</div>'
+    + '<div data-strategy-caveat="1" style="margin-top:4px;color:#6b7280;font-size:11px;">'
+    + '전략 분류는 합격 판정이 아니라 지원 전략 검토용 참고 표시입니다.'
+    + '</div>';
+}
+
+// Turn 31-149: Alumni Overlay helpers — privacy-gated badges on univ-summary charts.
+function _alumniOverlayMap(){ return {}; }
+function _alumniBadgeSvg(){ return ""; }
+function _alumniLegendHtml(){ return ""; }
+
+function renderBandChart(vs, studentGrade9) {
+  const wrap = document.getElementById('bandChartWrap');
+  const host = document.getElementById('bandChartHost');
+  const cav = document.getElementById('bandCaveat');
+  if (!ENABLE_BAND_CHART || !wrap || !host) return;
+  if (!vs || !vs.universities || !vs.universities.length) {
+    wrap.style.display = 'none';
+    host.innerHTML = '';
+    if (cav) cav.innerHTML = '';
+    return;
+  }
+  wrap.style.display = 'block';
+  const items = vs.universities.slice(0, 20);
+  const N = items.length;
+  const SLOT = 78, PAD_L = 56, PAD_R = 16, PAD_TOP = 28, PLOT_H = 320, PAD_BOT = 64;
+  const W = PAD_L + SLOT * Math.max(N, 4) + PAD_R;
+  const H = PAD_TOP + PLOT_H + PAD_BOT;
+  const parts = [];
+  parts.push(`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="대학별 가능권 차트" style="display:block;">`);
+  // grid + y-axis labels (1..9)
+  for (let g = 1; g <= 9; g++) {
+    const y = _yScaleSusi(g, PAD_TOP, PLOT_H);
+    parts.push(`<line x1="${PAD_L}" y1="${y}" x2="${W - PAD_R}" y2="${y}" stroke="${_BAND_COLORS.grid}" stroke-width="1"/>`);
+    parts.push(`<text x="${PAD_L - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6b7280">${g}등급</text>`);
+  }
+  // band rectangles + median dots + univ labels
+  items.forEach((u, i) => {
+    const cx = PAD_L + SLOT * i + SLOT / 2;
+    const c50 = u.cut50_median, c70 = u.cut70_median;
+    const hasBand = (c50 != null && c70 != null);
+    const inBand = (studentGrade9 != null && hasBand
+      && studentGrade9 >= Math.min(c50, c70) && studentGrade9 <= Math.max(c50, c70) + 0.5);
+    if (hasBand) {
+      const yTop = _yScaleSusi(Math.min(c50, c70), PAD_TOP, PLOT_H);
+      const yBot = _yScaleSusi(Math.max(c50, c70), PAD_TOP, PLOT_H);
+      const bw = 38;
+      parts.push(`<rect x="${cx - bw/2}" y="${yTop}" width="${bw}" height="${Math.max(2, yBot - yTop)}" fill="${_BAND_COLORS.bandFill}" stroke="${_BAND_COLORS.bandStroke}" stroke-width="1" rx="3"/>`);
+      // median dot at cut50_median
+      const yM = _yScaleSusi(c50, PAD_TOP, PLOT_H);
+      parts.push(`<circle cx="${cx}" cy="${yM}" r="4" fill="${_BAND_COLORS.median}" stroke="#a16207" stroke-width="1"/>`);
+    } else {
+      // single-cut reference line
+      const v = (c50 != null) ? c50 : c70;
+      if (v != null) {
+        const y = _yScaleSusi(v, PAD_TOP, PLOT_H);
+        parts.push(`<line x1="${cx - 22}" y1="${y}" x2="${cx + 22}" y2="${y}" stroke="${_BAND_COLORS.bandStroke}" stroke-width="2"/>`);
+      }
+    }
+    // label (two-line wrap)
+    const [nm, extra] = _shortenUniv(u.university);
+    const labelColor = inBand ? _BAND_COLORS.student : '#1f2937';
+    const ly = PAD_TOP + PLOT_H + 16;
+    parts.push(`<text x="${cx}" y="${ly}" text-anchor="middle" font-size="11" font-weight="600" fill="${labelColor}">${nm}</text>`);
+    if (extra) {
+      parts.push(`<text x="${cx}" y="${ly + 13}" text-anchor="middle" font-size="9" fill="#6b7280">(${extra})</text>`);
+    }
+    // row count + tags
+    const tagTxt = (u.tags && u.tags.length) ? ' · ' + u.tags.join('/') : '';
+    parts.push(`<text x="${cx}" y="${ly + (extra ? 26 : 13)}" text-anchor="middle" font-size="9" fill="#9ca3af">N=${u.row_count}${tagTxt}</text>`);
+    // Turn 31-150: strategy pill (right under labels, before alumni badge).
+    try { parts.push(_strategyPillSvg(cx, ly + (extra ? 26 : 13) + 8, u)); } catch(_) {}
+    // Turn 31-149: alumni overlay badge (susi track only; N>=3 enforced server+client).
+    // Rendered AFTER strategy pill so they appear as separate elements.
+    try {
+      const _ov = (typeof window !== 'undefined') ? window._fsLastAlumniOverlay : null;
+      // shift alumni badge further down so it never overlaps strategy pill
+      parts.push(_alumniBadgeSvg(cx, ly + 22, u.university, _ov, true));
+    } catch(_) {}
+  });
+  // student baseline (red dashed) — across full chart
+  if (studentGrade9 != null && isFinite(studentGrade9)) {
+    const ys = _yScaleSusi(studentGrade9, PAD_TOP, PLOT_H);
+    parts.push(`<line id="bandStudentLine" x1="${PAD_L}" y1="${ys}" x2="${W - PAD_R}" y2="${ys}" stroke="${_BAND_COLORS.student}" stroke-width="2" stroke-dasharray="6,4"/>`);
+    parts.push(`<text x="${W - PAD_R - 4}" y="${ys - 4}" text-anchor="end" font-size="10" fill="${_BAND_COLORS.student}" font-weight="600">내 내신 ${Number(studentGrade9).toFixed(2)}</text>`);
+  }
+  parts.push('</svg>');
+  host.innerHTML = parts.join('');
+  // caveat block (REQUIRED visible — see chart_semantics_plan.md)
+  const excl = vs.excluded || {};
+  const exclLine = `별도 처리: 특수전형 ${excl.special||0}건 · 실기/예체능 ${excl.arts||0}건 · 공개입결 미보유 ${excl.no_cut||0}건`;
+  if (cav) {
+    cav.innerHTML =
+      '<div data-band-caveat="1">이 차트는 대학 전체 합격선이 아니라, 현재 조건으로 검색된 학과·전형의 입결을 대학별로 요약한 참고 자료입니다.</div>'
+      + `<div style="margin-top:4px;">${vs.caveat || ''}</div>`
+      + `<div style="margin-top:4px;color:#9ca3af;">${exclLine}</div>`
+      + '<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;color:#4b5563;">'
+      +   '<span><span style="display:inline-block;width:14px;height:10px;background:#bfdbfe;border:1px solid #2563eb;vertical-align:middle;"></span> 50~70%컷 가능권 참고 구간</span>'
+      +   '<span><span style="display:inline-block;width:8px;height:8px;background:#fde047;border:1px solid #a16207;border-radius:50%;vertical-align:middle;"></span> 50%컷 중앙값</span>'
+      +   '<span><span style="display:inline-block;width:18px;height:0;border-top:2px dashed #dc2626;vertical-align:middle;"></span> 내 내신 기준선</span>'
+      + ((typeof window !== 'undefined' && window._fsLastAlumniOverlay && window._fsLastAlumniOverlay.enabled)
+          ? ('<span data-alumni-legend="1">' + _alumniLegendHtml(window._fsLastAlumniOverlay) + '</span>') : '')
+      + '</div>'
+      + ((typeof window !== 'undefined' && window._fsLastAlumniOverlay && window._fsLastAlumniOverlay.enabled)
+          ? ('<div data-alumni-caveat="1" style="margin-top:6px;color:#831843;font-size:11px;">'
+              + (window._fsLastAlumniOverlay.caveat || '개인정보 보호를 위해 3건 이상 집계된 대학만 표시합니다.')
+              + '</div>') : '')
+      // Turn 31-150: strategy legend
+      + _strategyLegendHtml();
+  }
+  // Turn 31-160a: extended toggle (susi)
+  try { renderExtendedToggle(vs, 'susi'); } catch(e) { console.error('[31-160a] renderExtendedToggle susi:', e); }
+}
+
+// ── Turn 31-160a: extended (참고: 범위 밖 대학) toggle ───────────────────────
+function renderExtendedToggle(vs, track) {
+  const wrap = document.getElementById('bandChartWrap');
+  if (!wrap) return;
+  let host = document.getElementById('extendedToggleWrap');
+  const ext = (vs && (vs.extended || vs.extended_universities)) || [];
+  if (!ext.length) {
+    if (host) { host.innerHTML = ''; host.style.display = 'none'; }
+    return;
+  }
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'extendedToggleWrap';
+    host.style.cssText = 'margin-top:12px;';
+    wrap.parentNode.insertBefore(host, wrap.nextSibling);
+  }
+  host.style.display = 'block';
+  const open = host.dataset.open === '1';
+  const btnLabel = open ? '참고 영역 닫기' : '더 높은 대학도 참고하기';
+  const items = ext.slice(0, 10);
+  let body = '';
+  if (open) {
+    const pills = items.map(u => {
+      const nm = (u.university || '').replace(/</g,'&lt;');
+      const slabRaw = (u.strategy_label || '');
+      // banned wording scrub for extended block
+      let slab = slabRaw.replace(/상향 검토/g, '참고').replace(/안정 후보 검토/g, '참고');
+      if (!slab) slab = '범위 밖 참고';
+      const v = (track === 'jeongsi')
+        ? ((u.pct70_median != null) ? `70%컷 ${u.pct70_median}` : '')
+        : ((u.cut70_median != null) ? `70%컷 ${u.cut70_median}` : '');
+      return `<span class="ext-pill" style="display:inline-block;margin:3px 6px 3px 0;padding:4px 9px;border-radius:999px;background:#f3f4f6;border:1px solid #d1d5db;color:#4b5563;font-size:12px;">${nm} · ${slab}${v?' · '+v:''}</span>`;
+    }).join('');
+    body =
+      '<div class="ext-section" data-ext-section="1">'
+      + '<div style="font-weight:600;color:#374151;margin-bottom:4px;">참고: 범위 밖 대학</div>'
+      + '<div style="color:#6b7280;font-size:12px;margin-bottom:6px;">아래 대학은 현재 점수 기준의 현실적 비교 범위를 벗어난 참고 자료입니다.</div>'
+      + '<div>' + pills + '</div>'
+      + '</div>';
+  }
+  host.innerHTML =
+    `<button type="button" id="extendedToggleBtn" data-track="${track||''}" style="font-size:12px;padding:5px 10px;border:1px solid #d1d5db;background:#fff;border-radius:6px;cursor:pointer;color:#374151;">${btnLabel}</button>`
+    + body;
+  const btn = document.getElementById('extendedToggleBtn');
+  if (btn) btn.onclick = () => {
+    host.dataset.open = (host.dataset.open === '1') ? '0' : '1';
+    renderExtendedToggle(vs, track);
+  };
+}
+
+// ── Turn 31-146b: 학과·전형별 상세 차트 (detail view) ──
+function renderDetailBandChart(vs, studentGrade9) {
+  const wrap = document.getElementById('bandChartWrap');
+  const host = document.getElementById('bandChartHost');
+  const cav = document.getElementById('bandCaveat');
+  const heading = document.getElementById('bandChartHeading');
+  const subtitle = document.getElementById('bandChartSubtitle');
+  if (!ENABLE_BAND_CHART || !wrap || !host) return;
+  const rows = (vs && vs.detail_rows) || [];
+  if (!rows.length) {
+    if (host) host.innerHTML = '<div style="padding:20px;text-align:center;color:#6b7280;font-size:13px;">상세 보기에 적합한 학과·전형이 없습니다.</div>';
+    if (cav) cav.innerHTML = '';
+    return;
+  }
+  wrap.style.display = 'block';
+  if (heading) heading.textContent = '학과·전형별 가능권 차트';
+  if (subtitle) subtitle.textContent = '선택된 학과·전형의 50~70%컷 기준';
+  const items = rows.slice(0, 20);
+  const N = items.length;
+  const SLOT = 90, PAD_L = 56, PAD_R = 16, PAD_TOP = 28, PLOT_H = 320, PAD_BOT = 96;
+  const W = PAD_L + SLOT * Math.max(N, 4) + PAD_R;
+  const H = PAD_TOP + PLOT_H + PAD_BOT;
+  const parts = [];
+  parts.push(`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="학과·전형별 가능권 차트" style="display:block;">`);
+  // grid + y-axis (1..9)
+  for (let g = 1; g <= 9; g++) {
+    const y = _yScaleSusi(g, PAD_TOP, PLOT_H);
+    parts.push(`<line x1="${PAD_L}" y1="${y}" x2="${W - PAD_R}" y2="${y}" stroke="${_BAND_COLORS.grid}" stroke-width="1"/>`);
+    parts.push(`<text x="${PAD_L - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6b7280">${g}등급</text>`);
+  }
+  // per-row band / line + label
+  items.forEach((u, i) => {
+    const cx = PAD_L + SLOT * i + SLOT / 2;
+    const c50 = u.cut50, c70 = u.cut70;
+    const mode = u.mode || 'band';
+    if (mode === 'band' && c50 != null && c70 != null) {
+      const yTop = _yScaleSusi(Math.min(c50, c70), PAD_TOP, PLOT_H);
+      const yBot = _yScaleSusi(Math.max(c50, c70), PAD_TOP, PLOT_H);
+      const bw = 36;
+      parts.push(`<rect x="${cx - bw/2}" y="${yTop}" width="${bw}" height="${Math.max(2, yBot - yTop)}" fill="${_BAND_COLORS.bandFill}" stroke="${_BAND_COLORS.bandStroke}" stroke-width="1" rx="3"/>`);
+      const yM = _yScaleSusi(c50, PAD_TOP, PLOT_H);
+      parts.push(`<circle cx="${cx}" cy="${yM}" r="4" fill="${_BAND_COLORS.median}" stroke="#a16207" stroke-width="1"/>`);
+    } else {
+      const v = (c50 != null) ? c50 : c70;
+      if (v != null) {
+        const y = _yScaleSusi(v, PAD_TOP, PLOT_H);
+        parts.push(`<line x1="${cx - 22}" y1="${y}" x2="${cx + 22}" y2="${y}" stroke="${_BAND_COLORS.bandStroke}" stroke-width="2"/>`);
+      }
+    }
+    // labels: university + dept (short) + admission_name chip + tag chips
+    const [unm, uextra] = _shortenUniv(u.university);
+    const dept = (u.department || '').slice(0, 8);
+    const adm = (u.admission_name || '').slice(0, 10);
+    const ly = PAD_TOP + PLOT_H + 16;
+    parts.push(`<text x="${cx}" y="${ly}" text-anchor="middle" font-size="10" font-weight="600" fill="#1f2937">${unm}</text>`);
+    parts.push(`<text x="${cx}" y="${ly + 12}" text-anchor="middle" font-size="9" fill="#374151">${dept}</text>`);
+    if (adm) {
+      parts.push(`<text x="${cx}" y="${ly + 24}" text-anchor="middle" font-size="8" fill="#6b7280">[${adm}]</text>`);
+    }
+    const tagTxt = (u.tags && u.tags.length) ? u.tags.join('/') : '';
+    if (tagTxt) {
+      parts.push(`<text x="${cx}" y="${ly + 36}" text-anchor="middle" font-size="8" fill="#b45309">${tagTxt}</text>`);
+    }
+    // Turn 31-150: strategy pill under tag line
+    try { parts.push(_strategyPillSvg(cx, ly + 48, u)); } catch(_) {}
+  });
+  if (studentGrade9 != null && isFinite(studentGrade9)) {
+    const ys = _yScaleSusi(studentGrade9, PAD_TOP, PLOT_H);
+    parts.push(`<line id="bandStudentLine" x1="${PAD_L}" y1="${ys}" x2="${W - PAD_R}" y2="${ys}" stroke="${_BAND_COLORS.student}" stroke-width="2" stroke-dasharray="6,4"/>`);
+    parts.push(`<text x="${W - PAD_R - 4}" y="${ys - 4}" text-anchor="end" font-size="10" fill="${_BAND_COLORS.student}" font-weight="600">내 내신 ${Number(studentGrade9).toFixed(2)}</text>`);
+  }
+  parts.push('</svg>');
+  host.innerHTML = parts.join('');
+  // caveat below chart
+  const excl = vs.excluded || {};
+  const exclLine = `별도 처리: 특수전형 ${excl.special||0}건 · 정시 ${excl.jeongsi||0}건 · 컷없음 ${excl.no_cut||0}건 · 이상치 ${excl.anomaly||0}건`;
+  if (cav) {
+    cav.innerHTML =
+      '<div data-band-caveat="detail">이 차트는 대학 전체 합격선이 아니라, 선택된 학과·전형의 50~70%컷 참고 구간입니다.</div>'
+      + `<div style="margin-top:4px;">${vs.caveat || ''}</div>`
+      + `<div style="margin-top:4px;color:#9ca3af;">${exclLine}</div>`
+      // Turn 31-150: strategy legend
+      + _strategyLegendHtml();
+  }
+}
+
+// Turn 31-146b: toggle between university_summary and detail views.
+function toggleBandView() {
+  const btn = document.getElementById('bandViewToggle');
+  if (!btn) return;
+  const cur = btn.dataset.view || 'university_summary';
+  const sg = window._fsLastStudentGrade9;
+  const heading = document.getElementById('bandChartHeading');
+  const subtitle = document.getElementById('bandChartSubtitle');
+  if (cur === 'university_summary') {
+    const vsd = window._fsLastDetailVisualSummary;
+    if (!vsd || !(vsd.detail_rows || []).length) {
+      console.warn('[31-146b] no detail rows available');
+      return;
+    }
+    btn.dataset.view = 'detail';
+    btn.textContent = '대학별 요약으로';
+    window._fsActiveBandView = 'detail';
+    try { renderDetailBandChart(vsd, sg); }
+    catch (e) { console.error('[31-146b] renderDetailBandChart:', e); }
+  } else {
+    btn.dataset.view = 'university_summary';
+    btn.textContent = '학과·전형별 상세 보기';
+    window._fsActiveBandView = 'university_summary';
+    if (heading) heading.textContent = '대학별 가능권 차트';
+    if (subtitle) subtitle.textContent = '검색된 학과·전형의 대학별 요약 · 50~70%컷 기준';
+    try { renderBandChart(window._fsLastVisualSummary, sg); }
+    catch (e) { console.error('[31-146b] renderBandChart (back):', e); }
+  }
+  // Turn 31-146b: rewrite sessionStorage completion snapshot so parent chat's
+  // continueFromTool() picks up the active view's visual_summary.
+  try { _fsRewriteCompletionSnapshotForActiveView(); } catch (e) { console.warn('[31-146b] rewrite snapshot:', e); }
+}
+
+// Turn 31-169b: schema 2.1 정규화 — 모든 admission_search payload write path 공통.
+// visual_summary 유무에 따라 display_hint(table) 자동 토글. summary_text 보장.
+function _fsNormalizePayloadV21(payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  payload.schema_version = '2.1';
+  const struct = payload.structured = (payload.structured || {});
+  // summary_text 보장 (구버전 summary 가 string 이면 그대로 alias)
+  if (!payload.summary_text) {
+    if (typeof payload.summary === 'string' && payload.summary) {
+      payload.summary_text = payload.summary;
+    }
+  }
+  // 구버전 컨슈머용 summary 가 비어있고 summary_text 만 있으면 backfill
+  if (!payload.summary && payload.summary_text) {
+    payload.summary = payload.summary_text;
+  }
+  // display_hint 토글: visual_summary 있으면 제거 (기존 band-chart 경로 사용), 없고 recent_views 있으면 table 힌트.
+  if (struct.visual_summary) {
+    if (struct.display_hint) delete struct.display_hint;
+  } else if (Array.isArray(struct.recent_views) && struct.recent_views.length) {
+    struct.display_hint = { type: 'table', source: 'recent_views' };
+  }
+  return payload;
+}
+
+function _fsRewriteCompletionSnapshotForActiveView() {
+  const KEY = 'admission_search_last_completion';
+  const raw = sessionStorage.getItem(KEY);
+  if (!raw) return;
+  const payload = JSON.parse(raw);
+  if (!payload || !payload.structured) return;
+  const active = window._fsActiveBandView || 'university_summary';
+  const vsUni = window._fsLastVisualSummary || null;
+  const vsDet = window._fsLastDetailVisualSummary || null;
+  payload.structured.visual_summary = (active === 'detail' && vsDet) ? vsDet : vsUni;
+  payload.structured.visual_summary_view = active;
+  payload.structured.visual_summary_detail = vsDet;
+  _fsNormalizePayloadV21(payload);
+  sessionStorage.setItem(KEY, JSON.stringify(payload));
+}
+
+function fRenderResults(results) {
+  const c = document.getElementById('fs-results');
+  if (!results.length) { c.innerHTML = '<div style="padding:20px;text-align:center;color:#999;">조건에 맞는 대학이 없습니다.</div>'; return; }
+  // Turn 31-174 A3: 9등급제 환산 캡션 (수시 커트라인 모드 전용)
+  const _isRecMode174 = (new URLSearchParams(location.search).get('mode') === 'university_recommend');
+  const _captionHtml = _isRecMode174
+    ? '<div style="margin:0 0 8px 0;padding:6px 10px;background:#fffbeb;border-left:3px solid #f59e0b;border-radius:4px;font-size:11px;color:#78350f;line-height:1.5;">※ 50%/70% 컷은 <b>9등급제 환산값</b>입니다. 5등급 학년이면 도크의 5↔9 변환을 참고하세요.</div>'
+    : '';
+  c.dataset._caption174 = _captionHtml;
+  window._fsLastRows = results;
+  const _isRecMode = (new URLSearchParams(location.search).get('mode') === 'university_recommend');
+  const filtered = (_isRecMode && !window._fsShowJeongsi) ? results.filter(r => !_fsIsJeongsi(r)) : results;
+  _fsWriteCompletionSnapshot(filtered);
+  const sorted = _fsSortRows(filtered);
+  const thBase = 'padding:8px;cursor:pointer;user-select:none;';
+  // Turn 31-164a: 수시 커트라인 리브랜드 — 정시 포함 토글 제거 (수시 전용).
+  const _toggle = '';
+  let h = _toggle + '<table class="fs-table" style="width:100%;font-size:13px;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;"><thead><tr style="background:#f9fafb;">'
+    + '<th style="padding:8px;">대학</th>'
+    + '<th style="padding:8px;">학과</th>'
+    + '<th style="padding:8px;">전형</th>'
+    + '<th style="padding:8px;">검토수준</th>'
+    + `<th data-sort="cut_50" style="${thBase}" onclick="fApplySort('cut_50')">50%컷 (9등급)${_fsArrow('cut_50')}</th>`
+    + `<th data-sort="cut_70" style="${thBase}" onclick="fApplySort('cut_70')">70%컷 (9등급)${_fsArrow('cut_70')}</th>`
+    + `<th data-sort="competition" style="${thBase}" onclick="fApplySort('competition')">경쟁률${_fsArrow('competition')}</th>`
+    + '</tr></thead><tbody>';
+  sorted.forEach(r => {
+    const c50 = r.cut_50 != null ? r.cut_50.toFixed(2) : '-';
+    const c70 = r.cut_70 != null ? r.cut_70.toFixed(2) : '-';
+    const comp = r.competition != null ? r.competition.toFixed(1)+':1' : '-';
+    const vd = r.verdict ? `<span title="${r.verdict_desc||''}" style="font-size:11px;color:#444;">${r.verdict}</span>` : '<span style="color:#aaa;">-</span>';
+    h += `<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:6px 8px;">${r.university}</td><td style="padding:6px 8px;">${r.department}</td><td style="padding:6px 8px;font-size:11px;">${r.admission_name||''}</td><td style="padding:6px 8px;">${vd}</td><td style="padding:6px 8px;font-weight:600;">${c50}</td><td style="padding:6px 8px;">${c70}</td><td style="padding:6px 8px;">${comp}</td></tr>`;
+  });
+  h += '</tbody></table>';
+  // Turn 31-174 A3: prepend 9등급 환산 캡션
+  c.innerHTML = (c.dataset._caption174 || '') + h;
+}
+
+// ── Turn 31-147: 정시 (jeongsi) 트랙 ──────────────────────────────────────────
+// y-axis: 백분위 100 top → 0 bottom (수시 inverted-down 등급 축과 정반대 의미를 가짐).
+window._fsActiveTrack = 'susi';
+window._fsLastJeongsiVS = null;
+window._fsLastStudentPctAvg = null;
+function _jsReadInputs() {
+  const k = parseFloat((document.getElementById('js_k')||{}).value);
+  const m = parseFloat((document.getElementById('js_m')||{}).value);
+  const i1 = parseFloat((document.getElementById('js_i1')||{}).value);
+  const i2 = parseFloat((document.getElementById('js_i2')||{}).value);
+  return { k, m, i1, i2 };
+}
+function _jsComputeAvg() {
+  const { k, m, i1, i2 } = _jsReadInputs();
+  if ([k,m,i1,i2].some(v => isNaN(v) || v < 0 || v > 100)) return null;
+  const iavg = (i1 + i2) / 2;
+  return (k + m + iavg) / 3;
+}
+function _jsRefreshAvgLabel() {
+  const el = document.getElementById('js_avg'); if (!el) return;
+  const v = _jsComputeAvg();
+  el.textContent = (v == null) ? '평균 -' : `평균 ${v.toFixed(1)}`;
+}
+['js_k','js_m','js_i1','js_i2'].forEach(id => {
+  document.addEventListener('input', e => {
+    if (e.target && e.target.id === id) _jsRefreshAvgLabel();
+  });
+});
+function switchTrack(t) {
+  window._fsActiveTrack = t;
+  const sB = document.getElementById('trackTabSusi');
+  const jB = document.getElementById('trackTabJeongsi');
+  const jP = document.getElementById('jeongsiInputPanel');
+  const tog = document.getElementById('bandViewToggle');
+  const wrap = document.getElementById('bandChartWrap');
+  const heading = document.getElementById('bandChartHeading');
+  const subtitle = document.getElementById('bandChartSubtitle');
+  if (sB) { sB.style.background = t==='susi'?'#1d4ed8':'#e5e7eb'; sB.style.color = t==='susi'?'#fff':'#1f2937'; }
+  if (jB) { jB.style.background = t==='jeongsi'?'#1d4ed8':'#e5e7eb'; jB.style.color = t==='jeongsi'?'#fff':'#1f2937'; }
+  if (jP) jP.style.display = (t==='jeongsi') ? 'block' : 'none';
+  if (tog) tog.style.display = (t==='jeongsi') ? 'none' : (tog.dataset._sav || 'inline-block');
+  if (wrap) { wrap.dataset.track = t; wrap.style.display = 'block'; }
+  if (t === 'jeongsi') {
+    if (heading) heading.textContent = '정시 백분위 참고 차트';
+    if (subtitle) subtitle.textContent = '국수탐 평균 백분위 기준 단순 참고';
+    _jsRefreshAvgLabel();
+    if (window._fsLastJeongsiVS) {
+      try { renderJeongsiChart(window._fsLastJeongsiVS, window._fsLastStudentPctAvg); } catch(e){ console.error('[31-147] renderJeongsiChart:', e); }
+    } else {
+      const host = document.getElementById('bandChartHost');
+      if (host) host.innerHTML = '<div style="padding:24px;text-align:center;color:#6b7280;font-size:13px;">국수탐 백분위를 입력하고 정시 차트 그리기를 눌러주세요.</div>';
+      const cav = document.getElementById('bandCaveat');
+      if (cav) cav.innerHTML = '';
+    }
+  } else {
+    if (heading) heading.textContent = '대학별 가능권 차트';
+    if (subtitle) subtitle.textContent = '검색된 학과·전형의 대학별 요약 · 50~70%컷 기준';
+    if (window._fsLastVisualSummary) {
+      try { renderBandChart(window._fsLastVisualSummary, window._fsLastStudentGrade9); } catch(e){ console.error('[31-147] renderBandChart back:', e); }
+    }
+  }
+  try { _fsRewriteCompletionSnapshotForActiveTrack(); } catch(_) {}
+}
+async function runJeongsiSearch() {
+  return; // This old suite route is not supported by the local product.
+  const st = document.getElementById('fs-status');
+  const { k, m, i1, i2 } = _jsReadInputs();
+  if ([k,m,i1,i2].some(v => isNaN(v) || v < 0 || v > 100)) {
+    if (st) st.textContent = '국·수·탐 백분위를 0~100 사이로 입력하세요.';
+    return;
+  }
+  const params = new URLSearchParams({
+    korean_pct: String(k), math_pct: String(m),
+    inquiry1_pct: String(i1), inquiry2_pct: String(i2),
+    year: '2025', max_universities: '20',
+  });
+  if (st) st.textContent = '정시 데이터 로드 중…';
+  try {
+    const r = await fetch(`/cutoff/search_jeongsi?${params.toString()}`);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    window._fsLastJeongsiVS = d.visual_summary || null;
+    try { window._fsLastAlumniOverlay = d.alumni_overlay || null; } catch(_) {}
+    window._fsLastStudentPctAvg = d.student_percentile_avg;
+    if (st) st.textContent = `정시 ${(d.row_count_input||0)}행 → 상위 ${((d.visual_summary||{}).universities||[]).length}개 대학`;
+    renderJeongsiChart(d.visual_summary, d.student_percentile_avg);
+    _fsRewriteCompletionSnapshotForActiveTrack();
+  } catch(e) {
+    console.error('[31-147] runJeongsiSearch:', e);
+    if (st) st.textContent = '정시 차트 로드 실패 (잠시 후 다시 시도)';
+  }
+}
+function _yScalePct(v, padTop, plotH) {
+  // 100 → top, 0 → bottom. 수시 등급(1=top)과 의미는 같지만 축 방향이 반대.
+  const clamped = Math.max(0, Math.min(100, v));
+  return padTop + ((100 - clamped) / 100) * plotH;
+}
+function renderJeongsiChart(vs, studentPctAvg) {
+  const wrap = document.getElementById('bandChartWrap');
+  const host = document.getElementById('bandChartHost');
+  const cav = document.getElementById('bandCaveat');
+  if (!wrap || !host) return;
+  const items = (vs && vs.universities) || [];
+  wrap.style.display = 'block';
+  if (!items.length) {
+    host.innerHTML = '<div style="padding:24px;text-align:center;color:#6b7280;font-size:13px;">표시할 정시 대학이 없습니다.</div>';
+    if (cav) cav.innerHTML = '';
+    return;
+  }
+  const N = items.length;
+  const SLOT = 78, PAD_L = 56, PAD_R = 16, PAD_TOP = 28, PLOT_H = 320, PAD_BOT = 80;
+  const W = PAD_L + SLOT * Math.max(N, 4) + PAD_R;
+  const H = PAD_TOP + PLOT_H + PAD_BOT;
+  const parts = [];
+  parts.push(`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="정시 백분위 참고 차트" style="display:block;">`);
+  for (const g of [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0]) {
+    const y = _yScalePct(g, PAD_TOP, PLOT_H);
+    parts.push(`<line x1="${PAD_L}" y1="${y}" x2="${W - PAD_R}" y2="${y}" stroke="${_BAND_COLORS.grid}" stroke-width="1"/>`);
+    parts.push(`<text x="${PAD_L - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6b7280">${g}</text>`);
+  }
+  items.forEach((u, i) => {
+    const cx = PAD_L + SLOT * i + SLOT / 2;
+    const p70 = u.pct70_median, p50 = u.pct50_median;
+    const pg = u.primary_group || '군 미상';
+    const gColor = _JEONGSI_GROUP_COLORS[pg] || _JEONGSI_GROUP_COLORS['군 미상'];
+    if (u.mode === 'band' && p70 != null && p50 != null) {
+      const yTop = _yScalePct(Math.max(p50, p70), PAD_TOP, PLOT_H);
+      const yBot = _yScalePct(Math.min(p50, p70), PAD_TOP, PLOT_H);
+      const bw = 38;
+      parts.push(`<rect data-group="${pg}" x="${cx - bw/2}" y="${yTop}" width="${bw}" height="${Math.max(2, yBot - yTop)}" fill="${gColor}22" stroke="${gColor}" stroke-width="1.5" rx="3"/>`);
+      const yM = _yScalePct(p70, PAD_TOP, PLOT_H);
+      parts.push(`<circle cx="${cx}" cy="${yM}" r="4" fill="${gColor}" stroke="#1f2937" stroke-width="0.5"/>`);
+    } else if (p70 != null) {
+      const y = _yScalePct(p70, PAD_TOP, PLOT_H);
+      parts.push(`<line data-group="${pg}" x1="${cx - 22}" y1="${y}" x2="${cx + 22}" y2="${y}" stroke="${gColor}" stroke-width="3"/>`);
+      parts.push(`<circle cx="${cx}" cy="${y}" r="3.5" fill="${gColor}" stroke="#1f2937" stroke-width="0.5"/>`);
+    }
+    // primary_group chip above the marker
+    if (p70 != null) {
+      const yChip = _yScalePct(p70, PAD_TOP, PLOT_H) - 14;
+      parts.push(`<rect data-group-chip="${pg}" x="${cx - 16}" y="${yChip - 8}" width="32" height="13" rx="6" fill="${gColor}" opacity="0.92"/>`);
+      parts.push(`<text x="${cx}" y="${yChip + 1}" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">${pg}</text>`);
+    }
+    const [nm, extra] = _shortenUniv(u.university);
+    const ly = PAD_TOP + PLOT_H + 16;
+    parts.push(`<text x="${cx}" y="${ly}" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">${nm}</text>`);
+    if (extra) parts.push(`<text x="${cx}" y="${ly + 13}" text-anchor="middle" font-size="9" fill="#6b7280">(${extra})</text>`);
+    parts.push(`<text x="${cx}" y="${ly + (extra ? 26 : 13)}" text-anchor="middle" font-size="9" fill="#9ca3af">N=${u.row_count} · 70%컷 ${p70 != null ? p70 : '-'}</text>`);
+    // Turn 31-150: strategy pill under N=... line (distinct from group chip above marker).
+    try { parts.push(_strategyPillSvg(cx, ly + (extra ? 26 : 13) + 8, u)); } catch(_) {}
+    // Turn 31-149: alumni overlay badge (jeongsi track) — separate from strategy pill.
+    try {
+      const _ov = (typeof window !== 'undefined') ? window._fsLastAlumniOverlay : null;
+      parts.push(_alumniBadgeSvg(cx, ly + 22, u.university, _ov, false));
+    } catch(_) {}
+  });
+  if (studentPctAvg != null && isFinite(studentPctAvg)) {
+    const ys = _yScalePct(studentPctAvg, PAD_TOP, PLOT_H);
+    parts.push(`<line id="jeongsiStudentLine" x1="${PAD_L}" y1="${ys}" x2="${W - PAD_R}" y2="${ys}" stroke="${_BAND_COLORS.student}" stroke-width="2" stroke-dasharray="6,4"/>`);
+    // Turn 31-148: student percentile badge (filled label) so users always see "내 국수탐 평균 NN.N".
+    const badgeText = `내 국수탐 평균 ${Number(studentPctAvg).toFixed(1)}`;
+    const bw = 8 * badgeText.length + 12;
+    const bx = W - PAD_R - bw - 4;
+    parts.push(`<rect id="jeongsiStudentBadge" x="${bx}" y="${ys - 18}" width="${bw}" height="16" rx="8" fill="${_BAND_COLORS.student}"/>`);
+    parts.push(`<text x="${bx + bw/2}" y="${ys - 6}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${badgeText}</text>`);
+  }
+  parts.push('</svg>');
+  host.innerHTML = parts.join('');
+  if (cav) {
+    const excl = vs.excluded || {};
+    const exclLine = `별도 처리: 수시 ${excl.susi||0}행 제외 · 컷없음 ${excl.no_cut||0}건 · 이상치 ${excl.anomaly||0}건`;
+    // Turn 31-148: group color legend.
+    const legendItems = ['가군', '나군', '다군', '군 미상'].map(g => {
+      const c = _JEONGSI_GROUP_COLORS[g];
+      return `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};"></span>${g}</span>`;
+    }).join('');
+    cav.innerHTML =
+      '<div id="jeongsiLegend" style="display:flex;flex-wrap:wrap;font-size:11px;color:#374151;margin-bottom:6px;line-height:1.7;">'
+        + legendItems
+      + '</div>'
+      + '<div data-band-caveat="jeongsi">실제 대학별 환산점수와 반영비율은 다를 수 있습니다.</div>'
+      + `<div style="margin-top:4px;">${vs.caveat || ''}</div>`
+      + `<div style="margin-top:4px;color:#9ca3af;">${exclLine}</div>`
+      + ((typeof window !== 'undefined' && window._fsLastAlumniOverlay && window._fsLastAlumniOverlay.enabled)
+          ? ('<div style="margin-top:6px;font-size:11px;color:#374151;" data-alumni-legend="jeongsi">'
+              + _alumniLegendHtml(window._fsLastAlumniOverlay) + '</div>'
+            + '<div data-alumni-caveat="jeongsi" style="margin-top:4px;color:#831843;font-size:11px;">'
+              + (window._fsLastAlumniOverlay.caveat || '개인정보 보호를 위해 3건 이상 집계된 대학만 표시합니다.')
+              + '</div>')
+          : '')
+      // Turn 31-150: strategy legend
+      + _strategyLegendHtml();
+  }
+  // Turn 31-148: results table beneath chart with 모집군 column.
+  _renderJeongsiResultsTable(items);
+  // Turn 31-160a: extended toggle (jeongsi)
+  try { renderExtendedToggle(vs, 'jeongsi'); } catch(e) { console.error('[31-160a] renderExtendedToggle jeongsi:', e); }
+}
+
+// Turn 31-148 — 정시 results table (separate from SVG chart). 5 cols incl. 모집군.
+function _renderJeongsiResultsTable(items) {
+  const host = document.getElementById('bandChartHost');
+  if (!host) return;
+  let tbl = document.getElementById('jeongsiResultsTable');
+  if (tbl) tbl.remove();
+  if (!items || !items.length) return;
+  const rows = items.map(u => {
+    const pg = u.primary_group || '군 미상';
+    const gc = u.group_counts || {};
+    const tooltip = `가군 ${gc['가군']||0} · 나군 ${gc['나군']||0} · 다군 ${gc['다군']||0} · 군 미상 ${gc['군 미상']||0}`;
+    const color = _JEONGSI_GROUP_COLORS[pg] || '#9ca3af';
+    const groupCell = `<span data-group-cell="${pg}" title="${tooltip}" style="display:inline-block;padding:1px 8px;background:${color};color:#fff;border-radius:8px;font-size:11px;font-weight:600;">${pg}</span>`;
+    const depts = (u.sample_departments||[]).slice(0,3).join(', ') || '-';
+    const p70 = (u.pct70_median != null) ? u.pct70_median : '-';
+    const sCls = u.strategy_class || 'hold';
+    const sLab = u.strategy_label || _STRATEGY_LABELS[sCls] || '판단 보류';
+    const sColor = _STRATEGY_COLORS[sCls] || '#9ca3af';
+    const sTip = (u.strategy_reason || '').replace(/"/g, '&quot;');
+    const stratCell = `<span data-strategy-cell="${sCls}" title="${sTip}" style="display:inline-block;padding:1px 8px;background:${sColor};color:#fff;border-radius:8px;font-size:11px;font-weight:600;">${sLab}</span>`;
+    return `<tr>
+      <td style="padding:4px 8px;font-weight:600;">${u.university||'-'}</td>
+      <td style="padding:4px 8px;">${groupCell}</td>
+      <td style="padding:4px 8px;text-align:right;">${p70}</td>
+      <td style="padding:4px 8px;">${stratCell}</td>
+      <td style="padding:4px 8px;color:#6b7280;font-size:11px;">${depts}</td>
+      <td style="padding:4px 8px;text-align:right;color:#9ca3af;font-size:11px;">${u.row_count||0}건</td>
+    </tr>`;
+  }).join('');
+  const html = `
+    <div id="jeongsiResultsTable" style="margin-top:10px;overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <thead><tr style="background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+          <th style="padding:6px 8px;text-align:left;">대학</th>
+          <th style="padding:6px 8px;text-align:left;">모집군</th>
+          <th style="padding:6px 8px;text-align:right;">70%컷 백분위</th>
+          <th style="padding:6px 8px;text-align:left;">전략 분류</th>
+          <th style="padding:6px 8px;text-align:left;">포함 모집단위</th>
+          <th style="padding:6px 8px;text-align:right;">표본</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  host.insertAdjacentHTML('afterend', html);
+}
+function _fsRewriteCompletionSnapshotForActiveTrack() {
+  // Turn 31-169b: jeongsi/susi 트랙 토글 시에도 schema 2.1 + summary_text 보장.
+  const KEY = 'admission_search_last_completion';
+  const raw = sessionStorage.getItem(KEY);
+  const active = window._fsActiveTrack || 'susi';
+  let payload;
+  try { payload = raw ? JSON.parse(raw) : null; } catch(_) { payload = null; }
+  if (active === 'jeongsi') {
+    const vs = window._fsLastJeongsiVS;
+    if (!vs) return;
+    payload = payload || { type: 'TOOL_COMPLETION', tool: 'admission_search', completed_at: new Date().toISOString(), structured: {} };
+    payload.structured = payload.structured || {};
+    payload.structured.visual_summary = vs;
+    payload.structured.visual_summary_view = 'jeongsi_university_summary';
+    payload.structured.track = 'jeongsi';
+    payload.structured.student_percentile_avg = window._fsLastStudentPctAvg;
+    const top = ((vs.universities)||[]).slice(0,5).map(u => u.university);
+    const summaryText = `정시 백분위 참고: ${top.join(', ') || '대학 없음'}`;
+    payload.summary = summaryText;
+    payload.summary_text = summaryText;
+    payload.completed_at = new Date().toISOString();
+    _fsNormalizePayloadV21(payload);
+    sessionStorage.setItem(KEY, JSON.stringify(payload));
+  } else if (payload && payload.structured) {
+    // susi: ensure track flagged + schema 2.1 정규화
+    payload.structured.track = 'susi';
+    _fsNormalizePayloadV21(payload);
+    sessionStorage.setItem(KEY, JSON.stringify(payload));
+  }
+}
+
+// ── 앱 시작 ──
+initDetailTab();
+initGradeTab();
+
+// ── Turn 31-99: ?mode=... deep-link → 탭 자동 선택 ──
+// guidance-ai chat.html 의 3-button 카드(cutoff_view/score_major_match/university_recommend)
+// 가 iframe url 에 mode 쿼리를 붙이므로, 로드시 해당 탭으로 전환한다.
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const mode = new URLSearchParams(window.location.search).get('mode');
+    const _MODE_TO_TAB = {
+      cutoff_view: 'detail',          // 4개년 입결 보기
+      score_major_match: 'grade',     // 내 성적으로 학과 찾기
+      university_recommend: 'grade', // 동일 척도의 과거 입결만 비교
+    };
+    const target = _MODE_TO_TAB[mode];
+    if (!target) return;
+    // Turn 31-100: switchTab 이 refactor 되어 외부 호출 가능 (event.target 제거).
+    switchTab(target);
+    // Turn 31-116: single-purpose UX — when dock-launched with a specific mode,
+    // hide the tab bar (user already picked the function) and rename the header
+    // to the mode-specific label. Manual opens (no mode param) keep tabs.
+    const _MODE_TITLES = {
+      cutoff_view: '전형별 입결',
+      score_major_match: '내 성적으로 학과 찾기',
+      university_recommend: '9등급 내신과 과거 입결 비교',
+    };
+    const tabBar = document.querySelector('.tabs');
+    if (tabBar) tabBar.style.display = 'none';
+    const h1 = document.querySelector('.header h1');
+    if (h1 && _MODE_TITLES[mode]) h1.textContent = '📊 ' + _MODE_TITLES[mode];
+    // Turn 31-134 Issue 5: cutoff_view dock-launch 시 전체 대학 리스트가 비어 있어
+    // '대학검색이 안 된다' 는 인상을 줬다. 진입 즉시 전체 대학을 펼쳐 준다.
+    if (mode === 'cutoff_view') {
+      setTimeout(() => { try { showUnivsByRegion(''); } catch(_) {} }, 100);
+    }
+    if (mode === 'score_major_match') {
+      const grade = Number(new URLSearchParams(window.location.search).get('grade'));
+      if (Number.isFinite(grade) && grade >= 1 && grade <= 9) {
+        setTimeout(() => {
+          const input = document.getElementById('my-grade');
+          if (!input) return;
+          input.value = String(grade);
+          runGradeSearch();
+        }, 250);
+      }
+    }
+    // Turn 31-164a: 수시 커트라인(university_recommend) — 정시 UI 일괄 숨김. 기본값 수시 고정.
+    if (mode === 'university_recommend') {
+      try {
+        var _jeongsiBtn = document.getElementById('fs-atype-jeongsi-btn');
+        if (_jeongsiBtn) _jeongsiBtn.style.display = 'none';
+        var _trackTabs = document.getElementById('trackTabs');
+        if (_trackTabs) _trackTabs.style.display = 'none';
+        var _jeongsiPanel = document.getElementById('jeongsiInputPanel');
+        if (_jeongsiPanel) _jeongsiPanel.style.display = 'none';
+        if (typeof _fs === 'object' && _fs) _fs.atype = '수시';
+        window._fsShowJeongsi = false;
+      } catch (_) {}
+    }
+  } catch (e) { console.warn('[Turn 31-99] mode-parse failed:', e); }
+});
+
+// ── Turn 31-99: university_recommend 탭 fallback wrapper ──
+// 백엔드 incomplete 시 학생 친화적 메시지로 대체 (원래 에러는 console.error 유지).
+const _origFRunSearch = (typeof fRunSearch === 'function') ? fRunSearch : null;
+if (_origFRunSearch) {
+  fRunSearch = async function() {
+    const st = document.getElementById('fs-status');
+    try {
+      return await _origFRunSearch.apply(this, arguments);
+    } catch (e) {
+      console.error('[Turn 31-99] university_recommend fallback:', e);
+      if (st) st.textContent = "적정 대학 탐색 기능을 준비 중입니다. 현재는 '4개년 입결보기' 또는 '내 성적으로 학과 찾기'를 먼저 이용해 주세요.";
+      const c = document.getElementById('fs-results');
+      if (c) c.innerHTML = '<div style="padding:16px;text-align:center;color:#6b7280;font-size:13px;">적정 대학 탐색 기능을 준비 중입니다. 현재는 \'4개년 입결보기\' 또는 \'내 성적으로 학과 찾기\'를 먼저 이용해 주세요.</div>';
+    }
+  };
+}
+
+// ── Turn 31-18: chat reintegration (TOOL_COMPLETION postMessage) ──
+// 학생이 admission_search iframe 에서 본 (대학, 학과, 전형) 누적 → 닫힐 때 parent chat 으로 송신.
+// 박사논문 contract: { type:"TOOL_COMPLETION", tool:"admission_search", summary, structured }
+const _VIEW_LOG = [];
+function _logView(entry) {
+  if (!entry || !entry.univ) return;
+  // Start a new batch after an explicit handoff preview. Do not re-attach
+  // earlier lookups that the student may have dismissed.
+  if (_emitted) {
+    _VIEW_LOG.length = 0;
+    _emitted = false;
+  }
+  const last = _VIEW_LOG[_VIEW_LOG.length - 1];
+  if (last && last.univ === entry.univ && last.dept === entry.dept && last.type === entry.type) return;
+  _VIEW_LOG.push(Object.assign({}, entry, { ts: new Date().toISOString() }));
+  if (_VIEW_LOG.length > 30) _VIEW_LOG.splice(0, _VIEW_LOG.length - 30);
+}
+let _emitted = false;
+function _emitToolCompletion(event) {
+  if (_emitted) return;
+  const _mode = new URLSearchParams(location.search).get('mode');
+  if (gradeSelected.size) {
+    // Closing or navigating the frame is not consent to transfer a selection.
+    if (event instanceof Event) return;
+    const selected = Array.from(gradeSelected.values());
+    const grade = Number(document.getElementById('my-grade').value);
+    const payload = {
+      type: 'TOOL_COMPLETION', tool: 'admission_search', schema_version: '3.0',
+      completed_at: new Date().toISOString(), source_version: 'local-cutoff',
+      summary: '학생이 선택한 과거 입결 비교 결과',
+      structured: {mode: 'score_major_match', grade_system: '9', student_grade: grade,
+        region: gradeState.region || '전체', category: gradeState.category || '전체', selected_results: selected},
+    };
+    if (window.parent && window.parent !== window) window.parent.postMessage(payload, window.location.origin);
+    return;
+  }
+  // A score search requires an explicit row selection; never fall back to
+  // unrelated university views retained from another screen.
+  if (_mode === 'score_major_match') return;
+  if (!_VIEW_LOG.length) return;
+  _emitted = true;
+  const recent = _VIEW_LOG.slice(-10);
+  const seen = new Set(); const items = [];
+  for (const v of recent) {
+    const k = `${v.univ}/${v.dept || '-'}/${v.type || '-'}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    items.push(`${v.univ}${v.dept ? ' ' + v.dept : ''}${v.type ? ' (' + v.type + ')' : ''}`);
+  }
+  // Turn 31-169: schema 2.1 — summary_text + 조건부 display_hint (recent_views table).
+  const summary = items.length
+    ? `${items.slice(0, 5).join(', ')} 입결 조회`
+    : '입결 조회 종료';
+  const _vsActive2 = ((window._fsActiveTrack === 'jeongsi' && window._fsLastJeongsiVS)
+    ? window._fsLastJeongsiVS
+    : ((window._fsActiveBandView === 'detail' && window._fsLastDetailVisualSummary)
+        ? window._fsLastDetailVisualSummary
+        : (window._fsLastVisualSummary || null)));
+  const _structured2 = {
+    mode: _mode || null,
+    view_count: _VIEW_LOG.length,
+    viewed_universities: items.slice(0, 10),
+    recent_views: recent.map(v => ({
+      univ: v.univ, dept: v.dept, type: v.type, ts: v.ts,
+      year:            v.year            != null ? v.year            : null,
+      cutoff_50grade:  v.cutoff_50grade  != null ? v.cutoff_50grade  : null,
+      cutoff_70grade:  v.cutoff_70grade  != null ? v.cutoff_70grade  : null,
+      cutoff_50pct:    v.cutoff_50pct    != null ? v.cutoff_50pct    : null,
+      cutoff_70pct:    v.cutoff_70pct    != null ? v.cutoff_70pct    : null,
+      capacity:        v.capacity        != null ? v.capacity        : null,
+      competition:     v.competition     != null ? v.competition     : null,
+    })),
+    visual_summary: _vsActive2,
+    visual_summary_view: ((window._fsActiveTrack === 'jeongsi')
+      ? 'jeongsi_university_summary'
+      : (window._fsActiveBandView || 'university_summary')),
+    visual_summary_detail: (window._fsLastDetailVisualSummary || null),
+    track: (window._fsActiveTrack || 'susi'),
+    student_percentile_avg: (window._fsLastStudentPctAvg != null ? window._fsLastStudentPctAvg : null),
+  };
+  // visual_summary 없을 때만 table hint (band chart 와 충돌 방지).
+  if (!_vsActive2 && _structured2.recent_views && _structured2.recent_views.length) {
+    _structured2.display_hint = { type: 'table', source: 'recent_views' };
+  }
+  const payload = {
+    type: 'TOOL_COMPLETION',
+    tool: 'admission_search',
+    schema_version: '2.1',
+    summary_text: summary,
+    summary: summary,
+    completed_at: new Date().toISOString(),
+    structured: _structured2,
+  };
+  _fsNormalizePayloadV21(payload);  // Turn 31-169b: 공통 정규화 (defensive)
+  try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, window.location.origin); } catch (_) {}
+  try { if (window.opener) window.opener.postMessage(payload, window.location.origin); } catch (_) {}
+  try { sessionStorage.setItem('admission_search_last_completion', JSON.stringify(payload)); } catch (_) {}
+}
+window.addEventListener('beforeunload', _emitToolCompletion);
+window.addEventListener('pagehide', _emitToolCompletion);
+
+/* Turn 31-152 — debug build marker (hidden by default; debug-gated). */
+(function(){
+  try {
+    var qs = new URLSearchParams(location.search);
+    var enabled = qs.get('debug') === '1' || (function(){ try { return localStorage.getItem('DEBUG') === 'true'; } catch(_) { return false; } })();
+    if (!enabled) return;
+    var div = document.createElement('div');
+    div.id = '__build_marker';
+    div.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:99999;background:rgba(20,30,50,0.92);color:#9fe;font:11px/1.4 monospace;padding:6px 10px;border-radius:6px;border:1px solid #2E5BA0;max-width:340px;pointer-events:auto';
+    div.textContent = 'build: loading…';
+    document.body.appendChild(div);
+    fetch('/debug/runtime', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        div.innerHTML = ''
+          + '<b>build:</b> ' + (j.build_id||'?') + '<br>'
+          + 'vs=' + (j.visual_summary_schema_version||'?')
+          + ' strat=' + (j.strategy_schema_version||'?')
+          + ' alum=' + (j.alumni_overlay_schema_version||'?');
+      })
+      .catch(function(e){ div.textContent = 'build: fetch-error ' + e; });
+  } catch(_) {}
+})();
+</script>
+</body>
+</html>

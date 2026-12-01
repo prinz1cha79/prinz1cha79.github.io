@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:18081; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>진차로AI · Android 가상 상담 시험</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./pilot.css">
+  <script type="module" src="./pilot.mjs"></script>
+</head>
+<body>
+  <header class="pilot-header">진차로AI <span>Android 가상 상담 시험</span></header>
+  <main class="pilot-main">
+    <h1>휴대폰 로컬 상담 연결 시험</h1>
+    <p>준비된 가상 질문 두 개를 이 휴대폰의 Gemma에 보냅니다. 실제 상담 기록은 열거나 저장하지 않습니다.</p>
+    <section id="chat" class="pilot-chat" aria-label="가상 상담" aria-live="polite"></section>
+    <button type="button" id="pilot-start" disabled>가상 상담 시작</button>
+    <p id="pilot-status" role="status">진차로AI 앱에서 이 화면을 열어 주세요.</p>
+  </main>
+</body>
+</html>

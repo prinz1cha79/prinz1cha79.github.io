@@ -1,0 +1,16 @@
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:#152e26;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100% - 1.5rem,45rem);margin:0 auto 2rem}
+header{padding:1rem 0;border-bottom:1px solid #caded2;margin-bottom:1rem}
+h1{margin:0;font-size:1.55rem}header span{font-size:.9rem}
+button{font:inherit;border-radius:.55rem;border:1px solid #286247;background:white;color:#16402e;padding:.47rem .72rem}
+button:disabled{opacity:.5}#send,#prepare{background:#214a39;color:white}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+#install,details{border:1px solid #caded2;border-radius:.6rem;background:white;padding:.7rem}
+#status{min-height:1.6rem;font-size:.9rem}
+#chat{display:grid;gap:.65rem;margin:1rem 0}
+.turn{display:grid;gap:.45rem}.turn p{margin:0;padding:.6rem .75rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.65rem;background:white}
+.turn .user{justify-self:end;background:#e0efe8}.turn a{margin-right:.6rem;font-size:.9rem}
+.composer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.5rem;margin-bottom:1rem}
+.composer label{grid-column:1/-1}textarea{width:100%;min-height:2.7rem;border:1px solid #aac0b1;border-radius:.55rem;padding:.6rem;resize:vertical;font:inherit}

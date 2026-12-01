@@ -1,0 +1,35 @@
+.updates-open {
+  display: grid; place-items: center; flex: 0 0 auto; margin-left: 6px;
+  width: 34px; height: 34px; padding: 0; color: #dce6f5;
+  background: transparent; border: 1px solid #708099; border-radius: 8px; cursor: pointer;
+}
+.updates-open:hover { background: #2b3b55; color: white; }
+.updates-open:focus-visible, .updates-dialog :focus-visible { outline: 2px solid #4775ed; outline-offset: 2px; }
+.updates-dialog {
+  position: fixed; box-sizing: border-box; inset: 66px 14px auto auto; margin: 0;
+  width: min(40rem, calc(100% - 28px)); max-width: none; max-height: calc(100dvh - 80px);
+  padding: 18px; border: 1px solid #d6dfed; border-radius: 14px; overflow-y: auto;
+  background: #fff; color: #172640; box-shadow: 0 12px 38px #121f3633;
+}
+.updates-dialog::backdrop { background: #13223b28; }
+.updates-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.updates-head h2 { margin: 0; font-size: 1.042rem; }
+.updates-head button { padding: 6px 10px; border: 1px solid #cad6e7; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+.updates-dialog details + details { border-top: 1px solid #e5ebf4; }
+.updates-dialog summary {
+  display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; align-items: baseline;
+  gap: 9px; padding: 8px 3px; cursor: pointer; list-style: none;
+}
+.updates-dialog summary::marker { content: ""; }
+.updates-dialog summary::-webkit-details-marker { display: none; }
+.updates-dialog summary:hover, .updates-dialog details[open] > summary { background: #f1f5fc; }
+.updates-dialog summary strong { font-size: .917rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.updates-dialog summary span { color: #405a87; font-size: .8125rem; white-space: nowrap; }
+.updates-dialog time { font-size: .8125rem; color: #536780; font-variant-numeric: tabular-nums; }
+.updates-dialog p { margin: 0 3px 10px calc(5.4rem + 12px); font-size: .917rem; line-height: 1.55; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .updates-open { width: 30px; height: 32px; margin-left: 4px; }
+  .updates-dialog { top: 60px; max-height: calc(100dvh - 74px); }
+  .updates-dialog summary { grid-template-columns: 4.8rem minmax(0, 1fr) auto; gap: 5px; }
+  .updates-dialog p { margin-left: 3px; }
+}
