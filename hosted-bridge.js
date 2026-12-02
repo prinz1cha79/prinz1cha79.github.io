@@ -52,7 +52,7 @@
     if (downloadButton.disabled) return;
     downloadButton.disabled = true; downloadState.textContent = " 설치 파일을 확인하고 있습니다…";
     const names = ["part01", "part02", "part03", "part04"];
-    const expectedSizes = [16777216, 16777216, 16777216, 14919592];
+    const expectedSizes = [16777216, 16777216, 16777216, 14933988];
     try {
       const buffers = [];
       for (let index = 0; index < names.length; index += 1) {
@@ -65,7 +65,7 @@
       }
       const blob = new Blob(buffers, {type:"application/vnd.microsoft.portable-executable"});
       const digest = hex(new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer())));
-      if (digest !== "20e8e5885d122f665c0cc8d2ec119979e6292327bd34ce0d0df37314f842c8c4") throw new Error("설치 파일 검증에 실패했습니다.");
+      if (digest !== "82a16dbcbb0f989cbb90648672bc0d53fc74f21752f686d0306a86c1569cc0c0") throw new Error("설치 파일 검증에 실패했습니다.");
       installerUrl = URL.createObjectURL(blob); saveLink.href = installerUrl; saveLink.hidden = false; downloadButton.hidden = true;
       downloadState.textContent = " 준비가 끝났습니다. ‘설치 파일 저장하기’를 눌러 주세요.";
       clearTimeout(installerUrlTimer); installerUrlTimer = setTimeout(() => {
