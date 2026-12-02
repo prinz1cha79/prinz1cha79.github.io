@@ -1,0 +1,4516 @@
+{
+  "candidates": [
+    {
+      "abs_growth": 7407,
+      "candidate_front": "Advancements in Battery Materials",
+      "carded": "FCC-DRAFT-0003 (에너지 전환·소재)",
+      "count_2015": 7929,
+      "count_2024": 15336,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 93.4,
+      "topic_id": "T10018"
+    },
+    {
+      "abs_growth": 9038,
+      "candidate_front": "Electrocatalysts for Energy Conversion",
+      "carded": null,
+      "count_2015": 4460,
+      "count_2024": 13498,
+      "domain": "Physical Sciences",
+      "field": "Energy",
+      "flag": null,
+      "rel_growth_pct": 202.6,
+      "topic_id": "T10030"
+    },
+    {
+      "abs_growth": 4873,
+      "candidate_front": "Concrete and Cement Materials Research",
+      "carded": null,
+      "count_2015": 3803,
+      "count_2024": 8676,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 128.1,
+      "topic_id": "T10033"
+    },
+    {
+      "abs_growth": 10837,
+      "candidate_front": "Advanced Photocatalysis Techniques",
+      "carded": "FCC-DRAFT-0003 (에너지 전환·소재)",
+      "count_2015": 5458,
+      "count_2024": 16295,
+      "domain": "Physical Sciences",
+      "field": "Energy",
+      "flag": null,
+      "rel_growth_pct": 198.6,
+      "topic_id": "T10078"
+    },
+    {
+      "abs_growth": 4569,
+      "candidate_front": "Supercapacitor Materials and Fabrication",
+      "carded": null,
+      "count_2015": 4257,
+      "count_2024": 8826,
+      "domain": "Physical Sciences",
+      "field": "Materials Science",
+      "flag": null,
+      "rel_growth_pct": 107.3,
+      "topic_id": "T10179"
+    },
+    {
+      "abs_growth": 6498,
+      "candidate_front": "Natural Language Processing Techniques",
+      "carded": "FCC-DRAFT-0002 (AI/LLM 리터러시)",
+      "count_2015": 8391,
+      "count_2024": 14889,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 77.4,
+      "topic_id": "T10181"
+    },
+    {
+      "abs_growth": 11253,
+      "candidate_front": "Perovskite Materials and Applications",
+      "carded": null,
+      "count_2015": 2239,
+      "count_2024": 13492,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 502.6,
+      "topic_id": "T10247"
+    },
+    {
+      "abs_growth": 4934,
+      "candidate_front": "Advanced Battery Materials and Technologies",
+      "carded": null,
+      "count_2015": 1859,
+      "count_2024": 6793,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 265.4,
+      "topic_id": "T10281"
+    },
+    {
+      "abs_growth": 8096,
+      "candidate_front": "Neural Networks and Applications",
+      "carded": null,
+      "count_2015": 4929,
+      "count_2024": 13025,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 164.3,
+      "topic_id": "T10320"
+    },
+    {
+      "abs_growth": 8161,
+      "candidate_front": "Advanced Sensor and Energy Harvesting Materials",
+      "carded": null,
+      "count_2015": 3216,
+      "count_2024": 11377,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 253.8,
+      "topic_id": "T10338"
+    },
+    {
+      "abs_growth": 6418,
+      "candidate_front": "Liver Disease Diagnosis and Treatment",
+      "carded": null,
+      "count_2015": 7372,
+      "count_2024": 13790,
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "flag": null,
+      "rel_growth_pct": 87.1,
+      "topic_id": "T10351"
+    },
+    {
+      "abs_growth": 4241,
+      "candidate_front": "Nutrition and Health in Aging",
+      "carded": null,
+      "count_2015": 3813,
+      "count_2024": 8054,
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "flag": null,
+      "rel_growth_pct": 111.2,
+      "topic_id": "T10397"
+    },
+    {
+      "abs_growth": 8846,
+      "candidate_front": "Network Security and Intrusion Detection",
+      "carded": "FCC-DRAFT-0005 (정보보안·프라이버시)",
+      "count_2015": 3970,
+      "count_2024": 12816,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 222.8,
+      "topic_id": "T10400"
+    },
+    {
+      "abs_growth": 4418,
+      "candidate_front": "Diabetes Treatment and Management",
+      "carded": null,
+      "count_2015": 3293,
+      "count_2024": 7711,
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "flag": null,
+      "rel_growth_pct": 134.2,
+      "topic_id": "T10401"
+    },
+    {
+      "abs_growth": 5025,
+      "candidate_front": "Education Pedagogy and Practices",
+      "carded": null,
+      "count_2015": 7506,
+      "count_2024": 12531,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 66.9,
+      "topic_id": "T10457"
+    },
+    {
+      "abs_growth": 4665,
+      "candidate_front": "Advanced Memory and Neural Computing",
+      "carded": null,
+      "count_2015": 3146,
+      "count_2024": 7811,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 148.3,
+      "topic_id": "T10502"
+    },
+    {
+      "abs_growth": 4960,
+      "candidate_front": "Robotic Path Planning Algorithms",
+      "carded": "FCC-DRAFT-0012 (로봇·자율주행)",
+      "count_2015": 3326,
+      "count_2024": 8286,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 149.1,
+      "topic_id": "T10586"
+    },
+    {
+      "abs_growth": 6019,
+      "candidate_front": "Digital Marketing and Social Media",
+      "carded": "FCC-DRAFT-0011 (소셜미디어·미디어 리터러시)",
+      "count_2015": 6304,
+      "count_2024": 12323,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 95.5,
+      "topic_id": "T10609"
+    },
+    {
+      "abs_growth": 11540,
+      "candidate_front": "Smart Agriculture and AI",
+      "carded": "FCC-DRAFT-0006 (스마트농업)",
+      "count_2015": 1205,
+      "count_2024": 12745,
+      "domain": "Life Sciences",
+      "field": "Agricultural and Biological Sciences",
+      "flag": null,
+      "rel_growth_pct": 957.7,
+      "topic_id": "T10616"
+    },
+    {
+      "abs_growth": 5033,
+      "candidate_front": "Virtual Reality Applications and Impacts",
+      "carded": null,
+      "count_2015": 1422,
+      "count_2024": 6455,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 353.9,
+      "topic_id": "T10648"
+    },
+    {
+      "abs_growth": 8401,
+      "candidate_front": "Advanced Battery Technologies Research",
+      "carded": null,
+      "count_2015": 3629,
+      "count_2024": 12030,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 231.5,
+      "topic_id": "T10663"
+    },
+    {
+      "abs_growth": 6174,
+      "candidate_front": "Quantum Computing Algorithms and Architecture",
+      "carded": "FCC-DRAFT-0007 (양자컴퓨팅)",
+      "count_2015": 1935,
+      "count_2024": 8109,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 319.1,
+      "topic_id": "T10682"
+    },
+    {
+      "abs_growth": 6687,
+      "candidate_front": "Additive Manufacturing Materials and Processes",
+      "carded": "FCC-DRAFT-0009 (3D프린팅·디지털 제작)",
+      "count_2015": 1097,
+      "count_2024": 7784,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 609.6,
+      "topic_id": "T10705"
+    },
+    {
+      "abs_growth": 12903,
+      "candidate_front": "Microplastics and Plastic Pollution",
+      "carded": "FCC-DRAFT-0001 (미세플라스틱·지속가능성)",
+      "count_2015": 1379,
+      "count_2024": 14282,
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "flag": null,
+      "rel_growth_pct": 935.7,
+      "topic_id": "T10753"
+    },
+    {
+      "abs_growth": 9409,
+      "candidate_front": "Digital Transformation in Industry",
+      "carded": "FCC-DRAFT-0010 (디지털 전환)",
+      "count_2015": 804,
+      "count_2024": 10213,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 1170.3,
+      "topic_id": "T10763"
+    },
+    {
+      "abs_growth": 7459,
+      "candidate_front": "Privacy-Preserving Technologies in Data",
+      "carded": "FCC-DRAFT-0005 (정보보안·프라이버시)",
+      "count_2015": 1695,
+      "count_2024": 9154,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 440.1,
+      "topic_id": "T10764"
+    },
+    {
+      "abs_growth": 4792,
+      "candidate_front": "Electric Vehicles and Infrastructure",
+      "carded": null,
+      "count_2015": 2393,
+      "count_2024": 7185,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 200.3,
+      "topic_id": "T10768"
+    },
+    {
+      "abs_growth": 5898,
+      "candidate_front": "Extracellular vesicles in disease",
+      "carded": null,
+      "count_2015": 1566,
+      "count_2024": 7464,
+      "domain": "Life Sciences",
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "flag": null,
+      "rel_growth_pct": 376.6,
+      "topic_id": "T10773"
+    },
+    {
+      "abs_growth": 5757,
+      "candidate_front": "Nanoplatforms for cancer theranostics",
+      "carded": null,
+      "count_2015": 1400,
+      "count_2024": 7157,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 411.2,
+      "topic_id": "T10782"
+    },
+    {
+      "abs_growth": 7248,
+      "candidate_front": "Additive Manufacturing and 3D Printing Technologies",
+      "carded": "FCC-DRAFT-0009 (3D프린팅·디지털 제작)",
+      "count_2015": 3598,
+      "count_2024": 10846,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 201.4,
+      "topic_id": "T10783"
+    },
+    {
+      "abs_growth": 6277,
+      "candidate_front": "AI in cancer detection",
+      "carded": null,
+      "count_2015": 1374,
+      "count_2024": 7651,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 456.8,
+      "topic_id": "T10862"
+    },
+    {
+      "abs_growth": 4221,
+      "candidate_front": "Fault Detection and Control Systems",
+      "carded": null,
+      "count_2015": 4610,
+      "count_2024": 8831,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 91.6,
+      "topic_id": "T10876"
+    },
+    {
+      "abs_growth": 5008,
+      "candidate_front": "Environmental Sustainability in Business",
+      "carded": "FCC-DRAFT-0014 (지속가능성·ESG)",
+      "count_2015": 2760,
+      "count_2024": 7768,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 181.4,
+      "topic_id": "T10880"
+    },
+    {
+      "abs_growth": 7547,
+      "candidate_front": "Ethics and Social Impacts of AI",
+      "carded": "FCC-DRAFT-0004 (AI 윤리·사회영향)",
+      "count_2015": 513,
+      "count_2024": 8060,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 1471.2,
+      "topic_id": "T10883"
+    },
+    {
+      "abs_growth": 4943,
+      "candidate_front": "Energy Load and Power Forecasting",
+      "carded": null,
+      "count_2015": 1807,
+      "count_2024": 6750,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 273.5,
+      "topic_id": "T11052"
+    },
+    {
+      "abs_growth": 1251,
+      "candidate_front": "Online Learning Methods and Innovations",
+      "carded": "FCC-DRAFT-0017 (에듀테크·학습분석)",
+      "count_2015": 347,
+      "count_2024": 1598,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 360.5,
+      "topic_id": "T11101"
+    },
+    {
+      "abs_growth": 6089,
+      "candidate_front": "Online Learning and Analytics",
+      "carded": "FCC-DRAFT-0017 (에듀테크·학습분석)",
+      "count_2015": 3467,
+      "count_2024": 9556,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 175.6,
+      "topic_id": "T11122"
+    },
+    {
+      "abs_growth": 3431,
+      "candidate_front": "UAV Applications and Optimization",
+      "carded": null,
+      "count_2015": 347,
+      "count_2024": 3778,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 988.8,
+      "topic_id": "T11133"
+    },
+    {
+      "abs_growth": 4458,
+      "candidate_front": "High Entropy Alloys Studies",
+      "carded": null,
+      "count_2015": 537,
+      "count_2024": 4995,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 830.2,
+      "topic_id": "T11143"
+    },
+    {
+      "abs_growth": 4095,
+      "candidate_front": "3D Surveying and Cultural Heritage",
+      "carded": null,
+      "count_2015": 4261,
+      "count_2024": 8356,
+      "domain": "Physical Sciences",
+      "field": "Earth and Planetary Sciences",
+      "flag": null,
+      "rel_growth_pct": 96.1,
+      "topic_id": "T11211"
+    },
+    {
+      "abs_growth": 4487,
+      "candidate_front": "Climate Change and Health Impacts",
+      "carded": "FCC-DRAFT-0013 (기후변화·건강)",
+      "count_2015": 1925,
+      "count_2024": 6412,
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "flag": null,
+      "rel_growth_pct": 233.1,
+      "topic_id": "T11244"
+    },
+    {
+      "abs_growth": 4601,
+      "candidate_front": "Stock Market Forecasting Methods",
+      "carded": null,
+      "count_2015": 1453,
+      "count_2024": 6054,
+      "domain": "Social Sciences",
+      "field": "Decision Sciences",
+      "flag": null,
+      "rel_growth_pct": 316.7,
+      "topic_id": "T11326"
+    },
+    {
+      "abs_growth": 4250,
+      "candidate_front": "Traffic Prediction and Management Techniques",
+      "carded": null,
+      "count_2015": 1805,
+      "count_2024": 6055,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 235.5,
+      "topic_id": "T11344"
+    },
+    {
+      "abs_growth": 7960,
+      "candidate_front": "Artificial Intelligence in Healthcare",
+      "carded": null,
+      "count_2015": 1740,
+      "count_2024": 9700,
+      "domain": "Health Sciences",
+      "field": "Health Professions",
+      "flag": null,
+      "rel_growth_pct": 457.5,
+      "topic_id": "T11396"
+    },
+    {
+      "abs_growth": 8026,
+      "candidate_front": "Anomaly Detection Techniques and Applications",
+      "carded": null,
+      "count_2015": 1664,
+      "count_2024": 9690,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 482.3,
+      "topic_id": "T11512"
+    },
+    {
+      "abs_growth": 16173,
+      "candidate_front": "Artificial Intelligence in Healthcare and Education",
+      "carded": "FCC-DRAFT-0002 (AI/LLM 리터러시)",
+      "count_2015": 318,
+      "count_2024": 16491,
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "flag": null,
+      "rel_growth_pct": 5085.8,
+      "topic_id": "T11636"
+    },
+    {
+      "abs_growth": 5159,
+      "candidate_front": "Advanced battery technologies research",
+      "carded": null,
+      "count_2015": 779,
+      "count_2024": 5938,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 662.3,
+      "topic_id": "T11690"
+    },
+    {
+      "abs_growth": 3393,
+      "candidate_front": "CO2 Reduction Techniques and Catalysts",
+      "carded": null,
+      "count_2015": 629,
+      "count_2024": 4022,
+      "domain": "Physical Sciences",
+      "field": "Energy",
+      "flag": null,
+      "rel_growth_pct": 539.4,
+      "topic_id": "T11784"
+    },
+    {
+      "abs_growth": 2215,
+      "candidate_front": "Per- and polyfluoroalkyl substances research",
+      "carded": null,
+      "count_2015": 639,
+      "count_2024": 2854,
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "flag": null,
+      "rel_growth_pct": 346.6,
+      "topic_id": "T11869"
+    },
+    {
+      "abs_growth": 6117,
+      "candidate_front": "Legal Studies and Policies",
+      "carded": null,
+      "count_2015": 5942,
+      "count_2024": 12059,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 102.9,
+      "topic_id": "T11876"
+    },
+    {
+      "abs_growth": 5180,
+      "candidate_front": "Big Data and Business Intelligence",
+      "carded": null,
+      "count_2015": 7543,
+      "count_2024": 12723,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 68.7,
+      "topic_id": "T11891"
+    },
+    {
+      "abs_growth": 4614,
+      "candidate_front": "Machine Learning in Materials Science",
+      "carded": null,
+      "count_2015": 1090,
+      "count_2024": 5704,
+      "domain": "Physical Sciences",
+      "field": "Materials Science",
+      "flag": null,
+      "rel_growth_pct": 423.3,
+      "topic_id": "T11948"
+    },
+    {
+      "abs_growth": 5635,
+      "candidate_front": "FinTech, Crowdfunding, Digital Finance",
+      "carded": "FCC-DRAFT-0008 (디지털 금융·핀테크)",
+      "count_2015": 2412,
+      "count_2024": 8047,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 233.6,
+      "topic_id": "T11995"
+    },
+    {
+      "abs_growth": 2442,
+      "candidate_front": "Solar-Powered Water Purification Methods",
+      "carded": null,
+      "count_2015": 787,
+      "count_2024": 3229,
+      "domain": "Physical Sciences",
+      "field": "Energy",
+      "flag": null,
+      "rel_growth_pct": 310.3,
+      "topic_id": "T12008"
+    },
+    {
+      "abs_growth": 3744,
+      "candidate_front": "Explainable Artificial Intelligence (XAI)",
+      "carded": null,
+      "count_2015": 87,
+      "count_2024": 3831,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 4303.4,
+      "topic_id": "T12026"
+    },
+    {
+      "abs_growth": 2660,
+      "candidate_front": "Covalent Organic Framework Applications",
+      "carded": null,
+      "count_2015": 675,
+      "count_2024": 3335,
+      "domain": "Physical Sciences",
+      "field": "Materials Science",
+      "flag": null,
+      "rel_growth_pct": 394.1,
+      "topic_id": "T12038"
+    },
+    {
+      "abs_growth": 4614,
+      "candidate_front": "MXene and MAX Phase Materials",
+      "carded": null,
+      "count_2015": 585,
+      "count_2024": 5199,
+      "domain": "Physical Sciences",
+      "field": "Materials Science",
+      "flag": null,
+      "rel_growth_pct": 788.7,
+      "topic_id": "T12046"
+    },
+    {
+      "abs_growth": 6556,
+      "candidate_front": "Industrial Vision Systems and Defect Detection",
+      "carded": null,
+      "count_2015": 2666,
+      "count_2024": 9222,
+      "domain": "Physical Sciences",
+      "field": "Engineering",
+      "flag": null,
+      "rel_growth_pct": 245.9,
+      "topic_id": "T12111"
+    },
+    {
+      "abs_growth": 3220,
+      "candidate_front": "Ammonia Synthesis and Nitrogen Reduction",
+      "carded": null,
+      "count_2015": 519,
+      "count_2024": 3739,
+      "domain": "Physical Sciences",
+      "field": "Chemical Engineering",
+      "flag": null,
+      "rel_growth_pct": 620.4,
+      "topic_id": "T12112"
+    },
+    {
+      "abs_growth": 5846,
+      "candidate_front": "AI in Service Interactions",
+      "carded": null,
+      "count_2015": 162,
+      "count_2024": 6008,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 3608.6,
+      "topic_id": "T12128"
+    },
+    {
+      "abs_growth": 2951,
+      "candidate_front": "Hate Speech and Cyberbullying Detection",
+      "carded": null,
+      "count_2015": 858,
+      "count_2024": 3809,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 343.9,
+      "topic_id": "T12262"
+    },
+    {
+      "abs_growth": 872,
+      "candidate_front": "Radiation Shielding Materials Analysis",
+      "carded": null,
+      "count_2015": 236,
+      "count_2024": 1108,
+      "domain": "Physical Sciences",
+      "field": "Materials Science",
+      "flag": null,
+      "rel_growth_pct": 369.5,
+      "topic_id": "T12299"
+    },
+    {
+      "abs_growth": 3544,
+      "candidate_front": "Advanced Nanomaterials in Catalysis",
+      "carded": null,
+      "count_2015": 911,
+      "count_2024": 4455,
+      "domain": "Physical Sciences",
+      "field": "Materials Science",
+      "flag": null,
+      "rel_growth_pct": 389.0,
+      "topic_id": "T12302"
+    },
+    {
+      "abs_growth": 7992,
+      "candidate_front": "Radiomics and Machine Learning in Medical Imaging",
+      "carded": null,
+      "count_2015": 3335,
+      "count_2024": 11327,
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "flag": null,
+      "rel_growth_pct": 239.6,
+      "topic_id": "T12422"
+    },
+    {
+      "abs_growth": 5974,
+      "candidate_front": "Economic Growth and Fiscal Policies",
+      "carded": null,
+      "count_2015": 4679,
+      "count_2024": 10653,
+      "domain": "Social Sciences",
+      "field": "Economics, Econometrics and Finance",
+      "flag": null,
+      "rel_growth_pct": 127.7,
+      "topic_id": "T12446"
+    },
+    {
+      "abs_growth": 1636,
+      "candidate_front": "Mental Health via Writing",
+      "carded": null,
+      "count_2015": 332,
+      "count_2024": 1968,
+      "domain": "Social Sciences",
+      "field": "Psychology",
+      "flag": null,
+      "rel_growth_pct": 492.8,
+      "topic_id": "T12488"
+    },
+    {
+      "abs_growth": 2207,
+      "candidate_front": "Neural Networks and Reservoir Computing",
+      "carded": null,
+      "count_2015": 418,
+      "count_2024": 2625,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 528.0,
+      "topic_id": "T12611"
+    },
+    {
+      "abs_growth": 7010,
+      "candidate_front": "Brain Tumor Detection and Classification",
+      "carded": null,
+      "count_2015": 897,
+      "count_2024": 7907,
+      "domain": "Life Sciences",
+      "field": "Neuroscience",
+      "flag": null,
+      "rel_growth_pct": 781.5,
+      "topic_id": "T12702"
+    },
+    {
+      "abs_growth": 8050,
+      "candidate_front": "Educational Reforms and Innovations",
+      "carded": null,
+      "count_2015": 5438,
+      "count_2024": 13488,
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "flag": null,
+      "rel_growth_pct": 148.0,
+      "topic_id": "T12705"
+    },
+    {
+      "abs_growth": 2863,
+      "candidate_front": "Chemotherapy-related skin toxicity",
+      "carded": null,
+      "count_2015": 833,
+      "count_2024": 3696,
+      "domain": "Health Sciences",
+      "field": "Medicine",
+      "flag": null,
+      "rel_growth_pct": 343.7,
+      "topic_id": "T12937"
+    },
+    {
+      "abs_growth": 602,
+      "candidate_front": "Digital Economy and Transformation",
+      "carded": null,
+      "count_2015": 82,
+      "count_2024": 684,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 734.1,
+      "topic_id": "T12958"
+    },
+    {
+      "abs_growth": 4848,
+      "candidate_front": "Agriculture and Agroindustry Studies",
+      "carded": null,
+      "count_2015": 2250,
+      "count_2024": 7098,
+      "domain": "Life Sciences",
+      "field": "Agricultural and Biological Sciences",
+      "flag": null,
+      "rel_growth_pct": 215.5,
+      "topic_id": "T13010"
+    },
+    {
+      "abs_growth": 5585,
+      "candidate_front": "Community-based Tourism Development and Sustainability",
+      "carded": null,
+      "count_2015": 2680,
+      "count_2024": 8265,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 208.4,
+      "topic_id": "T13136"
+    },
+    {
+      "abs_growth": 1799,
+      "candidate_front": "Sustainable Finance and Green Bonds",
+      "carded": null,
+      "count_2015": 209,
+      "count_2024": 2008,
+      "domain": "Social Sciences",
+      "field": "Economics, Econometrics and Finance",
+      "flag": null,
+      "rel_growth_pct": 860.8,
+      "topic_id": "T13146"
+    },
+    {
+      "abs_growth": 417,
+      "candidate_front": "Knowledge Management in Higher Education",
+      "carded": null,
+      "count_2015": 100,
+      "count_2024": 517,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 417.0,
+      "topic_id": "T13273"
+    },
+    {
+      "abs_growth": 4127,
+      "candidate_front": "Data Mining and Machine Learning Applications",
+      "carded": null,
+      "count_2015": 1511,
+      "count_2024": 5638,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 273.1,
+      "topic_id": "T13373"
+    },
+    {
+      "abs_growth": 2189,
+      "candidate_front": "Digital Transformation in Law",
+      "carded": null,
+      "count_2015": 562,
+      "count_2024": 2751,
+      "domain": "Social Sciences",
+      "field": "Economics, Econometrics and Finance",
+      "flag": null,
+      "rel_growth_pct": 389.5,
+      "topic_id": "T13475"
+    },
+    {
+      "abs_growth": 699,
+      "candidate_front": "Education Systems and Policies",
+      "carded": null,
+      "count_2015": 153,
+      "count_2024": 852,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 456.9,
+      "topic_id": "T13529"
+    },
+    {
+      "abs_growth": 581,
+      "candidate_front": "Technostress in Professional Settings",
+      "carded": null,
+      "count_2015": 183,
+      "count_2024": 764,
+      "domain": "Social Sciences",
+      "field": "Psychology",
+      "flag": null,
+      "rel_growth_pct": 317.5,
+      "topic_id": "T13585"
+    },
+    {
+      "abs_growth": 1732,
+      "candidate_front": "Educational and Organizational Development",
+      "carded": null,
+      "count_2015": 324,
+      "count_2024": 2056,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 534.6,
+      "topic_id": "T13626"
+    },
+    {
+      "abs_growth": 3096,
+      "candidate_front": "Machine Learning in Healthcare",
+      "carded": null,
+      "count_2015": 485,
+      "count_2024": 3581,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 638.4,
+      "topic_id": "T13702"
+    },
+    {
+      "abs_growth": 2486,
+      "candidate_front": "Financial Literacy and Behavior",
+      "carded": null,
+      "count_2015": 421,
+      "count_2024": 2907,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 590.5,
+      "topic_id": "T13744"
+    },
+    {
+      "abs_growth": 1705,
+      "candidate_front": "AI and HR Technologies",
+      "carded": null,
+      "count_2015": 255,
+      "count_2024": 1960,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 668.6,
+      "topic_id": "T13812"
+    },
+    {
+      "abs_growth": 7775,
+      "candidate_front": "Research studies in Vietnam",
+      "carded": null,
+      "count_2015": 1015,
+      "count_2024": 8790,
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "flag": null,
+      "rel_growth_pct": 766.0,
+      "topic_id": "T13882"
+    },
+    {
+      "abs_growth": 832,
+      "candidate_front": "Generational Differences and Trends",
+      "carded": null,
+      "count_2015": 204,
+      "count_2024": 1036,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 407.8,
+      "topic_id": "T14088"
+    },
+    {
+      "abs_growth": 695,
+      "candidate_front": "Scientific Research and Technology",
+      "carded": null,
+      "count_2015": 84,
+      "count_2024": 779,
+      "domain": "Physical Sciences",
+      "field": "Computer Science",
+      "flag": null,
+      "rel_growth_pct": 827.4,
+      "topic_id": "T14100"
+    },
+    {
+      "abs_growth": 4539,
+      "candidate_front": "E-commerce and Technology Innovations",
+      "carded": null,
+      "count_2015": 1898,
+      "count_2024": 6437,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": null,
+      "rel_growth_pct": 239.1,
+      "topic_id": "T14139"
+    },
+    {
+      "abs_growth": 2890,
+      "candidate_front": "Waste Management and Recycling",
+      "carded": null,
+      "count_2015": 872,
+      "count_2024": 3762,
+      "domain": "Physical Sciences",
+      "field": "Environmental Science",
+      "flag": null,
+      "rel_growth_pct": 331.4,
+      "topic_id": "T14179"
+    },
+    {
+      "abs_growth": 4017,
+      "candidate_front": "Impact of AI and Big Data on Business and Society",
+      "carded": null,
+      "count_2015": 514,
+      "count_2024": 4531,
+      "domain": "Social Sciences",
+      "field": "Decision Sciences",
+      "flag": null,
+      "rel_growth_pct": 781.5,
+      "topic_id": "T14260"
+    },
+    {
+      "abs_growth": 7020,
+      "candidate_front": "Employee Performance and Management",
+      "carded": null,
+      "count_2015": 3416,
+      "count_2024": 10436,
+      "domain": "Social Sciences",
+      "field": "Social Sciences",
+      "flag": null,
+      "rel_growth_pct": 205.5,
+      "topic_id": "T14309"
+    },
+    {
+      "abs_growth": 712,
+      "candidate_front": "Health, Technology, Consumer Behavior",
+      "carded": null,
+      "count_2015": 209,
+      "count_2024": 921,
+      "domain": "Health Sciences",
+      "field": "Health Professions",
+      "flag": null,
+      "rel_growth_pct": 340.7,
+      "topic_id": "T14416"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "FCC-DRAFT-0001",
+      "competency_name": "플라스틱·미세플라스틱 물질순환과 지속가능성 판단 역량",
+      "counterarguments": [
+        "국내(KCI) 연구는 존재가 확인되었으나(2024, 인체 유입·건강·정책), 한국 교육과정 성취기준과의 연결은 아직 미확인이다.",
+        "연구 편수 증가가 곧 학교에서 가르쳐야 할 역량임을 의미하지 않는다(연구 관심≠교육 필요).",
+        "OpenAlex 주제 분류에는 잡음이 있어 개별 topic 경계가 흐릴 수 있다.",
+        "인체 건강 영향(심혈관)은 관찰연구 초기 근거로, 인과 확정이 아니다."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "오염 규모 추정 자료 해석 과제",
+          "물질 선택 의사결정 근거 서술"
+        ],
+        "cross_curricular_themes": [
+          "지속가능발전(SDGs)",
+          "생태전환교육",
+          "데이터 기반 시민 판단"
+        ],
+        "elective_or_course_concepts": [
+          "물질 순환",
+          "해양 오염과 폐기물 관리",
+          "환경·보건 데이터 해석"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정의 생태전환교육·지속가능발전 범교과 주제와 연결 후보. 국내 교육과정 문서 대조 필요. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [9환03-02](환경, cos 0.642) · [12생환03-03](교양, cos 0.642) · [9환05-01](환경, cos 0.614). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "과학",
+          "사회",
+          "환경",
+          "기술·가정",
+          "보건"
+        ]
+      },
+      "definition": "플라스틱의 생산-사용-폐기 순환과 미세·나노플라스틱 오염의 규모·경로·인체 영향을 데이터로 이해하고, 폐기물 관리·물질 선택에 관한 개인적·사회적 판단을 근거를 들어 내릴 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Twenty years of microplastic pollution research—what have we learned? (Science)",
+          "url_or_id": "https://openalex.org/W4402625926"
+        },
+        {
+          "evidence_role": "primary",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Microplastics and Nanoplastics in Atheromas and Cardiovascular Events (NEJM)",
+          "url_or_id": "https://openalex.org/W4392520497"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "The world of plastic waste: A review",
+          "url_or_id": "https://openalex.org/W4391289318"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research_kr",
+          "source_name": "인체 내 미세플라스틱의 유입 경로, 건강 영향, 법률 및 정책 고찰 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003110754"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10753, 2015→2024)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10753"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 신호(layer-1) + 2024년 대표 논문 + 국내(KCI) 연구 존재 확인을 근거로 한 초안. 세계·한국 연구 모두 존재하나 교육과정 성취기준 대조는 미완. 연구자 검토 전 채택 금지. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0001-plastics-sustainability-literacy.json",
+      "keywords": [
+        "Environmental Impact",
+        "Freshwater Systems",
+        "Human Health",
+        "Marine Environment",
+        "Microplastics",
+        "Plastic Debris",
+        "Pollution",
+        "Recycling",
+        "Terrestrial Ecosystems",
+        "Waste Management"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1126/sciadv.1700782",
+          "id": "https://openalex.org/W2737217596",
+          "title": "Production, use, and fate of all plastics ever made",
+          "year": 2017
+        },
+        {
+          "doi": "https://doi.org/10.1126/science.1260352",
+          "id": "https://openalex.org/W2037496050",
+          "title": "Plastic waste inputs from land into the ocean",
+          "year": 2015
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.marpolbul.2011.05.030",
+          "id": "https://openalex.org/W2164526292",
+          "title": "Microplastics in the marine environment",
+          "year": 2011
+        },
+        {
+          "doi": "https://doi.org/10.1126/science.adl2746",
+          "id": "https://openalex.org/W4402625926",
+          "title": "Twenty years of microplastic pollution research—what have we learned?",
+          "year": 2024
+        },
+        {
+          "doi": "https://doi.org/10.1056/nejmoa2309822",
+          "id": "https://openalex.org/W4392520497",
+          "title": "Microplastics and Nanoplastics in Atheromas and Cardiovascular Events",
+          "year": 2024
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.clema.2024.100220",
+          "id": "https://openalex.org/W4391289318",
+          "title": "The world of plastic waste: A review",
+          "year": 2024
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10753 Microplastics and Plastic Pollution (Environmental Science/Pollution), 연구 편수 2015=1,379 → 2024=14,282, 곡선상 peak_year=2024(여전히 상승). 출처 analysis/openalex_topic_trajectory.json, analysis/layer1_resolution_ladder.json",
+        "12m-cluster:c115 '오염물 거동 추적'(8,095편, cos 0.664, 762.3%). 주제 80%가 Microplastics and Plastic Pollution(peak_year=2024)."
+      ],
+      "standards": [
+        {
+          "code": "[9환03-02]",
+          "cos": 0.6425,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "신 ⋅ 재생 에너지 , 핵발전 , 자원 재활용과 쓰레기 처리 등 에너지 이용 및 자원 순환과 관련된 문제를 탐구하는 과정을 계획하여 수행하고 , 관련된 요소 간의 상호 작용을 분석한다 .",
+          "subject": "환경"
+        },
+        {
+          "code": "[12생환03-03]",
+          "cos": 0.6424,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "자원과 에너지 , 폐기물 등과 관련된 국내외 환경 문제와 쟁점을 시차성 및 유한성 등과 관련지어 데이터를 기반으로 심층 탐구하고 , 개인 및 사회 차원의 합리적 의사 결정에 적용한다 .",
+          "subject": "교양"
+        },
+        {
+          "code": "[9환05-01]",
+          "cos": 0.6142,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "지속가능성의 의미를 이해하여 주거 , 교통 , 먹거리 , 소비 등 일상생활에서 지속가능발전의 사례를 찾아보고 , 창의적 ⋅ 개방적 태도로 지속가능한 미래 모습을 구상해 보며 자신의 견해를 제시한다 .",
+          "subject": "환경"
+        }
+      ],
+      "teaching_content_candidates": [
+        "플라스틱의 생산-사용-폐기 전 과정과 누적 생산량",
+        "육상 폐기물이 해양으로 유입되는 경로와 규모 추정 방법",
+        "미세·나노플라스틱의 정의·발생원과 인체 유입·건강 영향(예: 심혈관)",
+        "폐기물 관리 시스템·정책이 오염 규모에 미치는 영향 비교"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 2993572,
+          "count_2015": 1379,
+          "count_2024": 14282,
+          "description": "This cluster of papers focuses on the production, use, fate, and environmental impact of microplastics in marine and terrestrial ecosystems. It covers topics such as sources, distribution, accumulation, ingestion by organisms, potential health effects, and waste management strategies for mitigating microplastic pollution.",
+          "field": "Environmental Science",
+          "name": "Microplastics and Plastic Pollution",
+          "peak_year": 2024,
+          "rel_growth_pct": 935.7,
+          "subfield": "Pollution",
+          "topic_id": "T10753",
+          "works_count": 117934
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "국내 2022 개정 교육과정·성취기준 문서와의 실제 대조(핵심 미해결)",
+        "교과 전문가(과학·사회·환경·보건) 검토",
+        "국내 연구 존재는 확인됨(KCI run 20260731T235858Z, 미세플라스틱 ≥10건); 비중·정책 연결 정밀화",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0002",
+      "competency_name": "생성형 AI·대규모 언어모델(LLM)의 비판적·윤리적 활용 역량",
+      "counterarguments": [
+        "국내(KCI) 연구는 존재가 확인되었으나(2024, 생성형 AI 교육 통합) 한국 교육과정 성취기준과의 연결은 아직 미확인이다.",
+        "두 topic(T11636, T10181)을 하나의 역량으로 묶은 것은 해석이며 경계가 겹칠 수 있다.",
+        "기술 변화가 빨라 특정 모델·도구 지식은 빠르게 낡을 수 있다(원리·판단 중심이어야 함).",
+        "OpenAlex 주제 분류에 잡음이 있다."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "AI 생성물의 사실성·편향 비판적 평가 과제",
+          "AI 활용 과정·판단 근거 기록"
+        ],
+        "cross_curricular_themes": [
+          "디지털 소양",
+          "AI 윤리",
+          "정보 판별·비판적 읽기"
+        ],
+        "elective_or_course_concepts": [
+          "언어모델의 원리와 한계",
+          "생성물 검증·출처 확인",
+          "AI 활용 윤리·저작권"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정의 디지털 소양·AI 교육 및 디지털 시민성 범교과와 연결 후보. 국내 교육과정 문서 대조 필요. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [9정04-05](정보, cos 0.618) · [12윤탐03-03](도덕, cos 0.610) · [12현윤03-03](도덕, cos 0.604). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md. ★'인공지능'은 성취기준 본문에 43번 나오지만 '생성형'·'언어모델'은 0번이다. 2022 개정은 2022-12 고시로 ChatGPT 공개(2022-11-30) 직전이다. 짝인 [9정04-05]는 AI 데이터 윤리로, 생성형 AI를 그 안에서 다룰 수 있는지는 교과 전문가 판단 사안이다.",
+        "subject_areas": [
+          "정보",
+          "국어",
+          "도덕·윤리",
+          "사회"
+        ]
+      },
+      "definition": "생성형 AI(대규모 언어모델)의 작동 원리·능력·한계를 이해하고, 학습·탐구·직무 맥락에서 그 출력을 비판적으로 검증하며 윤리적·책임 있게 활용할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "ChatGPT for good? On opportunities and challenges of large language models for education",
+          "url_or_id": "https://openalex.org/W4323655724"
+        },
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "So what if ChatGPT wrote it? Multidisciplinary perspectives on generative conversational AI",
+          "url_or_id": "https://openalex.org/W4360620450"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Performance of ChatGPT on USMLE: Potential for AI-assisted medical education",
+          "url_or_id": "https://openalex.org/W4319662928"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "LLaMA: Open and Efficient Foundation Language Models",
+          "url_or_id": "https://openalex.org/W4322718191"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research_kr",
+          "source_name": "현대 글쓰기 교육에서 생성형 인공지능의 통합 탐구: 교육에의 함의와 동향 (국내, KCI)",
+          "url_or_id": "http://dx.doi.org/10.32431/kace.2024.27.4.015"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T11636, T10181)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 신호(layer-1) + 2023 대표 논문 + 국내(KCI) 연구 존재 확인을 근거로 한 초안. 세계·한국 연구 모두 존재하나 교육과정 성취기준 대조는 미완. 연구자 검토 전 채택 금지. 두 전선 통합은 LLM 물결에 따른 잠정 묶음. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0002-genai-llm-literacy.json",
+      "keywords": [
+        "Artificial Intelligence",
+        "Big Data",
+        "Clinical Decision Support",
+        "Corpus Linguistics",
+        "Dependency Parsing",
+        "Ethical Challenges",
+        "Health Equity",
+        "Healthcare",
+        "Language Modeling",
+        "Lexical Database",
+        "Machine Learning",
+        "Medical Imaging",
+        "Multilingual Neural Machine Translation",
+        "Neural Machine Translation",
+        "Part-of-Speech Tagging",
+        "Precision Medicine",
+        "Radiology",
+        "Statistical Machine Translation",
+        "Syntax-based Translation Models",
+        "Word Sense Disambiguation"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.4230/lipics.itp.2023.19",
+          "id": "https://openalex.org/W4385245566",
+          "title": "Exploiting Generative AI to Scale up Intelligent Tutoring Systems",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.5555/944919.944937",
+          "id": "https://openalex.org/W1880262756",
+          "title": "Latent dirichlet allocation",
+          "year": 2003
+        },
+        {
+          "doi": "https://doi.org/10.3115/v1/d14-1179",
+          "id": "https://openalex.org/W2157331557",
+          "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+          "year": 2014
+        },
+        {
+          "doi": "https://doi.org/10.1038/s41591-018-0300-7",
+          "id": "https://openalex.org/W2908201961",
+          "title": "High-performance medicine: the convergence of human and artificial intelligence",
+          "year": 2018
+        },
+        {
+          "doi": "https://doi.org/10.65215/2q58a426",
+          "id": "https://openalex.org/W2626778328",
+          "title": "Attention Is All You Need",
+          "year": 2025
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.lindif.2023.102274",
+          "id": "https://openalex.org/W4323655724",
+          "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T11636 Artificial Intelligence in Healthcare and Education, 연구 편수 2015=318 → 2024=16,491, peak_year=2024(여전히 상승).",
+        "layer1-topic:T10181 Natural Language Processing Techniques, 연구 편수 2015=8,391 → 2024=14,889, peak_year=2024(여전히 상승). 최신 근거가 Transformer·LLaMA 등 파운데이션 모델로 이동.",
+        "12m-cluster:c339 'AI 협업 판단 설계'(22,950편, cos 0.674, 1,067.3%, peak_year=2024). 인접 c20·c100·c206·c220도 성장 상위."
+      ],
+      "standards": [
+        {
+          "code": "[9정04-05]",
+          "cos": 0.6179,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "인공지능 학습에 필요한 데이터의 수집과 활용에서 발생하는 윤리적인 문제의 해결 방안을 구상한다 .",
+          "subject": "정보"
+        },
+        {
+          "code": "[12윤탐03-03]",
+          "cos": 0.6096,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "인공지능 활용 시 발생할 수 있는 윤리적 딜레마에 대해 토의하고 , 인공지능의 바람직 한 활용 방안을 제시할 수 있다 .",
+          "subject": "도덕"
+        },
+        {
+          "code": "[12현윤03-03]",
+          "cos": 0.6036,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "이 성취기준의 취지는 윤리적인 인공지능의 개발과 활용을 위하여 인간과 인공지능의 관계에 대한 다양한 입장을 이해하고 국내외에서 발표된 인공지능 윤리 가이드라인에서 강조되는 책임성, 투명성, 편향성 등의 문제를 해결할 수 있는 윤리적 실천 방안을 탐구하도록 하는 것이다.",
+          "subject": "도덕"
+        }
+      ],
+      "teaching_content_candidates": [
+        "대규모 언어모델의 기본 작동(확률적 생성)과 능력·한계(환각·편향)",
+        "생성형 AI 출력의 사실성·출처를 검증하는 방법",
+        "학습·탐구에서 AI를 보조 도구로 책임 있게 쓰는 절차와 윤리(표절·저작권)",
+        "전문 영역(의료·법 등) 적용 시의 위험과 인간 검토의 필요"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 3070287,
+          "count_2015": 8391,
+          "count_2024": 14889,
+          "description": "This cluster of papers focuses on statistical machine translation, neural machine translation, dependency parsing, word sense disambiguation, and part-of-speech tagging. It also covers topics such as corpus linguistics, syntax-based translation models, multilingual neural machine translation, and language modeling.",
+          "field": "Computer Science",
+          "name": "Natural Language Processing Techniques",
+          "peak_year": 2024,
+          "rel_growth_pct": 77.4,
+          "subfield": "Artificial Intelligence",
+          "topic_id": "T10181",
+          "works_count": 301991
+        },
+        {
+          "cited_by_count": 949292,
+          "count_2015": 318,
+          "count_2024": 16491,
+          "description": "This cluster of papers explores the intersection of artificial intelligence and medicine, focusing on applications in healthcare, medical imaging, clinical decision support, and the ethical challenges associated with AI implementation. It delves into topics such as machine learning, big data, precision medicine, and the potential impact of AI on health equity.",
+          "field": "Medicine",
+          "name": "Artificial Intelligence in Healthcare and Education",
+          "peak_year": 2024,
+          "rel_growth_pct": 5085.8,
+          "subfield": "Health Informatics",
+          "topic_id": "T11636",
+          "works_count": 144231
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "국내 2022 개정 교육과정의 디지털 소양·AI 교육 성취기준과 실제 대조(핵심 미해결)",
+        "정보·국어·윤리 교과 전문가 검토",
+        "역량을 특정 도구가 아닌 원리·비판·윤리 중심으로 유지하는지 점검",
+        "국내 연구 존재는 확인됨(KCI run 20260731T235858Z, 생성형 인공지능 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0003",
+      "competency_name": "에너지 전환(청정 생산·저장) 소재·기술 이해와 지속가능 에너지 판단 역량",
+      "counterarguments": [
+        "국내(KCI) 연구는 존재가 확인되었으나(이차전지·광촉매) 한국 교육과정 성취기준과의 연결은 아직 미확인이다.",
+        "광촉매와 전지 두 topic을 하나의 '에너지 전환' 역량으로 묶은 것은 해석이다.",
+        "전문 소재 연구의 깊이를 학교 역량으로 옮길 때 수준 조정이 필요하다.",
+        "OpenAlex 주제 분류에 잡음이 있다.",
+        "12개월 군집 대조(7.7M편)에서 최근접 군집이 c253 '배출 측정·회계'(cos 0.638)로, 카드가 말하는 '소재·기술'과 초점이 어긋난다. 소재 쪽 군집 c172 '태양전지 소재 공학'(성장 394.2%)은 코사인 0.513으로 멀다. 카드 정의가 넓어 초점이 흐려졌을 가능성."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "에너지 기술 대안 비교·판단 근거 서술",
+          "자원·효율 데이터 해석 과제"
+        ],
+        "cross_curricular_themes": [
+          "탄소중립",
+          "지속가능발전(SDGs)",
+          "생태전환교육"
+        ],
+        "elective_or_course_concepts": [
+          "광촉매·물분해와 수소",
+          "차세대 전지(리튬·나트륨) 원리",
+          "에너지 효율·수명·자원 제약"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정의 기후·생태전환교육 및 탄소중립·지속가능발전 범교과와 연결 후보. 국내 교육과정 문서 대조 필요. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12기가05-04](기술·가정, cos 0.700) · [9기가03-10](기술·가정, cos 0.641) · [9환03-02](환경, cos 0.636). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "과학",
+          "화학",
+          "기술·가정",
+          "환경"
+        ]
+      },
+      "definition": "청정 에너지의 생산(예: 광촉매 물분해)과 저장(예: 차세대 전지) 소재·기술의 원리와 한계를 이해하고, 에너지 선택·전환에 관한 사회적 판단을 근거를 들어 내릴 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Solar-to-hydrogen efficiency of more than 9% in photocatalytic water splitting",
+          "url_or_id": "https://openalex.org/W4313483816"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Photocatalytic Dye Degradation from Textile Wastewater: A Review",
+          "url_or_id": "https://openalex.org/W4396799358"
+        },
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Electrolyte design for Li-ion batteries under extreme operating conditions",
+          "url_or_id": "https://openalex.org/W4319591926"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Revealing the closed pore formation of waste wood-derived hard carbon for sodium-ion battery",
+          "url_or_id": "https://openalex.org/W4387098915"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research_kr",
+          "source_name": "전기차와 ESS용 이차전지 시장의 현재와 미래에 대한 기술경제적 분석 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002940321"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "오염물질 분해를 위한 광촉매 분리막: 총설 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002816599"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10078, T10018)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 신호(layer-1) + 2023~24 대표 논문 + 국내(KCI) 연구 존재 확인을 근거로 한 초안. 세계·한국 연구 모두 존재하나 교육과정 성취기준 대조는 미완. 연구자 검토 전 채택 금지. 광촉매+전지 통합은 '에너지 전환' 잠정 묶음. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0003-energy-transition-materials.json",
+      "keywords": [
+        "Anode Materials",
+        "Battery Materials",
+        "Battery Technology",
+        "CO2 Reduction",
+        "Cathode Materials",
+        "Electrochemical Performance",
+        "Electrode Materials",
+        "Energy Storage",
+        "Graphene",
+        "Hydrogen Production",
+        "Lithium-ion Batteries",
+        "Nanomaterials",
+        "Nanostructured Anodes",
+        "Photocatalyst",
+        "Plasmonic",
+        "Rechargeable Batteries",
+        "Semiconductor",
+        "Solar Energy",
+        "Visible Light",
+        "Water Splitting"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1038/35104644",
+          "id": "https://openalex.org/W1949231392",
+          "title": "Issues and challenges facing rechargeable lithium batteries",
+          "year": 2001
+        },
+        {
+          "doi": "https://doi.org/10.1038/451652a",
+          "id": "https://openalex.org/W2006318126",
+          "title": "Building better batteries",
+          "year": 2008
+        },
+        {
+          "doi": "https://doi.org/10.1021/cr00033a004",
+          "id": "https://openalex.org/W2110540540",
+          "title": "Environmental Applications of Semiconductor Photocatalysis",
+          "year": 1995
+        },
+        {
+          "doi": "https://doi.org/10.1038/nmat2317",
+          "id": "https://openalex.org/W2150399639",
+          "title": "A metal-free polymeric photocatalyst for hydrogen production from water under visible light",
+          "year": 2008
+        },
+        {
+          "doi": "https://doi.org/10.1021/cm901452z",
+          "id": "https://openalex.org/W3023435578",
+          "title": "Challenges for Rechargeable Li Batteries",
+          "year": 2009
+        },
+        {
+          "doi": "https://doi.org/10.1021/cr0500535",
+          "id": "https://openalex.org/W2091633783",
+          "title": "Titanium Dioxide Nanomaterials:  Synthesis, Properties, Modifications, and Applications",
+          "year": 2007
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10078 Advanced Photocatalysis Techniques, 연구 편수 2015=5,458 → 2024=16,295, peak_year=2024(여전히 상승).",
+        "layer1-topic:T10018 Advancements in Battery Materials, 연구 편수 2015=7,929 → 2024=15,336, peak_year=2024(여전히 상승)."
+      ],
+      "standards": [
+        {
+          "code": "[12기가05-04]",
+          "cos": 0.6998,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "이 성취기준은 인류의 지속가능한 발전을 위한 친환경 에너지의 종류와 원리를 이해하고, 전력, 난방, 운송 등 다양한 분야에 대한 에너지 전환의 중요성을 공감하는 것에 초점이 있다.",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[9기가03-10]",
+          "cos": 0.641,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "친환경 에너지 자원의 특성을 이해하고 , 종류와 활용 사례를 조사하여 친환경 에너지 개발의 중요성을 인식한다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[9환03-02]",
+          "cos": 0.636,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "신 ⋅ 재생 에너지 , 핵발전 , 자원 재활용과 쓰레기 처리 등 에너지 이용 및 자원 순환과 관련된 문제를 탐구하는 과정을 계획하여 수행하고 , 관련된 요소 간의 상호 작용을 분석한다 .",
+          "subject": "환경"
+        }
+      ],
+      "teaching_content_candidates": [
+        "광촉매를 이용한 청정 수소 생산의 원리와 효율 지표",
+        "리튬·나트륨 기반 차세대 전지의 구조·안전·수명 문제",
+        "폐자원(예: 폐목재) 활용 소재 등 지속가능 소재 접근",
+        "에너지 전환 기술의 자원·환경 제약과 사회적 선택"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 6853183,
+          "count_2015": 7929,
+          "count_2024": 15336,
+          "description": "This cluster of papers focuses on advancements in lithium-ion battery technology, including research on battery materials, nanostructured anodes, cathode materials, and electrode materials. It also covers topics related to energy storage, electrochemical performance, and rechargeable batteries.",
+          "field": "Engineering",
+          "name": "Advancements in Battery Materials",
+          "peak_year": 2024,
+          "rel_growth_pct": 93.4,
+          "subfield": "Electrical and Electronic Engineering",
+          "topic_id": "T10018",
+          "works_count": 199502
+        },
+        {
+          "cited_by_count": 6417733,
+          "count_2015": 5458,
+          "count_2024": 16295,
+          "description": "This cluster of papers covers advances in the development of photocatalytic materials for solar energy conversion, with a focus on semiconductor-based photocatalysts, visible light-driven water splitting, graphene-based nanocomposites, and plasmonic enhancement. The research also explores the use of these materials for hydrogen production, CO2 reduction, and overall water splitting, aiming to address the challenges of sustainable energy generation.",
+          "field": "Energy",
+          "name": "Advanced Photocatalysis Techniques",
+          "peak_year": 2024,
+          "rel_growth_pct": 198.6,
+          "subfield": "Renewable Energy, Sustainability and the Environment",
+          "topic_id": "T10078",
+          "works_count": 160927
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "국내 2022 개정 교육과정의 기후·에너지 관련 성취기준과 실제 대조(핵심 미해결)",
+        "과학·기술 교과 전문가 검토",
+        "학교 수준에 맞는 개념 범위 조정",
+        "국내 연구 존재는 확인됨(KCI run 20260731T235858Z, 이차전지·광촉매 각 ≥10건)",
+        "카드 정의를 '소재·기술'과 '배출·전환 정책' 중 어디에 둘지 전문가 확정 필요.",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0004",
+      "competency_name": "AI 윤리·사회영향 이해와 시민적 판단 역량",
+      "counterarguments": [
+        "FCC-DRAFT-0002(AI/LLM 활용 역량)와 경계가 겹침 — 이 카드는 사회·윤리 렌즈로 구분.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 연구 존재는 확인).",
+        "AI 윤리 쟁점은 빠르게 변해 특정 사례보다 판단 틀 중심이어야 함.",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "AI 사회영향 쟁점 토론·근거 서술"
+        ],
+        "cross_curricular_themes": [
+          "디지털 시민성",
+          "AI 윤리",
+          "민주시민"
+        ],
+        "elective_or_course_concepts": [
+          "AI 수용·신뢰",
+          "AI 규제·거버넌스"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 디지털 시민성·민주시민교육 범교과 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12현윤03-03](도덕, cos 0.699) · [9정04-05](정보, cos 0.684) · [12인기01-01](정보, cos 0.681). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "도덕·윤리",
+          "사회",
+          "정보"
+        ]
+      },
+      "definition": "인공지능(특히 생성형 AI)이 사회·직업·정보 환경에 미치는 영향과 윤리 쟁점을 이해하고, 그 수용·규제에 관한 시민적 판단을 근거를 들어 내릴 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Generative AI and the future of education: Ragnarök or reformation?",
+          "url_or_id": "https://openalex.org/W4322617812"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "What factors contribute to the acceptance of artificial intelligence?",
+          "url_or_id": "https://openalex.org/W4311487064"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "인간의 윤리로서 인공지능윤리 — 인공지능윤리의 가치와 자리 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002810155"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10883)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10883"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~23 대표 논문 + 국내(KCI) 연구 존재 근거의 초안. FCC-0002와 렌즈가 다름(활용 vs 사회·윤리). 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0004-ai-ethics-social-impact.json",
+      "keywords": [
+        "Accountability",
+        "Algorithmic Bias",
+        "Artificial Intelligence",
+        "Big Data",
+        "Discrimination",
+        "Ethics",
+        "Fairness",
+        "Machine Learning",
+        "Surveillance",
+        "Transparency"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1016/j.ijme.2023.100790",
+          "id": "https://openalex.org/W4322617812",
+          "title": "Generative AI and the future of education: Ragnarök or reformation? A paradoxical perspective from management educators",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.tele.2022.101925",
+          "id": "https://openalex.org/W4311487064",
+          "title": "What factors contribute to the acceptance of artificial intelligence? A systematic review",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1177/10776958221149577",
+          "id": "https://openalex.org/W4313678819",
+          "title": "Collaborating With ChatGPT: Considering the Implications of Generative Artificial Intelligence for Journalism and Media Education",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10883 Ethics and Social Impacts of AI (Social Sciences), 연구 편수 2015=513 → 2024=8,060, peak_year=2024.",
+        "12m-cluster:c17 'AI 시대 비판적 사고'(24,892편, cos 0.703, 주제가중 10년성장 1,127.8%, peak_year=2024). 상위 3군집 c17·c339·c396 모두 성장 600% 이상."
+      ],
+      "standards": [
+        {
+          "code": "[12현윤03-03]",
+          "cos": 0.6992,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "이 성취기준의 취지는 윤리적인 인공지능의 개발과 활용을 위하여 인간과 인공지능의 관계에 대한 다양한 입장을 이해하고 국내외에서 발표된 인공지능 윤리 가이드라인에서 강조되는 책임성, 투명성, 편향성 등의 문제를 해결할 수 있는 윤리적 실천 방안을 탐구하도록 하는 것이다.",
+          "subject": "도덕"
+        },
+        {
+          "code": "[9정04-05]",
+          "cos": 0.6837,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "인공지능 학습에 필요한 데이터의 수집과 활용에서 발생하는 윤리적인 문제의 해결 방안을 구상한다 .",
+          "subject": "정보"
+        },
+        {
+          "code": "[12인기01-01]",
+          "cos": 0.6812,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "인공지능의 지능적 판단에 대한 이해를 바탕으로 인공지능을 활용한 실생활 및 다양한 학문 분야의 문제 해결 사례를 비교 ⋅ 분석한다 .",
+          "subject": "정보"
+        }
+      ],
+      "teaching_content_candidates": [
+        "AI 수용·신뢰에 영향을 주는 요인",
+        "생성형 AI의 사회·직업·교육 영향",
+        "AI 규제·거버넌스 쟁점",
+        "정보환경·저널리즘에 대한 영향"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 602197,
+          "count_2015": 513,
+          "count_2024": 8060,
+          "description": "This cluster of papers explores the ethical implications of artificial intelligence, focusing on fairness, algorithmic bias, and accountability in the context of big data, machine learning, and surveillance. It delves into topics such as the societal impact of AI, discrimination in algorithms, transparency in decision-making processes, and the challenges of ensuring fairness and ethics in AI applications.",
+          "field": "Social Sciences",
+          "name": "Ethics and Social Impacts of AI",
+          "peak_year": 2024,
+          "rel_growth_pct": 1471.2,
+          "subfield": "Safety Research",
+          "topic_id": "T10883",
+          "works_count": 114151
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 도덕·사회 성취기준과 실제 대조(핵심 미해결)",
+        "도덕·사회·정보 교과 전문가 검토",
+        "FCC-0002와 역할 분담 정리",
+        "국내 연구 존재 확인됨(KCI run 20260801T072428Z, 인공지능 윤리 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0005",
+      "competency_name": "정보보안·데이터 프라이버시 리터러시",
+      "counterarguments": [
+        "보안·프라이버시 두 topic 통합은 해석.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 존재 확인).",
+        "기술 세부는 빠르게 변해 원리·습관 중심이어야 함.",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "개인정보 보호 시나리오 판단 과제"
+        ],
+        "cross_curricular_themes": [
+          "디지털 시민성",
+          "정보보호·프라이버시"
+        ],
+        "elective_or_course_concepts": [
+          "네트워크·IoT 보안 위협",
+          "연합학습 등 프라이버시 보존 개념"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 정보 소양·디지털 시민성 범교과 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12정02-02](정보, cos 0.573) · [12직의01-09](국어, cos 0.556) · [9정04-05](정보, cos 0.551). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md. 코사인은 19장 중 최저(0.573)이지만 짝인 [12정02-02] '암호화'는 내용상 정확한 대응이다. 코사인 순위로 이 카드를 약하게 보면 안 된다.",
+        "subject_areas": [
+          "정보",
+          "사회",
+          "도덕·윤리"
+        ]
+      },
+      "definition": "네트워크·IoT 환경의 보안 위협과 개인정보·데이터 프라이버시 문제를 이해하고, 안전한 데이터 활용·보호를 판단·실천할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "A Comprehensive Review of Cyber Security Vulnerabilities, Threats, Attacks",
+          "url_or_id": "https://openalex.org/W4324093415"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Edge-IIoTset: cyber security dataset for IoT/IIoT intrusion detection",
+          "url_or_id": "https://openalex.org/W4226319939"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Towards Personalized Federated Learning (privacy-preserving ML)",
+          "url_or_id": "https://openalex.org/W3133814152"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "개발 전주기 사이버보안 관점의 해상 사이버보안 형식승인·RMF 비교 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002832764"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10400, T10764)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~23 대표 논문 + 국내(KCI) 근거의 초안. 보안+프라이버시 잠정 통합. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0005-security-privacy-literacy.json",
+      "keywords": [
+        "Anomaly Detection",
+        "Anonymization",
+        "Botnet Detection",
+        "Cybersecurity",
+        "DDoS Attacks",
+        "Data Mining",
+        "Deep Learning",
+        "Differential Privacy",
+        "Federated Learning",
+        "Intrusion Detection",
+        "IoT Security",
+        "Location Privacy",
+        "Machine Learning",
+        "Membership Inference Attacks",
+        "Network Security",
+        "Privacy Preservation",
+        "Secure Computation",
+        "k-Anonymity"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1371/journal.pone.0279720",
+          "id": "https://openalex.org/W4324129606",
+          "title": "Data quality in online human-subjects research: Comparisons between MTurk, Prolific, CloudResearch, Qualtrics, and SONA",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1109/tnnls.2022.3160699",
+          "id": "https://openalex.org/W3133814152",
+          "title": "Towards Personalized Federated Learning",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1109/icde53745.2022.00077",
+          "id": "https://openalex.org/W4287332481",
+          "title": "Federated Learning on Non-IID Data Silos: An Experimental Study",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1109/access.2022.3165809",
+          "id": "https://openalex.org/W4226319939",
+          "title": "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications for Centralized and Federated Learning",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.3390/s23135941",
+          "id": "https://openalex.org/W4382281941",
+          "title": "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.3390/electronics12061333",
+          "id": "https://openalex.org/W4324093415",
+          "title": "A Comprehensive Review of Cyber Security Vulnerabilities, Threats, Attacks, and Solutions",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10400 Network Security and Intrusion Detection, 2015=3,970 → 2024=12,816.",
+        "layer1-topic:T10764 Privacy-Preserving Technologies in Data, 2015=1,695 → 2024=9,154. 두 전선을 하나로 잠정 통합."
+      ],
+      "standards": [
+        {
+          "code": "[12정02-02]",
+          "cos": 0.573,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "암호화의 개념을 이해하고 , 암호화를 활용하여 데이터를 안전하게 관리하는 사례를 비교 ⋅ 분석한다 .",
+          "subject": "정보"
+        },
+        {
+          "code": "[12직의01-09]",
+          "cos": 0.5562,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "개인의 권리와 정보 보안에 대한 책무를 인식하면서 직무 의사소통에 참여한다 .",
+          "subject": "국어"
+        },
+        {
+          "code": "[9정04-05]",
+          "cos": 0.551,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "인공지능 학습에 필요한 데이터의 수집과 활용에서 발생하는 윤리적인 문제의 해결 방안을 구상한다 .",
+          "subject": "정보"
+        }
+      ],
+      "teaching_content_candidates": [
+        "IoT·네트워크 위협 유형과 사례",
+        "개인정보 규제와 데이터 최소화 원칙",
+        "연합학습 등 프라이버시 보존 기술의 개념",
+        "안전한 디지털 습관·인증"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1461538,
+          "count_2015": 3970,
+          "count_2024": 12816,
+          "description": "This cluster of papers focuses on the development and application of techniques, models, and systems for network intrusion detection and defense mechanisms. It covers topics such as machine learning, DDoS attacks, anomaly detection, IoT security, and data mining in the context of cybersecurity. The papers explore various approaches to identifying and mitigating security threats in network environments.",
+          "field": "Computer Science",
+          "name": "Network Security and Intrusion Detection",
+          "peak_year": 2024,
+          "rel_growth_pct": 222.8,
+          "subfield": "Computer Networks and Communications",
+          "topic_id": "T10400",
+          "works_count": 148082
+        },
+        {
+          "cited_by_count": 1056884,
+          "count_2015": 1695,
+          "count_2024": 9154,
+          "description": "This cluster of papers focuses on privacy-preserving techniques for data analysis and machine learning, including topics such as differential privacy, federated learning, k-anonymity, secure computation, and location privacy. The papers explore methods to protect sensitive information while performing data mining, machine learning, and statistical analysis.",
+          "field": "Computer Science",
+          "name": "Privacy-Preserving Technologies in Data",
+          "peak_year": 2024,
+          "rel_growth_pct": 440.1,
+          "subfield": "Artificial Intelligence",
+          "topic_id": "T10764",
+          "works_count": 85781
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 정보 성취기준과 실제 대조(핵심 미해결)",
+        "정보·사회 교과 전문가 검토",
+        "학교 수준 개념 범위 조정",
+        "국내 연구 존재 확인됨(KCI run 20260801T072428Z, 사이버보안 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0006",
+      "competency_name": "스마트농업·데이터 기반 식량·환경 이해 역량",
+      "counterarguments": [
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 스마트팜 연구 존재 확인).",
+        "전문 농공학 깊이를 학교 수준으로 조정 필요.",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "식량·자원 데이터 해석 과제"
+        ],
+        "cross_curricular_themes": [
+          "지속가능발전(SDGs)",
+          "생태전환교육",
+          "데이터 소양"
+        ],
+        "elective_or_course_concepts": [
+          "정밀농업·IoT",
+          "이미지 기반 작물 진단"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 지속가능발전·생태전환교육 및 기술 소양 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [6실04-11](실과(기술 · 가정)/정보, cos 0.623) · [6실04-09](실과(기술 · 가정)/정보, cos 0.617) · [12한탐03-02](사회, cos 0.605). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "과학",
+          "기술·가정",
+          "환경",
+          "사회"
+        ]
+      },
+      "definition": "AI·IoT를 활용한 스마트농업의 원리(작물 진단·정밀농업)와 식량·환경 지속가능성을 데이터로 이해하고 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Using Machine Learning to Identify Diseases and Perform Sorting in Fruit",
+          "url_or_id": "https://openalex.org/W4400988476"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "IoT Solutions in Agriculture: Enhancing Efficiency and Productivity",
+          "url_or_id": "https://openalex.org/W4399900763"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research_kr",
+          "source_name": "농가의 스마트팜 설비 이용률 및 스마트팜 이용 인식 조사 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002987830"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10616)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10616"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2024 대표 논문 + 국내(KCI) 근거의 초안. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0006-smart-agriculture-data-food.json",
+      "keywords": [
+        "Agricultural Robotics",
+        "Crop Yield Prediction",
+        "Deep Learning",
+        "Environmental Monitoring",
+        "Image Processing",
+        "Internet of Things (IoT)",
+        "Machine Learning",
+        "Plant Disease Detection",
+        "Smart Farming",
+        "Wireless Sensor Networks"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.38124/ijisrt/ijisrt24jul195",
+          "id": "https://openalex.org/W4400988476",
+          "title": "Using Machine Learning to Identify Diseases and Perform Sorting in Apple Fruit",
+          "year": 2024
+        },
+        {
+          "doi": "https://doi.org/10.38124/ijisrt/ijisrt24may2442",
+          "id": "https://openalex.org/W4399900763",
+          "title": "IoT Solutions in Agriculture: Enhancing Efficiency and Productivity",
+          "year": 2024
+        },
+        {
+          "doi": "https://doi.org/10.38124/ijisrt/ijisrt24jun654",
+          "id": "https://openalex.org/W4400217631",
+          "title": "Classifying Crop Leaf Diseases using Different Deep Learning Models with Transfer Learning",
+          "year": 2024
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10616 Smart Agriculture and AI (Agricultural and Biological Sciences), 2015=1,205 → 2024=12,745, peak_year=2024."
+      ],
+      "standards": [
+        {
+          "code": "[6실04-11]",
+          "cos": 0.6225,
+          "course": null,
+          "school": "초등학교(2022.12)",
+          "statement": "농업과 농촌의 다원적인 역할과 가치를 이해하고 미래 농업과 관련된 다양한 직업 세계를 탐색한다 .",
+          "subject": "실과(기술 · 가정)/정보"
+        },
+        {
+          "code": "[6실04-09]",
+          "cos": 0.6171,
+          "course": null,
+          "school": "초등학교(2022.12)",
+          "statement": "동식물 자원의 친환경 농업 사례를 통해 지속가능한 농업이 순환되고 있음을 인식하고 농업의 미래가치를 인식한다 .",
+          "subject": "실과(기술 · 가정)/정보"
+        },
+        {
+          "code": "[12한탐03-02]",
+          "cos": 0.6046,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "식생활 변화 및 세계화에 따른 우리나라 농업의 변화를 이해하고 , 지속가능한 농업과 농촌을 위한 정책을 제안한다 .",
+          "subject": "사회"
+        }
+      ],
+      "teaching_content_candidates": [
+        "딥러닝 이미지로 작물 질병을 진단하는 원리",
+        "IoT 기반 정밀농업과 자원 효율",
+        "식량안보와 지속가능 생산",
+        "농업 데이터의 수집·해석"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1031944,
+          "count_2015": 1205,
+          "count_2024": 12745,
+          "description": "This cluster of papers focuses on the advancements in precision agriculture technologies, including the use of deep learning, machine learning, and image processing for plant disease detection, crop yield prediction, and environmental monitoring. It also explores the integration of Internet of Things (IoT) and wireless sensor networks in smart farming, as well as the application of agricultural robotics for automated tasks. The research emphasizes the potential of these technologies to revolutionize farming practices and contribute to sustainable agriculture.",
+          "field": "Agricultural and Biological Sciences",
+          "name": "Smart Agriculture and AI",
+          "peak_year": 2024,
+          "rel_growth_pct": 957.7,
+          "subfield": "Plant Science",
+          "topic_id": "T10616",
+          "works_count": 117089
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 과학·기술·환경 성취기준과 실제 대조(핵심 미해결)",
+        "과학·기술 교과 전문가 검토",
+        "학교 수준 개념 범위 조정",
+        "국내 연구 존재 확인됨(KCI run 20260801T072428Z, 스마트팜 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0007",
+      "competency_name": "양자컴퓨팅 기초 개념 이해(미래기술 리터러시)",
+      "counterarguments": [
+        "전문성이 높아 학교 수준 조정 폭이 큼.",
+        "과대광고(hype)와 실제 진전을 구분해야 함.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능.",
+        "12개월 제목 군집 지도(7.7M편)에서는 **확인되지 않았다**. 해석 가능한 401군집 중 최근접이 c13 '전자 상태 규명'(cos 0.585)이고 2위가 무관한 c101 '평가 설계·활용'(0.581)이다. 형식군집까지 포함하면 최근접은 c176(0.610)이며 이는 실제 양자컴퓨팅 덩어리이나, 표제가 짧고 추상적이라('양자 차원을 갖는 계' 등) 해설 단계에서 명명 불가 판정을 받았다. 주제의 부재가 아니라 **제목 임베딩의 한계**이므로 카드 반증은 아니지만, 이 증거원으로 카드를 지지할 수는 없다."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "기술 과장과 실체 구분 서술 과제"
+        ],
+        "cross_curricular_themes": [
+          "미래기술 소양",
+          "비판적 정보 판별"
+        ],
+        "elective_or_course_concepts": [
+          "큐비트·중첩·얽힘 기초",
+          "양자오류정정 개념"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 과학·정보 소양(미래기술) 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12전자03-02](과학, cos 0.653) · [12정02-03](정보, cos 0.577) · [12정과04-01](과학 계열 선택 과목, cos 0.572). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md. ★이 카드는 12개월 연구 지도(B단계)에서는 확인되지 않았으나 교육과정에서는 정확한 대응을 찾았다 — [12전자03-02]는 '양자컴퓨터, 양자암호 통신'을 명시한다. 연구 축과 교육과정 축이 서로를 대체하지 않는다는 사례.",
+        "subject_areas": [
+          "과학",
+          "정보",
+          "수학"
+        ]
+      },
+      "definition": "양자컴퓨팅의 기본 개념(큐비트·중첩·오류정정)과 가능성·한계를 이해하여, 과장과 실체를 구분해 미래 기술을 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Noisy intermediate-scale quantum algorithms (NISQ)",
+          "url_or_id": "https://openalex.org/W4213212652"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Suppressing quantum errors by scaling a surface code logical qubit",
+          "url_or_id": "https://openalex.org/W4321610982"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "양자 컴퓨팅 환경에서의 Ascon-Hash에 대한 Free-Start 충돌 공격 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002867493"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10682)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10682"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~23 대표 논문 + 국내(KCI) 근거의 초안. 과장 경계를 역량에 포함. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0007-quantum-computing-basics.json",
+      "keywords": [
+        "Adiabatic Quantum Computation",
+        "Fault-tolerant Quantum Computation",
+        "Quantum Algorithms",
+        "Quantum Computation",
+        "Quantum Error Correction",
+        "Quantum Information",
+        "Quantum Machine Learning",
+        "Quantum Simulation",
+        "Topological Quantum Memory",
+        "Variational Quantum Algorithms"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1103/revmodphys.94.015004",
+          "id": "https://openalex.org/W4213212652",
+          "title": "Noisy intermediate-scale quantum algorithms",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1038/s41586-022-05434-1",
+          "id": "https://openalex.org/W4321610982",
+          "title": "Suppressing quantum errors by scaling a surface code logical qubit",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1038/s41586-023-06927-3",
+          "id": "https://openalex.org/W4389373471",
+          "title": "Logical quantum processor based on reconfigurable atom arrays",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10682 Quantum Computing Algorithms and Architecture (Computer Science), 2015=1,935 → 2024=8,109, peak_year=2024."
+      ],
+      "standards": [
+        {
+          "code": "[12전자03-02]",
+          "cos": 0.6533,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "중첩과 측정을 통한 확률적 상태 변화를 이해하고 , 이를 이용한 양자컴퓨터 , 양자암호 통신 등의 양자 기술이 일상생활과 미래 사회에 미칠 영향을 인식할 수 있다 .",
+          "subject": "과학"
+        },
+        {
+          "code": "[12정02-03]",
+          "cos": 0.5768,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "빅데이터의 개념과 특징에 대한 이해를 바탕으로 , 문제 해결에 적합한 데이터를 수집한다 .",
+          "subject": "정보"
+        },
+        {
+          "code": "[12정과04-01]",
+          "cos": 0.5716,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "다양한 학문 분야에서 컴퓨터과학의 기본 개념과 원리를 바탕으로 해결할 수 있는 실생활의 문제를 발견한다 .",
+          "subject": "과학 계열 선택 과목"
+        }
+      ],
+      "teaching_content_candidates": [
+        "큐비트·중첩·얽힘의 직관적 이해",
+        "NISQ와 잡음의 의미",
+        "양자오류정정 개념",
+        "양자컴퓨팅의 응용 가능성과 현재 한계(과대광고 경계)"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1385704,
+          "count_2015": 1935,
+          "count_2024": 8109,
+          "description": "This cluster of papers represents a wide range of advancements in quantum computing and simulation, covering topics such as fault-tolerant quantum computation, quantum machine learning, adiabatic quantum computation, quantum error correction, and topological quantum memory. The research also delves into quantum algorithms, variational quantum algorithms, and quantum simulation of various systems.",
+          "field": "Computer Science",
+          "name": "Quantum Computing Algorithms and Architecture",
+          "peak_year": 2024,
+          "rel_growth_pct": 319.1,
+          "subfield": "Artificial Intelligence",
+          "topic_id": "T10682",
+          "works_count": 127230
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 과학·정보 성취기준과 실제 대조(핵심 미해결)",
+        "과학(물리)·정보 교과 전문가 검토",
+        "학교 수준에 맞는 개념·과장 경계 설정",
+        "국내 연구 존재 확인됨(KCI run 20260801T072428Z, 양자컴퓨팅 ≥10건)",
+        "초록 기반 재군집으로 양자컴퓨팅이 해석 가능한 덩어리로 모이는지 재확인(제목만으로는 불가 확인됨).",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0008",
+      "competency_name": "디지털 금융·핀테크 리터러시",
+      "counterarguments": [
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 핀테크 연구 존재 확인).",
+        "핀테크 상품·규제가 빠르게 변해 원리·판단 중심이어야 함.",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "개인 금융 의사결정 근거 서술"
+        ],
+        "cross_curricular_themes": [
+          "금융소양",
+          "디지털 시민성"
+        ],
+        "elective_or_course_concepts": [
+          "모바일 결제·디지털 금융 구조",
+          "핀테크 편익·위험"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 금융소양·경제교육 및 디지털 시민성 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12자립02-04](기술·가정, cos 0.583) · [12금융01-02](사회, cos 0.577) · [12금융01-01](사회, cos 0.571). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "사회",
+          "기술·가정",
+          "정보"
+        ]
+      },
+      "definition": "핀테크(모바일 결제·디지털 금융)의 작동과 편익·위험을 이해하고, 개인 금융 의사결정을 근거를 들어 내릴 수 있는 금융·디지털 융합 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Beyond Mobile Payments: Exploring the Evolution and Future of FinTech",
+          "url_or_id": "https://openalex.org/W4395010520"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "The impact of the FinTech revolution on the future of banking",
+          "url_or_id": "https://openalex.org/W4220968399"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "핀테크 확대가 금융안정에 미치는 영향 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002851073"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T11995)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T11995"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~24 대표 논문 + 국내(KCI) 근거의 초안. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0008-digital-finance-fintech-literacy.json",
+      "keywords": [
+        "Credit Risk Assessment",
+        "Crowdfunding",
+        "Entrepreneurship",
+        "Financial Innovation",
+        "Fintech",
+        "Investment Decisions",
+        "Online Platforms",
+        "Peer-to-Peer Lending",
+        "Regulatory Impact",
+        "Social Capital"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.38124/ijisrt/ijisrt24apr259",
+          "id": "https://openalex.org/W4395010520",
+          "title": "Beyond Mobile Payments: Exploring the Evolution and Future of Fintech (BY IJISRT)",
+          "year": 2024
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.irfa.2022.102103",
+          "id": "https://openalex.org/W4220968399",
+          "title": "The impact of the FinTech revolution on the future of banking: Opportunities and risks",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.jcorpfin.2022.102194",
+          "id": "https://openalex.org/W4224452865",
+          "title": "Fintech, financial constraints and innovation: Evidence from China",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T11995 FinTech, Crowdfunding, Digital Finance (Business, Management and Accounting), 2015=2,412 → 2024=8,047, peak_year=2024.",
+        "12m-cluster:c397 '디지털 금융 접근성 분석'(10,661편, cos 0.680, 222.9%)."
+      ],
+      "standards": [
+        {
+          "code": "[12자립02-04]",
+          "cos": 0.5834,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "청년기 신용관리의 중요성을 이해하고 금융과 관련된 이슈를 비판적으로 분석하여 미래의 금융 생활을 설계한다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[12금융01-02]",
+          "cos": 0.5769,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "디지털 금융 환경에서 나타난 금융 서비스의 변화된 특징을 이해하고 디지털 금융 서비스를 효과적으로 이용한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[12금융01-01]",
+          "cos": 0.5706,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "행복하고 안전한 금융 생활에 필요한 금융 정보를 탐색하고 평가하며 , 단기와 장기의 관점을 고려하여 합리적인 금융 의사 결정을 한다 .",
+          "subject": "사회"
+        }
+      ],
+      "teaching_content_candidates": [
+        "모바일 결제·디지털 금융의 구조",
+        "핀테크의 편익과 위험(보안·과소비·중독)",
+        "금융 안정·소비자 보호·규제",
+        "데이터 기반 개인 금융 판단"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 441598,
+          "count_2015": 2412,
+          "count_2024": 8047,
+          "description": "This cluster of papers explores the dynamics of crowdfunding, fintech, and peer-to-peer lending, focusing on investment decisions, social capital, credit risk assessment, and the impact of financial innovation on online platforms. It also delves into the regulatory implications of these emerging financial models.",
+          "field": "Business, Management and Accounting",
+          "name": "FinTech, Crowdfunding, Digital Finance",
+          "peak_year": 2024,
+          "rel_growth_pct": 233.6,
+          "subfield": "Management Information Systems",
+          "topic_id": "T11995",
+          "works_count": 91048
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 사회(경제)·금융소양 성취기준과 실제 대조(핵심 미해결)",
+        "사회·기술 교과 전문가 검토",
+        "학교 수준 개념 범위 조정",
+        "국내 연구 존재 확인됨(KCI run 20260801T072428Z, 핀테크 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0009",
+      "competency_name": "디지털 제작·적층제조(3D 프린팅) 이해 역량",
+      "counterarguments": [
+        "두 topic 통합은 해석.",
+        "전문 소재공학 깊이를 학교 수준으로 조정 필요.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 3D 프린팅 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "설계→출력 산출물 제작·성찰"
+        ],
+        "cross_curricular_themes": [
+          "디지털 소양",
+          "메이커·창작"
+        ],
+        "elective_or_course_concepts": [
+          "적층제조 방식(광경화·금속 등)",
+          "디지털 설계-슬라이싱-출력"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 기술 소양·디지털 제작(메이커) 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [9기가03-04](기술·가정, cos 0.578) · [12조형01-04](예술 계열 선택 과목, cos 0.574) · [12영제01-02](예술 계열 선택 과목, cos 0.574). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md. ★최근접 성취기준이 도면·시제품·조형·영상 제작이라 '적층제조(3D 프린팅)'와 초점이 어긋난다. 성취기준 본문 4,126개에서 '3D 프린팅'을 명시한 것을 찾지 못했다 — 교육과정 연결이 19장 중 가장 약한 카드로 보인다(전문가 확인 필요).",
+        "subject_areas": [
+          "기술·가정",
+          "과학",
+          "미술"
+        ]
+      },
+      "definition": "적층제조(3D 프린팅)의 원리·소재·공정과 디지털 설계-제작 흐름을 이해하고, 맞춤·지속가능 제작의 가능성과 한계를 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Direct Ink Writing: A 3D Printing Technology for Diverse Materials",
+          "url_or_id": "https://openalex.org/W4221095855"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Multi-material additive manufacturing: A systematic review",
+          "url_or_id": "https://openalex.org/W4318205606"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Laser powder bed fusion: a state-of-the-art review",
+          "url_or_id": "https://openalex.org/W4292448523"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "3D 프린팅을 이용한 양악 총의치 제작 증례 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002831954"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10783, T10705)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~23 대표 논문 + 국내(KCI) 근거의 초안. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0009-digital-fabrication-3d-printing.json",
+      "keywords": [
+        "3D Printing",
+        "Additive Manufacturing",
+        "Applications",
+        "Biomedical Engineering",
+        "Ceramics",
+        "Challenges",
+        "Electron Beam Melting",
+        "Fused Deposition Modeling",
+        "Material Characterization",
+        "Materials",
+        "Mechanical Properties",
+        "Metal 3D Printing",
+        "Metal Powders",
+        "Metallic Components",
+        "Microstructure",
+        "Polymer Composites",
+        "Process Parameters",
+        "Selective Laser Melting",
+        "Sustainability"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1002/adma.202108855",
+          "id": "https://openalex.org/W4221095855",
+          "title": "Direct Ink Writing: A 3D Printing Technology for Diverse Materials",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1088/2631-7990/ac5be6",
+          "id": "https://openalex.org/W4220660116",
+          "title": "Triply periodic minimal surface (TPMS) porous structures: from multi-scale design, precise additive manufacturing to multidisciplinary applications",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.matdes.2023.111661",
+          "id": "https://openalex.org/W4318205606",
+          "title": "Multi-material additive manufacturing: A systematic review of design, properties, applications, challenges, and 3D printing of materials and cellular metamaterials",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.jmrt.2022.07.121",
+          "id": "https://openalex.org/W4292448523",
+          "title": "Laser powder bed fusion: a state-of-the-art review of the technology, materials, properties &amp; defects, and numerical modelling",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.jmrt.2022.04.055",
+          "id": "https://openalex.org/W4226237687",
+          "title": "A critical review on additive manufacturing of Ti-6Al-4V alloy: microstructure and mechanical properties",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.pmatsci.2022.101051",
+          "id": "https://openalex.org/W4310060937",
+          "title": "Heat treatment for metal additive manufacturing",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10783 Additive Manufacturing and 3D Printing Technologies, 2015=3,598 → 2024=10,846.",
+        "layer1-topic:T10705 Additive Manufacturing Materials and Processes, 2015=1,097 → 2024=7,784. 두 전선을 하나로 잠정 통합."
+      ],
+      "standards": [
+        {
+          "code": "[9기가03-04]",
+          "cos": 0.5784,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "기술적 문제 해결 방안을 시각화하고 도면을 작성하며 , 올바른 도구를 선택하여 시제품 또는 모형을 제작 및 평가하는 과정에서 협업 능력 , 공감 능력과 의사소통 능력을 기른다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[12조형01-04]",
+          "cos": 0.5741,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "발상과 구성 , 제작 방법과 과정 등을 이해하고 , 목적과 의도에 따라 제작할 수 있다 .",
+          "subject": "예술 계열 선택 과목"
+        },
+        {
+          "code": "[12영제01-02]",
+          "cos": 0.5737,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "영상 제작의 과정을 이해하고 과정별 특성을 파악하여 영상을 제작한다 .",
+          "subject": "예술 계열 선택 과목"
+        }
+      ],
+      "teaching_content_candidates": [
+        "3D 프린팅의 적층 원리와 주요 방식",
+        "디지털 설계-슬라이싱-출력의 흐름",
+        "소재·후처리와 품질",
+        "맞춤·지속가능 제작의 가능성과 한계"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1430342,
+          "count_2015": 1097,
+          "count_2024": 7784,
+          "description": "This cluster of papers focuses on the additive manufacturing of metallic components, particularly through processes such as selective laser melting and electron beam melting. The research covers aspects such as microstructure, mechanical properties, process parameters, and material characterization for various metal powders used in the additive manufacturing process.",
+          "field": "Engineering",
+          "name": "Additive Manufacturing Materials and Processes",
+          "peak_year": 2024,
+          "rel_growth_pct": 609.6,
+          "subfield": "Mechanical Engineering",
+          "topic_id": "T10705",
+          "works_count": 75716
+        },
+        {
+          "cited_by_count": 1453778,
+          "count_2015": 3598,
+          "count_2024": 10846,
+          "description": "This cluster of papers focuses on additive manufacturing and 3D printing technologies, covering a wide range of materials, methods, applications, and challenges. It includes research on fused deposition modeling, polymer composites, biomedical engineering, ceramics, sustainability, and the societal impact of additive manufacturing.",
+          "field": "Engineering",
+          "name": "Additive Manufacturing and 3D Printing Technologies",
+          "peak_year": 2024,
+          "rel_growth_pct": 201.4,
+          "subfield": "Automotive Engineering",
+          "topic_id": "T10783",
+          "works_count": 123682
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 기술·가정 성취기준과 실제 대조(핵심 미해결)",
+        "기술·미술 교과 전문가 검토",
+        "학교 수준 개념·장비 범위 조정",
+        "국내 연구 존재 확인됨(KCI run 20260801T080914Z, 3D 프린팅 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0010",
+      "competency_name": "디지털 전환(산업·사회) 이해 역량",
+      "counterarguments": [
+        "개념이 넓고 추상적 — 학교 수준 구체화 필요.",
+        "다른 디지털 소양 카드(AI/LLM·보안)와 겹칠 수 있음.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "기술 변화의 기회·위험 분석 서술"
+        ],
+        "cross_curricular_themes": [
+          "디지털 소양",
+          "진로·직업 변화"
+        ],
+        "elective_or_course_concepts": [
+          "디지털 전환의 동인",
+          "디지털 트윈·자동화 사례"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 디지털 소양·진로(일의 변화) 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12교이04-02](교양, cos 0.631) · [9기가03-01](기술·가정, cos 0.606) · [12정05-01](정보, cos 0.601). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "사회",
+          "기술·가정",
+          "정보"
+        ]
+      },
+      "definition": "디지털 기술(디지털 트윈·자동화 등)이 산업과 사회를 바꾸는 방식(디지털 전환)과 그 기회·위험을 이해하고 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Industry 5.0: Prospect and retrospect",
+          "url_or_id": "https://openalex.org/W4300817754"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Tackling the digitalization challenge: how to benefit from digitalization",
+          "url_or_id": "https://openalex.org/W2914057887"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Digital twin modeling",
+          "url_or_id": "https://openalex.org/W4285098908"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research_kr",
+          "source_name": "AI 기능부여 · 출판사 디지털 전환 탐색과 사고 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002996705"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10763)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10763"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~23 대표 논문 + 국내(KCI) 근거의 초안. 개념이 넓어 구체화 필요. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0010-digital-transformation-literacy.json",
+      "keywords": [
+        "Big Data",
+        "Cloud Manufacturing",
+        "Cyber-Physical Systems",
+        "Digital Twin",
+        "Internet of Things",
+        "Lean Production",
+        "Maturity Models",
+        "Smart Manufacturing",
+        "Supply Chain Management",
+        "Sustainability"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1016/j.jmsy.2022.09.017",
+          "id": "https://openalex.org/W4300817754",
+          "title": "Industry 5.0: Prospect and retrospect",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.jmsy.2022.06.015",
+          "id": "https://openalex.org/W4285098908",
+          "title": "Digital twin modeling",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.12821/ijispm050104",
+          "id": "https://openalex.org/W2914057887",
+          "title": "Tackling the digitalization challenge: how to benefit from digitalization in practice",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10763 Digital Transformation in Industry (Engineering), 2015=804 → 2024=10,213, peak_year=2024.",
+        "12m-cluster:c177 '기업 디지털 전환'(14,206편, cos 0.672, 292.1%)."
+      ],
+      "standards": [
+        {
+          "code": "[12교이04-02]",
+          "cos": 0.6308,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "디지털 정보 기술과 인공지능 기술로 인한 미래 학습 환경과 교육 방법의 변화를 예 측해 보고 미래 교수 ⋅ 학습의 주체에게 요구되는 역량이 무엇인지 탐색한다 .",
+          "subject": "교양"
+        },
+        {
+          "code": "[9기가03-01]",
+          "cos": 0.6064,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "기술의 의미와 특성을 이해하고 기술의 발달에 따른 사회의 변화를 파악하며 , 미래의 기술과 사회의 변화를 평가하고 예측함으로써 기술에 대한 가치를 인식한다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[12정05-01]",
+          "cos": 0.6014,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "디지털 기술이 사회에 미치는 영향력을 분석하고 발전 방향을 예측하여 진로를 설계한다 .",
+          "subject": "정보"
+        }
+      ],
+      "teaching_content_candidates": [
+        "디지털 전환의 개념과 동인",
+        "디지털 트윈·자동화 등 사례",
+        "일·직업의 변화와 대응",
+        "편익과 위험(격차·일자리·의존)"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 993065,
+          "count_2015": 804,
+          "count_2024": 10213,
+          "description": "This cluster of papers focuses on the digital transformation of manufacturing systems, with an emphasis on Industry 4.0 technologies such as Digital Twin, Smart Manufacturing, Cyber-Physical Systems, Big Data, and Internet of Things. It explores the integration of these technologies to improve sustainability, lean production, supply chain management, and the development of maturity models for assessing readiness and maturity in manufacturing enterprises.",
+          "field": "Engineering",
+          "name": "Digital Transformation in Industry",
+          "peak_year": 2024,
+          "rel_growth_pct": 1170.3,
+          "subfield": "Industrial and Manufacturing Engineering",
+          "topic_id": "T10763",
+          "works_count": 96957
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 사회·기술 성취기준과 실제 대조(핵심 미해결)",
+        "사회·기술 교과 전문가 검토",
+        "다른 디지털 카드와 역할 분담 정리",
+        "국내 연구 존재 확인됨(KCI run 20260801T080914Z, 디지털 전환 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0011",
+      "competency_name": "소셜미디어·디지털 마케팅 영향 이해(미디어·소비자 리터러시)",
+      "counterarguments": [
+        "OpenAlex topic은 마케팅 연구 중심 — '미디어 리터러시'로의 확장은 해석이다.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 소셜미디어 연구 존재, 다만 주제 폭 넓음).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "광고·콘텐츠 비판적 분석 과제"
+        ],
+        "cross_curricular_themes": [
+          "미디어 리터러시",
+          "디지털 시민성"
+        ],
+        "elective_or_course_concepts": [
+          "개인화 추천·타겟 광고",
+          "인플루언서 마케팅과 신뢰"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 미디어 리터러시·디지털 시민성 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12사문03-02](사회, cos 0.612) · [9국06-01](국어, cos 0.593) · [9기가02-11](기술·가정, cos 0.587). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "국어",
+          "사회",
+          "도덕·윤리"
+        ]
+      },
+      "definition": "개인화 마케팅·인플루언서·소셜미디어가 개인의 선택·정보·정서에 미치는 영향을 이해하고, 비판적으로 소비·판단할 수 있는 미디어·소비자 리터러시. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Personalization in personalized marketing: Trends and ways forward",
+          "url_or_id": "https://openalex.org/W4229371730"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Online influencer marketing",
+          "url_or_id": "https://openalex.org/W4205764945"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "딥러닝 기반 소셜미디어 한글 텍스트 우울 경향 분석 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002822367"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10609)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10609"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022 대표 논문 + 국내(KCI) 근거의 초안. OpenAlex 주제(마케팅)와 역량 명명(미디어 리터러시) 사이 해석 간극을 반론에 명시. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0011-social-media-consumer-literacy.json",
+      "keywords": [
+        "Brand Communities",
+        "Consumer Engagement",
+        "Customer Relationship Management",
+        "Electronic Word-of-Mouth",
+        "Influencer Marketing",
+        "Marketing Analytics",
+        "Online Branding",
+        "Online Reviews",
+        "Social Media",
+        "User-Generated Content"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1016/j.jbusres.2022.04.042",
+          "id": "https://openalex.org/W4225296409",
+          "title": "Guidelines for advancing theory and practice through bibliometric research",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1002/mar.21670",
+          "id": "https://openalex.org/W4229371730",
+          "title": "Personalization in personalized marketing: Trends and ways forward",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1007/s11747-021-00829-4",
+          "id": "https://openalex.org/W4205764945",
+          "title": "Online influencer marketing",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10609 Digital Marketing and Social Media (Social Sciences), 2015=6,304 → 2024=12,323, peak_year=2024."
+      ],
+      "standards": [
+        {
+          "code": "[12사문03-02]",
+          "cos": 0.6124,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "미디어의 효과에 대한 이해를 바탕으로 미디어가 생산하는 메시지를 비판적으로 분석하고 대안적 메시지 생산에 능동적으로 참여한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[9국06-01]",
+          "cos": 0.5934,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "대중매체와 개인 인터넷 방송의 특성과 영향력을 비교한다 .",
+          "subject": "국어"
+        },
+        {
+          "code": "[9기가02-11]",
+          "cos": 0.5868,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "급변하는 소비환경의 변화를 이해하고 , 다양한 소비자 정보를 비판적으로 분석하여 자신의 소비생활에 활용한다 .",
+          "subject": "기술·가정"
+        }
+      ],
+      "teaching_content_candidates": [
+        "개인화 추천·타겟 광고의 작동 방식",
+        "인플루언서 마케팅과 신뢰의 문제",
+        "소셜미디어가 정서·선택에 미치는 영향",
+        "비판적 소비·정보 판별"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 2028252,
+          "count_2015": 6304,
+          "count_2024": 12323,
+          "description": "This cluster of papers explores the impact of social media on consumer behavior, focusing on electronic word-of-mouth, consumer engagement, online reviews, brand communities, influencer marketing, customer relationship management, online branding, user-generated content, and marketing analytics. It delves into the motivations and consequences of consumer interactions in virtual communities and the role of social media in shaping brand perceptions and purchase intentions.",
+          "field": "Social Sciences",
+          "name": "Digital Marketing and Social Media",
+          "peak_year": 2024,
+          "rel_growth_pct": 95.5,
+          "subfield": "Sociology and Political Science",
+          "topic_id": "T10609",
+          "works_count": 164168
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 국어(미디어)·사회 성취기준과 실제 대조(핵심 미해결)",
+        "국어·사회 교과 전문가 검토",
+        "마케팅 연구↔미디어 리터러시 범위 정리",
+        "국내 연구 존재 확인됨(KCI run 20260801T080914Z, 소셜미디어 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0012",
+      "competency_name": "로봇·자율주행(경로계획) 이해 역량",
+      "counterarguments": [
+        "전문 알고리즘 깊이를 학교 수준으로 조정 필요.",
+        "AI/자동화 카드(FCC-0002 등)와 겹칠 수 있음.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 자율주행 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "자율 시스템 안전·판단 시나리오"
+        ],
+        "cross_curricular_themes": [
+          "미래기술 소양",
+          "안전·윤리"
+        ],
+        "elective_or_course_concepts": [
+          "경로계획·장애물 회피",
+          "센서·자율성의 원리"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 정보·기술 소양(미래기술·자동화) 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12로봇03-03](기술·가정, cos 0.667) · [12로봇03-02](기술·가정, cos 0.635) · [12로봇02-04](기술·가정, cos 0.630). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "정보",
+          "기술·가정",
+          "과학"
+        ]
+      },
+      "definition": "이동로봇·드론의 자율 경로계획·주행 원리(장애물 회피·최적화)와 자율 시스템의 가능성·한계·안전을 이해하고 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Path planning techniques for mobile robots: Review and prospect",
+          "url_or_id": "https://openalex.org/W4367839715"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Swarm of micro flying robots in the wild",
+          "url_or_id": "https://openalex.org/W4229007520"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "CycleGAN 기반 자율주행용 깊이 완성(Depth Completion) (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002840604"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10586)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10586"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~23 대표 논문 + 국내(KCI) 근거의 초안. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0012-robotics-autonomous-systems.json",
+      "keywords": [
+        "Autonomous Vehicles",
+        "Collision Avoidance",
+        "Kinodynamic Planning",
+        "Multi-Agent Systems",
+        "Optimal Motion Planning",
+        "Path Planning",
+        "Probabilistic Roadmaps",
+        "Real-Time Planning",
+        "Robot Navigation",
+        "Sampling-Based Algorithms"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1016/j.eswa.2023.120254",
+          "id": "https://openalex.org/W4367839715",
+          "title": "Path planning techniques for mobile robots: Review and prospect",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1126/scirobotics.abm5954",
+          "id": "https://openalex.org/W4229007520",
+          "title": "Swarm of micro flying robots in the wild",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1109/tro.2022.3160022",
+          "id": "https://openalex.org/W3135798748",
+          "title": "Geometrically Constrained Trajectory Optimization for Multicopters",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10586 Robotic Path Planning Algorithms (Computer Science), 2015=3,326 → 2024=8,286, peak_year=2024."
+      ],
+      "standards": [
+        {
+          "code": "[12로봇03-03]",
+          "cos": 0.6667,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "로 봇공학 프로젝트 수행을 위하여 로봇 제어의 원리를 이해하고 , 관련 문제해결을 위한 소프트웨어 알고리즘을 구상한다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[12로봇03-02]",
+          "cos": 0.6349,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "로봇공학 프로젝트 수행 과정에서 로봇을 구성하는 하드웨어 및 관련 부품을 제어 하는 소프트웨어의 특성을 이해하고 , 정보를 수집하고 탐색한다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[12로봇02-04]",
+          "cos": 0.6301,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "에너지 및 수송 분야 공학의 개념과 특징을 이해하고 관련 진로를 탐색하며 , 관련 분야의 로봇 활용의 가치를 인식한다 .",
+          "subject": "기술·가정"
+        }
+      ],
+      "teaching_content_candidates": [
+        "경로계획과 장애물 회피의 기본 개념",
+        "드론·이동로봇의 실제 사례",
+        "센서와 자율성의 원리",
+        "자율 시스템의 안전·책임·윤리"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1281036,
+          "count_2015": 3326,
+          "count_2024": 8286,
+          "description": "This cluster of papers focuses on sampling-based algorithms, optimal motion planning, and path planning for robot navigation. It covers topics such as collision avoidance, real-time planning, kinodynamic planning, probabilistic roadmaps, multi-agent systems, and autonomous vehicles.",
+          "field": "Computer Science",
+          "name": "Robotic Path Planning Algorithms",
+          "peak_year": 2024,
+          "rel_growth_pct": 149.1,
+          "subfield": "Computer Vision and Pattern Recognition",
+          "topic_id": "T10586",
+          "works_count": 115692
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 정보·기술 성취기준과 실제 대조(핵심 미해결)",
+        "정보·기술 교과 전문가 검토",
+        "학교 수준 개념 범위 조정",
+        "국내 연구 존재 확인됨(KCI run 20260801T082142Z, 자율주행 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0013",
+      "competency_name": "기후변화와 건강·적응 이해 역량",
+      "counterarguments": [
+        "세계(예: Lancet) 신호이며 한국 교육과정 필요를 직접 증명하지 않음(국내 기후-건강 연구 존재 확인).",
+        "기후-건강 인과는 복합적이며 불확실성이 있음.",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "기후-건강 데이터 해석·대응 서술"
+        ],
+        "cross_curricular_themes": [
+          "기후·생태전환교육",
+          "지속가능발전(SDGs)",
+          "안전·건강"
+        ],
+        "elective_or_course_concepts": [
+          "기후-건강 영향(폭염·감염병)",
+          "적응·완화 전략"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 기후·생태전환교육 및 보건·안전 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12보건05-04](교양, cos 0.666) · [4과16-02](과학, cos 0.643) · [12생환04-05](교양, cos 0.642). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "과학",
+          "사회",
+          "보건",
+          "환경"
+        ]
+      },
+      "definition": "기후변화가 건강(폭염·감염병 등)에 미치는 영향과 적응·완화 방안을 데이터로 이해하고, 개인·사회적 대응을 근거를 들어 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "The 2023 report of the Lancet Countdown on health and climate change",
+          "url_or_id": "https://openalex.org/W4388673199"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Heat-related mortality in Europe during the summer of 2022",
+          "url_or_id": "https://openalex.org/W4383823379"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research_kr",
+          "source_name": "국외 기후변화 건강영향 정보 관련 웹사이트 현황과 시사점 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003005794"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T11244)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T11244"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2023 대표 논문(Lancet 등) + 국내(KCI) 근거의 초안. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0013-climate-change-health-adaptation.json",
+      "keywords": [
+        "Climate Change",
+        "Epidemiological Evidence",
+        "Global Warming",
+        "Heat Waves",
+        "Human Health",
+        "Infectious Diseases",
+        "Mortality",
+        "Public Health",
+        "Temperature",
+        "Vulnerability"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1016/s0140-6736(22)01540-9",
+          "id": "https://openalex.org/W4307402605",
+          "title": "The 2022 report of the Lancet Countdown on health and climate change: health at the mercy of fossil fuels",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/s0140-6736(23)01859-7",
+          "id": "https://openalex.org/W4388673199",
+          "title": "The 2023 report of the Lancet Countdown on health and climate change: the imperative for a health-centred response in a world facing irreversible harms",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1038/s41591-023-02419-z",
+          "id": "https://openalex.org/W4383823379",
+          "title": "Heat-related mortality in Europe during the summer of 2022",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T11244 Climate Change and Health Impacts (Environmental Science), 2015=1,925 → 2024=6,412, peak_year=2024."
+      ],
+      "standards": [
+        {
+          "code": "[12보건05-04]",
+          "cos": 0.6662,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "기후변화가 건강에 미치는 영향을 탐색하고 , 지속가능한 사회를 위한 개인 ⋅ 국가 ⋅ 세계의 협력과 연대 , 옹호 활동의 실천 방안을 탐색한다 .",
+          "subject": "교양"
+        },
+        {
+          "code": "[4과16-02]",
+          "cos": 0.6426,
+          "course": null,
+          "school": "초등학교(2022.12)",
+          "statement": "인간의 삶에 부정적인 영향을 미치는 기후변화 현상의 사례를 모형이나 실험 활동을 통해 알아보고, 이에 기반하여 기후변화로 인한 인간의 피해를 예측하고 설명할 수 있도록 한다.",
+          "subject": "과학"
+        },
+        {
+          "code": "[12생환04-05]",
+          "cos": 0.6423,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "기후변화 대응을 위해 우리나라와 자신의 지역에 적절한 방안과 과제가 무엇인지 도 출하고 , 학교와 지역을 위한 기후행동을 계획 ⋅ 이행하고 그 결과를 성찰한다 .",
+          "subject": "교양"
+        }
+      ],
+      "teaching_content_candidates": [
+        "기후변화의 건강 영향(폭염 사망·감염병 등)",
+        "취약계층과 적응 전략",
+        "데이터로 본 기후-건강 관계",
+        "완화·적응의 사회적 선택"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1063065,
+          "count_2015": 1925,
+          "count_2024": 6412,
+          "description": "This cluster of papers explores the impact of climate change on human health, focusing on mortality, heat waves, and infectious diseases. It discusses epidemiological evidence, public health implications, and the vulnerability of populations to extreme temperatures and environmental changes.",
+          "field": "Environmental Science",
+          "name": "Climate Change and Health Impacts",
+          "peak_year": 2024,
+          "rel_growth_pct": 233.1,
+          "subfield": "Health, Toxicology and Mutagenesis",
+          "topic_id": "T11244",
+          "works_count": 92985
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 과학·사회·보건 성취기준과 실제 대조(핵심 미해결)",
+        "과학·사회·보건 교과 전문가 검토",
+        "국내 맥락(폭염·감염병) 자료 보강",
+        "국내 연구 존재 확인됨(KCI run 20260801T082142Z, 기후변화 건강 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0014",
+      "competency_name": "지속가능성·ESG 이해 역량",
+      "counterarguments": [
+        "ESG는 측정·정의에 논쟁이 있음.",
+        "경영·마케팅 연구를 시민 역량으로 확장하는 것은 해석.",
+        "세계 연구 성장이며 한국 교육과정 필요를 직접 증명하지 않음(국내 ESG 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "지속가능성 주장 비판적 분석 과제"
+        ],
+        "cross_curricular_themes": [
+          "지속가능발전(SDGs)",
+          "금융·소비 소양",
+          "민주시민"
+        ],
+        "elective_or_course_concepts": [
+          "ESG의 개념·평가",
+          "그린워싱 판별"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 지속가능발전·경제·민주시민 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [9환05-01](환경, cos 0.661) · [12기지04-01](사회, cos 0.650) · [10통사2-03-02](사회, cos 0.649). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "사회",
+          "도덕·윤리",
+          "기술·가정"
+        ]
+      },
+      "definition": "기업·사회의 지속가능성(ESG)과 그린워싱을 이해하고, 소비자·투자자·시민으로서 지속가능성 주장을 비판적으로 판단할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "The effect of ESG rating events on corporate green innovation",
+          "url_or_id": "https://openalex.org/W4210817964"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Sustainable Fashion: Exploring the Concept of Greenwashing",
+          "url_or_id": "https://openalex.org/W4401226312"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "홍익인간과 ESG경영 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002903726"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T10880)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json#T10880"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 + 2022~24 대표 논문 + 국내(KCI) 근거의 초안. ESG 논쟁성을 반론에 명시. 검토 전 채택 금지.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0014-sustainability-esg-literacy.json",
+      "keywords": [
+        "Consumer Behavior",
+        "Corporate Environmental Strategy",
+        "Eco-Innovation",
+        "Environmental Innovation",
+        "Environmental Management",
+        "Ethical Consumption",
+        "Green Consumption",
+        "Green Marketing",
+        "Sustainability Practices",
+        "Sustainable Business"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.38124/ijisrt/ijisrt24jul957",
+          "id": "https://openalex.org/W4401226312",
+          "title": "Sustainable Fashion: Exploring the Concept of Greenwashing and New Trends in the Fashion Industry",
+          "year": 2024
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.techsoc.2022.101906",
+          "id": "https://openalex.org/W4210817964",
+          "title": "The effect of ESG rating events on corporate green innovation in China: The mediating role of financial constraints and managers' environmental awareness",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.irfa.2023.102623",
+          "id": "https://openalex.org/W4327703902",
+          "title": "Do ESG ratings promote corporate green innovation? A quasi-natural experiment based on SynTao Green Finance's ESG ratings",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T10880 Environmental Sustainability in Business (Business, Management and Accounting), 2015=2,760 → 2024=7,768, peak_year=2024.",
+        "12m-cluster:c140 '녹색 금융 효과 분석'(18,118편, cos 0.715, 203.2%, peak_year=2024)."
+      ],
+      "standards": [
+        {
+          "code": "[9환05-01]",
+          "cos": 0.6611,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "지속가능성의 의미를 이해하여 주거 , 교통 , 먹거리 , 소비 등 일상생활에서 지속가능발전의 사례를 찾아보고 , 창의적 ⋅ 개방적 태도로 지속가능한 미래 모습을 구상해 보며 자신의 견해를 제시한다 .",
+          "subject": "환경"
+        },
+        {
+          "code": "[12기지04-01]",
+          "cos": 0.6498,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "지속가능발전목표 (SDGs) 의 의미를 이해하고 , 이의 실천과 관련한 지역 사례들을 조 사하여 환경적 , 경제적 , 사회적 측면에서 통합적으로 분석한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[10통사2-03-02]",
+          "cos": 0.6491,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "합리적 선택의 의미와 그 한계를 파악하고 , 지속가능발전을 위해 요청되는 정부 , 기업가 , 노동자 , 소비자의 바람직한 역할과 책임에 관해 탐구한다 .",
+          "subject": "사회"
+        }
+      ],
+      "teaching_content_candidates": [
+        "ESG(환경·사회·지배구조)의 개념과 평가",
+        "그린워싱을 판별하는 방법",
+        "지속가능 소비·투자의 관점",
+        "기업의 사회적 책임과 시민"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 1628986,
+          "count_2015": 2760,
+          "count_2024": 7768,
+          "description": "This cluster of papers explores the drivers, impacts, and implications of green consumer behavior, environmental innovation, and sustainable business practices. It delves into topics such as corporate environmental strategy, green marketing, ethical consumption, and the influence of stakeholders on sustainability practices. The research also investigates the relationship between consumer behavior and environmental management, aiming to understand the motivations and barriers to green consumption.",
+          "field": "Business, Management and Accounting",
+          "name": "Environmental Sustainability in Business",
+          "peak_year": 2024,
+          "rel_growth_pct": 181.4,
+          "subfield": "Marketing",
+          "topic_id": "T10880",
+          "works_count": 108782
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 사회(경제)·도덕 성취기준과 실제 대조(핵심 미해결)",
+        "사회·도덕 교과 전문가 검토",
+        "ESG 개념의 논쟁 지점 균형 있게 반영",
+        "국내 연구 존재 확인됨(KCI run 20260801T082142Z, ESG 경영 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-0017",
+      "competency_name": "에듀테크·학습분석과 교육에서의 인공지능(AIED) 이해·윤리적 활용 역량",
+      "counterarguments": [
+        "국내(KCI) 연구는 존재가 확인되었으나(AI 학습분석) 한국 교육과정 성취기준과의 연결은 아직 미확인이다.",
+        "학습분석과 온라인학습 두 topic을 하나의 '에듀테크·AIED' 역량으로 묶은 것은 해석이다.",
+        "온라인학습 topic에는 지역·언어 catch-all 논문이 섞여 있어 신호에 잡음이 있다(정직 큐레이션 필요).",
+        "OpenAlex 주제 분류에 잡음이 있다(개별 topic caution)."
+      ],
+      "created_at": "2026-08-05",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "학습분석·교육 AI 활용의 이점·위험 비교·판단",
+          "데이터 프라이버시·공정성 쟁점 토론·근거 제시"
+        ],
+        "cross_curricular_themes": [
+          "디지털·AI 소양",
+          "정보윤리·데이터 프라이버시",
+          "자기주도학습"
+        ],
+        "elective_or_course_concepts": [
+          "학습분석의 원리와 교육적 효과",
+          "교육용 AI(AIED)의 활용과 한계",
+          "학습 데이터의 프라이버시·공정성·교사 역할 변화"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정의 인공지능·디지털 소양, 진로·학습 설계 및 정보윤리 범교과와 연결 후보. 국내 교육과정 문서 대조 필요. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [9정04-05](정보, cos 0.711) · [12현윤03-03](도덕, cos 0.688) · [12로봇01-04](기술·가정, cos 0.681). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "정보",
+          "교육(교직·진로)",
+          "융합선택(인공지능)",
+          "사회"
+        ]
+      },
+      "definition": "학습 데이터를 분석해 교수·학습을 지원하는 학습분석과 교육용 인공지능(AIED)의 원리·효과와 한계를 이해하고, 데이터 프라이버시·공정성·교사·학습자 역할 변화 등 쟁점을 근거를 들어 판단하며 도구를 윤리적으로 활용할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Ethical principles for artificial intelligence in education",
+          "url_or_id": "https://openalex.org/W4304943299"
+        },
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "The Promises and Challenges of Artificial Intelligence for Teachers: a Systematic Review of Research",
+          "url_or_id": "https://openalex.org/W4229056760"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "State of the art and practice in AI in education",
+          "url_or_id": "https://openalex.org/W4307888124"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research_kr",
+          "source_name": "AI기반 학습분석 시스템의 교육적 효과성 분석 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003090829"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_quantitative",
+          "source_name": "OpenAlex topic 성장 곡선 (T11122, T11101)",
+          "url_or_id": "analysis/openalex_topic_trajectory.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "정량 성장 신호(layer-1) + 2022 대표 논문(교육 AI 윤리·교사) + 국내(KCI) 연구 존재 확인을 근거로 한 초안. 세계·한국 연구 모두 존재하나 교육과정 성취기준 대조는 미완. 연구자 검토 전 채택 금지. 온라인학습 topic의 지역 catch-all 잡음은 학습분석·AIED 중심으로 해석해 완화. 초록 해석은 LLM 보조. [재판정 2026-08-06] 프로토콜 §5 동일기준으로 재판정('분야가 비어 있었음' 근거는 완전히 제외)하여 유지 결정. 유지 근거: 근거 논문이 'AI in education 윤리·교사·현황'류 일반 교육 리터러시로 §5.3-ㄱ의 전문임상/전문niche에 해당하지 않고 학교 교육역량으로 직접 전이됨(임상 카드 0016·전문소재 0015가 환원된 것과 대조), KCI 학습분석 ≥10 확인, 성장·최신가속에서 교육 전선 상위. 선정 경위는 '분야 공백'이 아니라 기존 18카드와 동일한 데이터·주제 기준으로 재기록함.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-0017-edtech-learning-analytics.json",
+      "keywords": [
+        "21st Century Education",
+        "Character Education",
+        "Covid-19 Pandemic",
+        "Data-driven Education",
+        "Digital Media",
+        "Distance Learning",
+        "Educational Data Mining",
+        "Educational Technology",
+        "Learning Analytics",
+        "MOOCs",
+        "Machine Learning",
+        "Massive Open Online Courses",
+        "Online Learning",
+        "Parental Involvement",
+        "Predictive Analysis",
+        "Student Engagement",
+        "Student Motivation",
+        "Student Performance Prediction",
+        "Teacher Challenges"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1007/s10639-022-11316-w",
+          "id": "https://openalex.org/W4304943299",
+          "title": "Ethical principles for artificial intelligence in education",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1007/s11528-022-00715-y",
+          "id": "https://openalex.org/W4229056760",
+          "title": "The Promises and Challenges of Artificial Intelligence for Teachers: a Systematic Review of Research",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1111/ejed.12533",
+          "id": "https://openalex.org/W4307888124",
+          "title": "State of the art and practice in <scp>AI</scp> in education",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.3390/educsci13121216",
+          "id": "https://openalex.org/W4389365236",
+          "title": "Adaptive Learning Using Artificial Intelligence in e-Learning: A Literature Review",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.23887/jippg.v4i3.41223",
+          "id": "https://openalex.org/W4214755647",
+          "title": "Penggunaan Media Pembelajaran Video Terhadap Hasil Belajar Siswa Sekolah Dasar",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.31004/cendekia.v6i2.1335",
+          "id": "https://openalex.org/W4223629887",
+          "title": "Pemanfaatan Aplikasi Canva Sebagai Media Pembelajaran Matematika Di SMPN 1 NA IX-X Aek Kota Batu",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "layer1-topic:T11122 Online Learning and Analytics, 연구 편수 2015=3,467 → 2024=9,556, rel_growth +176%.",
+        "layer1-topic:T11101 Online Learning Methods and Innovations, 연구 편수 2015=347 → 2024=1,598, rel_growth +361%.",
+        "12m-cluster:c331 '교육에 AI 도입'(14,017편, cos 0.712, 889.3%, peak_year=2024) 및 c302 'AI 활용 학습 설계'(18,913편, 1,061.1%)."
+      ],
+      "standards": [
+        {
+          "code": "[9정04-05]",
+          "cos": 0.711,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "인공지능 학습에 필요한 데이터의 수집과 활용에서 발생하는 윤리적인 문제의 해결 방안을 구상한다 .",
+          "subject": "정보"
+        },
+        {
+          "code": "[12현윤03-03]",
+          "cos": 0.6878,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "이 성취기준의 취지는 윤리적인 인공지능의 개발과 활용을 위하여 인간과 인공지능의 관계에 대한 다양한 입장을 이해하고 국내외에서 발표된 인공지능 윤리 가이드라인에서 강조되는 책임성, 투명성, 편향성 등의 문제를 해결할 수 있는 윤리적 실천 방안을 탐구하도록 하는 것이다.",
+          "subject": "도덕"
+        },
+        {
+          "code": "[12로봇01-04]",
+          "cos": 0.6815,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "인공지능 기술을 활용한 로봇의 특징과 문제점을 조사 ⋅ 분석하고 이를 통해 로봇 개발 및 활용에 대한 바람직한 윤리의식을 함양한다 .",
+          "subject": "기술·가정"
+        }
+      ],
+      "teaching_content_candidates": [
+        "학습 데이터를 분석해 학습을 지원하는 학습분석의 원리",
+        "교육용 인공지능(AIED)의 활용 사례와 교육적 효과·한계",
+        "교육 데이터의 프라이버시·공정성·편향 문제",
+        "AI 시대 교사·학습자 역할 변화와 윤리적 활용 원칙"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 34527,
+          "count_2015": 347,
+          "count_2024": 1598,
+          "description": "This cluster of papers explores the impact of online learning, educational technology, and distance learning during the Covid-19 pandemic. It addresses teacher challenges, student motivation, parental involvement, and the transition to 21st century education using digital media. The cluster also emphasizes character education in the context of online learning.",
+          "field": "Social Sciences",
+          "name": "Online Learning Methods and Innovations",
+          "peak_year": 2024,
+          "rel_growth_pct": 360.5,
+          "subfield": "Education",
+          "topic_id": "T11101",
+          "works_count": 48104
+        },
+        {
+          "cited_by_count": 813091,
+          "count_2015": 3467,
+          "count_2024": 9556,
+          "description": "This cluster of papers focuses on the application of educational data mining and learning analytics in the context of online education, particularly Massive Open Online Courses (MOOCs). It explores topics such as predictive analysis of student performance, machine learning techniques for student engagement, and the impact of data-driven education on online learning. The cluster also delves into the challenges and opportunities associated with implementing learning analytics in higher education.",
+          "field": "Computer Science",
+          "name": "Online Learning and Analytics",
+          "peak_year": 2024,
+          "rel_growth_pct": 175.6,
+          "subfield": "Computer Science Applications",
+          "topic_id": "T11122",
+          "works_count": 95327
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "국내 2022 개정 교육과정의 AI·디지털소양·정보윤리 성취기준과 실제 대조(핵심 미해결)",
+        "정보·교육 교과 전문가 검토",
+        "학교 수준에 맞는 개념 범위 조정",
+        "국내 연구 존재는 확인됨(KCI run 20260805T125213Z, 학습분석 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-V01",
+      "competency_name": "허위정보 판별·디지털 시민 역량",
+      "counterarguments": [
+        "FCC-DRAFT-0011(소셜미디어·마케팅)과 인접하나 초점이 다름(허위정보·시민).",
+        "세계 연구 흐름이며 한국 교육과정 필요를 직접 증명하지 않음(국내 가짜뉴스 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "정보 진위 검증·근거 서술 과제"
+        ],
+        "cross_curricular_themes": [
+          "미디어 리터러시",
+          "디지털 시민성"
+        ],
+        "elective_or_course_concepts": [
+          "허위정보 확산 메커니즘",
+          "사실검증·출처 확인"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 미디어 리터러시·디지털 시민성 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [6사08-03](사회, cos 0.633) · [12사문03-02](사회, cos 0.591) · [12중문01-05](제2외국어, cos 0.572). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "국어",
+          "사회",
+          "도덕·윤리"
+        ]
+      },
+      "definition": "허위정보·가짜뉴스의 생성·확산 방식과 사회적 영향을 이해하고, 정보를 비판적으로 검증·판별하며 책임 있게 공유하는 디지털 시민 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "The psychological drivers of misinformation belief and its resistance",
+          "url_or_id": "https://openalex.org/W4206236567"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Fake news, disinformation and misinformation in social media",
+          "url_or_id": "https://openalex.org/W4319983294"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "가짜뉴스 확산 그 이후: 보수와 진보의 가짜뉴스 노출과 제도 신뢰의 편향 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002890906"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_domain_relative",
+          "source_name": "도메인-상대 성장 (T11147)",
+          "url_or_id": "analysis/values_axis_domain_relative.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "값·인문 축(도메인-상대 렌즈로 도출). 신호 = 사회·인문 도메인 '안에서'의 상대성장(전역 절대성장 축과 다른 렌즈). 남의 역량 목록 종합이 아니라 주제 트렌드에서 도출. 검토 전 채택 금지. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-V01-misinformation-digital-citizen.json",
+      "keywords": [
+        "Conspiracy Theories",
+        "Fact-Checking",
+        "Fake News",
+        "Health Misinformation",
+        "Infodemic",
+        "Misinformation",
+        "Online Credibility",
+        "Polarization",
+        "Rumor Detection",
+        "Social Media"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.1038/s44159-021-00006-y",
+          "id": "https://openalex.org/W4206236567",
+          "title": "The psychological drivers of misinformation belief and its resistance to correction",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1007/s13278-023-01028-5",
+          "id": "https://openalex.org/W4319983294",
+          "title": "Fake news, disinformation and misinformation in social media: a review",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.60625/risj-awvq-sr55",
+          "id": "https://openalex.org/W3163892065",
+          "title": "Types, sources, and claims of Covid-19 misinformation",
+          "year": 2023
+        }
+      ],
+      "related_signals": [
+        "domain-relative(사회과학 도메인 내) 상대성장: T11147 Misinformation and Its Impacts, 2015=1,123 → 2024=7,641. 근거 analysis/values_axis_domain_relative.json."
+      ],
+      "standards": [
+        {
+          "code": "[6사08-03]",
+          "cos": 0.633,
+          "course": null,
+          "school": "초등학교(2022.12)",
+          "statement": "은 민주주의에서 신문, 방송, 사회 관계망 서비스(SNS) 같은 미디어가 하는 역할을 파악하고, 미디어가 제공한 거짓 또는 왜곡된 정보와 내용 등을 찾아 비판적으로 분석하고 평가하도록 설정한 것이다.",
+          "subject": "사회"
+        },
+        {
+          "code": "[12사문03-02]",
+          "cos": 0.5911,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "미디어의 효과에 대한 이해를 바탕으로 미디어가 생산하는 메시지를 비판적으로 분석하고 대안적 메시지 생산에 능동적으로 참여한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[12중문01-05]",
+          "cos": 0.5721,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "디지털 매체를 활용하여 얻은 정보를 비판적으로 분석하고 해석하여 자신의 의견을 표현한다 .",
+          "subject": "제2외국어"
+        }
+      ],
+      "teaching_content_candidates": [
+        "허위정보의 심리·확산 메커니즘",
+        "사실검증과 출처 확인 방법",
+        "확증편향과 제도 신뢰",
+        "책임 있는 정보 공유"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 978905,
+          "count_2015": 1123,
+          "count_2024": 7641,
+          "description": "This cluster of papers focuses on the spread of misinformation, fake news, and conspiracy theories through social media platforms. It explores topics such as infodemics, fact-checking, rumor detection, online credibility, and the impact of misinformation on public health and political polarization.",
+          "field": "Social Sciences",
+          "name": "Misinformation and Its Impacts",
+          "peak_year": 2021,
+          "rel_growth_pct": 580.4,
+          "subfield": "Sociology and Political Science",
+          "topic_id": "T11147",
+          "works_count": 100428
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 국어(미디어)·사회 성취기준과 실제 대조(핵심 미해결)",
+        "국어·사회 교과 전문가 검토",
+        "0011과 역할 분담 정리",
+        "국내 연구 존재 확인됨(KCI run 20260801T130051Z, 가짜뉴스 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-V02",
+      "competency_name": "디지털 웰빙·정보과부하 관리 역량",
+      "counterarguments": [
+        "세계 연구 흐름이며 한국 교육과정 필요를 직접 증명하지 않음(국내 테크노스트레스 연구 존재 확인).",
+        "심리·건강 인과는 복합적이며 소표본(base=183) 주의.",
+        "OpenAlex 분류 잡음 가능.",
+        "12개월 군집 대조에서 2위 군집이 c404 '디지털 헬스 통합·환자 안전'(cos 0.645)으로, 카드가 말하는 '정보과부하 관리'와 다른 내용이다. 코사인이 표면 어휘('디지털')로 올라갔을 가능성."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "디지털 습관 성찰·자기조절 계획"
+        ],
+        "cross_curricular_themes": [
+          "디지털 시민성",
+          "건강·자기관리"
+        ],
+        "elective_or_course_concepts": [
+          "정보과부하·테크노스트레스",
+          "디지털 자기조절"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 디지털 시민성·건강(보건) 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [9기가01-05](기술·가정, cos 0.617) · [12교이04-02](교양, cos 0.605) · [9기가02-14](기술·가정, cos 0.597). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "보건",
+          "도덕·윤리",
+          "기술·가정",
+          "정보"
+        ]
+      },
+      "definition": "디지털·정보 환경의 과부하와 기술스트레스가 정신건강·삶에 미치는 영향을 이해하고, 건강한 디지털 습관과 자기조절을 실천할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Dealing with information overload: a comprehensive review",
+          "url_or_id": "https://openalex.org/W4381548764"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Enforced remote working: digital platform-induced technostress",
+          "url_or_id": "https://openalex.org/W4285033687"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "게임 이용자의 테크노스트레스가 마인드셋과 멘탈헬스에 미치는 영향 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002826822"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_domain_relative",
+          "source_name": "도메인-상대 성장 (T13585)",
+          "url_or_id": "analysis/values_axis_domain_relative.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "값·인문 축(도메인-상대 렌즈로 도출). 신호 = 사회·인문 도메인 '안에서'의 상대성장(전역 절대성장 축과 다른 렌즈). 남의 역량 목록 종합이 아니라 주제 트렌드에서 도출. 검토 전 채택 금지. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-V02-digital-wellbeing-technostress.json",
+      "keywords": [
+        "Coping Strategies",
+        "Health",
+        "Information Technology",
+        "Job Performance",
+        "Productivity",
+        "Stress",
+        "Technology",
+        "Technostress",
+        "User Satisfaction",
+        "Workplace"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.3390/ijerph191710706",
+          "id": "https://openalex.org/W4293537786",
+          "title": "Stress, Burnout, Anxiety and Depression among Teachers: A Scoping Review",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.3389/fpsyg.2023.1122200",
+          "id": "https://openalex.org/W4381548764",
+          "title": "Dealing with information overload: a comprehensive review",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.jbusres.2022.07.002",
+          "id": "https://openalex.org/W4285033687",
+          "title": "Enforced remote working: The impact of digital platform-induced stress and remote working experience on technology exhaustion and subjective wellbeing",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "domain-relative(사회과학 도메인 내) 상대성장: T13585 Technostress in Professional Settings, 2015=183 → 2024=764. 근거 analysis/values_axis_domain_relative.json."
+      ],
+      "standards": [
+        {
+          "code": "[9기가01-05]",
+          "cos": 0.6167,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "청소년기의 건강한 발달을 위협하는 스트레스 , 분노 , 우울 등의 여러 가지 행동 및 심리 문제의 원인을 분석하고 , 적응 유연성을 기를 수 있는 다양한 예방 및 해결방안을 탐색하여 적용한다 .",
+          "subject": "기술·가정"
+        },
+        {
+          "code": "[12교이04-02]",
+          "cos": 0.6053,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "디지털 정보 기술과 인공지능 기술로 인한 미래 학습 환경과 교육 방법의 변화를 예 측해 보고 미래 교수 ⋅ 학습의 주체에게 요구되는 역량이 무엇인지 탐색한다 .",
+          "subject": "교양"
+        },
+        {
+          "code": "[9기가02-14]",
+          "cos": 0.5974,
+          "course": null,
+          "school": "중학교(2022.12)",
+          "statement": "디지털 생활환경으로 나타난 일상생활의 혁신과 변화를 비판적으로 분석한 결과를 삶 의 질 향상에 활용할 수 있는 방안을 탐색하여 제안한다 .",
+          "subject": "기술·가정"
+        }
+      ],
+      "teaching_content_candidates": [
+        "정보과부하·테크노스트레스의 이해",
+        "상시연결·원격의 영향",
+        "디지털 자기조절과 경계 설정",
+        "정신건강과 회복"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 71371,
+          "count_2015": 183,
+          "count_2024": 764,
+          "description": "This cluster of papers explores the impact of technostress, induced by the use of technology in the workplace, on employee well-being, job performance, and productivity. It delves into the causes, consequences, coping strategies, and implications of technostress in various professional settings.",
+          "field": "Psychology",
+          "name": "Technostress in Professional Settings",
+          "peak_year": 2024,
+          "rel_growth_pct": 317.5,
+          "subfield": "Social Psychology",
+          "topic_id": "T13585",
+          "works_count": 12778
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 보건·도덕 성취기준과 실제 대조(핵심 미해결)",
+        "보건·도덕 교과 전문가 검토",
+        "학교 수준 자기조절 전략 구체화",
+        "국내 연구 존재 확인됨(KCI run 20260801T130051Z, 테크노스트레스 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-V03",
+      "competency_name": "금융 리터러시(금융 이해·의사결정 역량)",
+      "counterarguments": [
+        "FCC-DRAFT-0008(핀테크 기술)과 인접하나 초점이 다름(금융 행동·소양).",
+        "OpenAlex 근거가 특정 국가(예: 인도네시아 MSME) 맥락에 치우침 — 일반화 주의.",
+        "세계 연구 흐름이며 한국 교육과정 필요를 직접 증명하지 않음(국내 금융교육 표준안 연구 존재 확인)."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "개인 금융 의사결정 근거 서술"
+        ],
+        "cross_curricular_themes": [
+          "금융소양",
+          "소비·진로"
+        ],
+        "elective_or_course_concepts": [
+          "저축·소비·투자 행동",
+          "디지털 금융 리터러시"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 금융소양·경제교육 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12금융01-01](사회, cos 0.629) · [10통사2-03-03](사회, cos 0.607) · [12금융02-03](사회, cos 0.597). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "사회",
+          "기술·가정"
+        ]
+      },
+      "definition": "저축·소비·투자 등 금융 행동과 디지털 금융 환경을 이해하고, 개인 금융 의사결정을 근거를 들어 내릴 수 있는 금융 소양. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "The Current Digital Financial Literacy and Financial Behavior",
+          "url_or_id": "https://openalex.org/W4210614911"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research",
+          "source_name": "Financial inclusion and financial literacy on MSME performance",
+          "url_or_id": "https://openalex.org/W4205938435"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2022",
+          "source_group": "scholarly_research_kr",
+          "source_name": "한국과 미국의 금융교육 표준안 비교 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002883515"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_domain_relative",
+          "source_name": "도메인-상대 성장 (T13744)",
+          "url_or_id": "analysis/values_axis_domain_relative.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "값·인문 축(도메인-상대 렌즈로 도출). 신호 = 사회·인문 도메인 '안에서'의 상대성장(전역 절대성장 축과 다른 렌즈). 남의 역량 목록 종합이 아니라 주제 트렌드에서 도출. 검토 전 채택 금지. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-V03-financial-literacy.json",
+      "keywords": [
+        "Accounting Information Systems",
+        "Corporate Governance",
+        "Economic Productivity",
+        "Financial Literacy",
+        "Financial Management Behavior",
+        "Fraud Prevention",
+        "Investment Decision Making",
+        "Small and Medium Enterprises",
+        "Sustainability",
+        "Technology Acceptance Model"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.36713/epra12022",
+          "id": "https://openalex.org/W4313436797",
+          "title": "BUDGET MANAGEMENT FOR THE NON-PROFIT ORGANIZATION",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.18196/jai.v23i1.13205",
+          "id": "https://openalex.org/W4210614911",
+          "title": "The Current Digital Financial Literacy and Financial Behavior in Indonesian Millennial Generation",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.52353/ama.v14i2.210",
+          "id": "https://openalex.org/W4205938435",
+          "title": "INKLUSI KEUANGAN DAN LITERASI KEUANGAN TERHADAP KINERJA DAN KEBERLANJUTAN UMKM DISOLO RAYA",
+          "year": 2022
+        }
+      ],
+      "related_signals": [
+        "domain-relative(사회과학 도메인 내) 상대성장: T13744 Financial Literacy and Behavior, 2015=421 → 2024=2,907. 근거 analysis/values_axis_domain_relative.json.",
+        "12m-cluster:c433 '금융 이해력 측정'(6,422편, cos 0.694, 266.9%)."
+      ],
+      "standards": [
+        {
+          "code": "[12금융01-01]",
+          "cos": 0.6293,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "행복하고 안전한 금융 생활에 필요한 금융 정보를 탐색하고 평가하며 , 단기와 장기의 관점을 고려하여 합리적인 금융 의사 결정을 한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[10통사2-03-03]",
+          "cos": 0.6069,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "금융 자산의 특징과 자산 관리의 원칙을 토대로 금융 생활을 설계하고 , 경제적 , 사회적 환경의 변화가 금융과 관련한 의사 결정에 미치는 영향을 탐구한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[12금융02-03]",
+          "cos": 0.5968,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "예산의 의미와 예산 관리 방법을 이해하고 자신의 금융 생활에서 예산을 수립 ⋅ 점검 ⋅ 평가한다 .",
+          "subject": "사회"
+        }
+      ],
+      "teaching_content_candidates": [
+        "저축·소비·투자 등 금융 행동",
+        "디지털 금융 리터러시",
+        "금융 포용·소비자 보호",
+        "데이터 기반 금융 의사결정"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 53811,
+          "count_2015": 421,
+          "count_2024": 2907,
+          "description": "This cluster of papers focuses on the impact of financial literacy, accounting information systems, and fraud prevention on the performance and sustainability of small and medium enterprises. It also explores the influence of financial management behavior and investment decision making on economic productivity, as well as the role of technology acceptance model and corporate governance in business operations.",
+          "field": "Business, Management and Accounting",
+          "name": "Financial Literacy and Behavior",
+          "peak_year": 2024,
+          "rel_growth_pct": 590.5,
+          "subfield": "Accounting",
+          "topic_id": "T13744",
+          "works_count": 39679
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 사회(경제)·금융소양 성취기준과 실제 대조(핵심 미해결)",
+        "사회 교과 전문가 검토",
+        "0008과 역할 분담 정리",
+        "국내 연구 존재 확인됨(KCI run 20260801T130051Z, 금융교육 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    },
+    {
+      "card_id": "FCC-DRAFT-V04",
+      "competency_name": "다문화·상호문화 이해 역량",
+      "counterarguments": [
+        "OpenAlex 근거가 인도네시아 맥락에 치우침 — 한국 일반화 주의.",
+        "소표본(base=151)로 상대성장 불안정.",
+        "세계 연구 흐름이며 한국 교육과정 필요를 직접 증명하지 않음(국내 다문화교육 연구 존재 확인).",
+        "OpenAlex 분류 잡음 가능."
+      ],
+      "created_at": "2026-08-01",
+      "curriculum_mapping": {
+        "assessment_implications": [
+          "문화 갈등 사례 분석·공존 방안 서술"
+        ],
+        "cross_curricular_themes": [
+          "다문화·세계시민",
+          "인성·공존"
+        ],
+        "elective_or_course_concepts": [
+          "문화 다양성·다원성",
+          "상호문화 소통"
+        ],
+        "general_framework": "초안(미검증): 2022 개정 교육과정 다문화·세계시민·인성 연결 후보. ★2022개정-성취기준 1차 대조(2026-08-20, NCIC run 20260820T040249Z, 성취기준 4126개 대상, tools/curriculum_crosswalk.py): 최근접 [12현윤05-03](도덕, cos 0.669) · [12사문03-03](사회, cos 0.638) · [12세영01-06](영어, cos 0.635). 표현 유사 기준이며 교과 전문가 검증 전이다 — 보고 analysis/curriculum_bridge.md.",
+        "subject_areas": [
+          "사회",
+          "도덕·윤리",
+          "국어"
+        ]
+      },
+      "definition": "문화·종교·민족 다양성을 이해·존중하고, 상호문화 소통과 공존을 실천할 수 있는 역량. (연구자 검토 전 초안 정의)",
+      "evidence_sources": [
+        {
+          "evidence_role": "primary",
+          "publication_date": "2023",
+          "source_group": "scholarly_research",
+          "source_name": "Pendidikan Multikultural (multicultural education)",
+          "url_or_id": "https://openalex.org/W4327614921"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research",
+          "source_name": "Local wisdom as a model of interfaith communication for peace",
+          "url_or_id": "https://openalex.org/W4391791290"
+        },
+        {
+          "evidence_role": "supporting",
+          "publication_date": "2024",
+          "source_group": "scholarly_research_kr",
+          "source_name": "다문화 교육에서의 생성형 AI 적용: 가능성과 도전 (국내, KCI)",
+          "url_or_id": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003123316"
+        },
+        {
+          "evidence_role": "context",
+          "source_group": "layer1_domain_relative",
+          "source_name": "도메인-상대 성장 (T14251)",
+          "url_or_id": "analysis/values_axis_domain_relative.json"
+        }
+      ],
+      "evidence_strength": "emerging",
+      "expert_review": {
+        "notes": "값·인문 축(도메인-상대 렌즈로 도출). 신호 = 사회·인문 도메인 '안에서'의 상대성장(전역 절대성장 축과 다른 렌즈). 남의 역량 목록 종합이 아니라 주제 트렌드에서 도출. 검토 전 채택 금지. 초록 해석은 LLM 보조.",
+        "status": "pending"
+      },
+      "input_path": "future_competency_cards/FCC-DRAFT-V04-intercultural-understanding.json",
+      "keywords": [
+        "Character Education",
+        "Cultural Diversity",
+        "Curriculum Development",
+        "Ethical Considerations",
+        "Global Citizenship",
+        "Local Wisdom",
+        "Multicultural Education",
+        "Religious Harmony",
+        "Social Cohesion",
+        "Tolerance"
+      ],
+      "papers": [
+        {
+          "doi": "https://doi.org/10.31219/osf.io/274eq",
+          "id": "https://openalex.org/W4327614921",
+          "title": "Pendidikan Multikultural",
+          "year": 2023
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.heliyon.2022.e08828",
+          "id": "https://openalex.org/W4207038568",
+          "title": "A meta-analysis of multicultural education paradigm in Indonesia",
+          "year": 2022
+        },
+        {
+          "doi": "https://doi.org/10.1016/j.ssaho.2024.100827",
+          "id": "https://openalex.org/W4391791290",
+          "title": "Local wisdom as a model of interfaith communication in creating religious harmony in Indonesia",
+          "year": 2024
+        }
+      ],
+      "related_signals": [
+        "domain-relative(사회과학 도메인 내) 상대성장: T14251 Multicultural Education and Local Wisdom, 2015=151 → 2024=597(소표본). 근거 analysis/values_axis_domain_relative.json."
+      ],
+      "standards": [
+        {
+          "code": "[12현윤05-03]",
+          "cos": 0.6688,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "다문화 이론을 통해 문화의 다양성을 존중해야 할 필요성을 인식하고 종교 갈등, 이주민 차별 등과 같은 다문화 관련 문제의 해결 방안을 제시할 수 있다.",
+          "subject": "도덕"
+        },
+        {
+          "code": "[12사문03-03]",
+          "cos": 0.6381,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "하위문화와 주류 문화의 관계에 대한 이해를 바탕으로 다문화 사회의 이주민 문화에 대한 서로 다른 관점을 비교하고 , 이주민 문화가 갖는 의의에 기초하여 문화 다양성 을 증진하기 위한 방안을 제시한다 .",
+          "subject": "사회"
+        },
+        {
+          "code": "[12세영01-06]",
+          "cos": 0.6352,
+          "course": null,
+          "school": "고등학교(2022.12)",
+          "statement": "다른 문화권의 관습 , 규범 , 가치 , 사고방식 , 행동 양식 또는 의사소통 방식을 이해하고 자신의 문화 인식 및 관점을 비판적으로 성찰한다 .",
+          "subject": "영어"
+        }
+      ],
+      "teaching_content_candidates": [
+        "문화·종교·민족 다양성의 이해",
+        "상호문화 소통",
+        "가치·종교 갈등과 공존",
+        "지역 지혜(local wisdom)와 평화"
+      ],
+      "topics": [
+        {
+          "cited_by_count": 15512,
+          "count_2015": 151,
+          "count_2024": 597,
+          "description": "This cluster of papers explores the role and impact of multicultural education, local wisdom, and tolerance in shaping societal values, character development, and religious harmony. It delves into curriculum development, ethical considerations, and the promotion of social cohesion in diverse cultural settings.",
+          "field": "Social Sciences",
+          "name": "Multicultural Education and Local Wisdom",
+          "peak_year": null,
+          "rel_growth_pct": 295.4,
+          "subfield": "Cultural Studies",
+          "topic_id": "T14251",
+          "works_count": 11975
+        }
+      ],
+      "updated_at": "2026-08-20",
+      "validation_needs": [
+        "2022 개정 교육과정 사회·도덕 성취기준과 실제 대조(핵심 미해결)",
+        "사회·도덕 교과 전문가 검토",
+        "한국 다문화 맥락 자료 보강",
+        "국내 연구 존재 확인됨(KCI run 20260801T130051Z, 다문화교육 ≥10건)",
+        "성취기준 1차 기계 대조는 완료(2026-08-20). 남은 일: 위 최근접 성취기준이 실제로 이 역량을 담보하는지, 학년·과목 배치가 적절한지 교과 전문가 확인."
+      ]
+    }
+  ],
+  "curriculum_run": "20260820T040249Z",
+  "excluded_fronts": [
+    {
+      "abs_growth": 6002,
+      "candidate_front": "Islamic Finance and Banking Studies",
+      "carded": null,
+      "count_2015": 8674,
+      "count_2024": 14676,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": "openalex_label_noise",
+      "rel_growth_pct": 69.2,
+      "topic_id": "T11365"
+    },
+    {
+      "abs_growth": 7344,
+      "candidate_front": "Management and Optimization Techniques",
+      "carded": null,
+      "count_2015": 7648,
+      "count_2024": 14992,
+      "domain": "Social Sciences",
+      "field": "Business, Management and Accounting",
+      "flag": "openalex_label_noise",
+      "rel_growth_pct": 96.0,
+      "topic_id": "T13706"
+    }
+  ],
+  "provenance": [
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0001-plastics-sustainability-literacy.json",
+      "sha256": "b409155e42b79b147b9cf1cde5ce88983280c146221ae58dc634c343ab6d619a"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0002-genai-llm-literacy.json",
+      "sha256": "4e0c13641bb5d678916cc96950ed9384dae5d01c14f949c7d04a3c6726f3e039"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0003-energy-transition-materials.json",
+      "sha256": "efb1cdc05c4ab4737effaf9d2eeb9665875a4fcf5869c49e4de2841424aad210"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0004-ai-ethics-social-impact.json",
+      "sha256": "218606a871fb18071f40fc99c21a80f1a6e7eac10f2d03855dd82aaa0a9fdce7"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0005-security-privacy-literacy.json",
+      "sha256": "4bdee63e33fc71340b7f7d8f46babca20470e3a3effe9aeb998ca54cd01dba57"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0006-smart-agriculture-data-food.json",
+      "sha256": "7f383b2205e7d40537b96cfbeed359edd19b5b288ac66c242abcb912270ccc3d"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0007-quantum-computing-basics.json",
+      "sha256": "cc9e33f59bb88db84f651e89810681f217c5791d05ff575660559c84872cfff6"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0008-digital-finance-fintech-literacy.json",
+      "sha256": "a26d3245363fd799c4b88c01a7805da71904c3f129b146d9091192a4d17f9d2a"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0009-digital-fabrication-3d-printing.json",
+      "sha256": "6495efbf90db482f164cff76dcc8f443c508287a7ceaf609fbd2299f7c693092"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0010-digital-transformation-literacy.json",
+      "sha256": "12ab3e8313f9d73754d261d3e4f171758943aa2b600cec1b42124bc21582583d"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0011-social-media-consumer-literacy.json",
+      "sha256": "b87625412e574fcd4265286fa43c905f524599f5c9a34ed36aa1e80cd8d0fe0d"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0012-robotics-autonomous-systems.json",
+      "sha256": "94d4c193795d824cdf8715cd60d3c63d65eda77f9f97d48a298a1d164d4b42ee"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0013-climate-change-health-adaptation.json",
+      "sha256": "fbf7f705cfa9a6af61dc370798495db43692a93cdc8c37854a88e692d41cbfeb"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0014-sustainability-esg-literacy.json",
+      "sha256": "14f00490b8cb371435ce643cb23bc5939c15cd4345bdce064dff6361e4d34f0c"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-0017-edtech-learning-analytics.json",
+      "sha256": "51e1e1f6f6a38fda10a69430e76494e24eacbff8a28c00207ae379fa093f5724"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-V01-misinformation-digital-citizen.json",
+      "sha256": "96f7e238705d2fa268ac39a6cecdd8476cd1aa9b4f3be86b7c947d0b6a62f13d"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-V02-digital-wellbeing-technostress.json",
+      "sha256": "f96887d5d0032c53e7f346f740881ea480d06cbf0e7ebc7b10d872b768b6c3b7"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-V03-financial-literacy.json",
+      "sha256": "b1e8d3f7166d4fbf4d04702e6c115783e4deece9b2b5b4811d3708a1a8c6604e"
+    },
+    {
+      "path": "future_competency_cards/FCC-DRAFT-V04-intercultural-understanding.json",
+      "sha256": "81587da8b84482c75394016ead542396c2fbe49128510b525d75def3fc9d115f"
+    },
+    {
+      "path": "analysis/competency_research_profiles.json",
+      "sha256": "404105fabee4272bf10fbcf244e5ad0e39827ac6a9a59c727fa9e38ddb1f7e26"
+    },
+    {
+      "path": "analysis/curriculum_crosswalk.json",
+      "sha256": "258042031dd69b410f75fd9f014396a77753ab5f6c2fc31520203cac8c49f7a7"
+    },
+    {
+      "path": "analysis/emerging_competency_candidates.json",
+      "sha256": "2f23f2dc4800bbff3fb142cc6fe7bd9915b9af5420bba0a714bc09aa26fdbf62"
+    },
+    {
+      "path": "schemas/competency_card.schema.json",
+      "sha256": "e082f7894b8814dad88534b0eee2317c775ec7cb7904951f511e265eaf035ac8"
+    },
+    {
+      "path": "protocols/validation_protocol.md",
+      "sha256": "3cdeba0f7839f3e65c00c97495800f6bb95b7278b32e6935ba3e346a058c8542"
+    },
+    {
+      "path": "protocols/competency_trend_derivation_protocol.md",
+      "sha256": "554b9477badcbc114df258bc2b13ff633cdafbfa0e4f66752d0a3af62bd94dd8"
+    }
+  ],
+  "snapshot_date": "2026-10-24",
+  "standard_count": 4126,
+  "total_rising": 93
+}
