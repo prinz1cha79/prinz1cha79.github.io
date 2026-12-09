@@ -24,6 +24,7 @@
   }
   async function poll() {
     if (polling) return diag;
+    if (!document.body.classList.contains("bridge-approved")) return diag; // 승인 전에는 로컬 앱을 확인하지 않는다
     polling = true;
     try {
       const response = await bridge.request("/api/v1/setup/status", {signal: AbortSignal.timeout(TIMEOUT)});

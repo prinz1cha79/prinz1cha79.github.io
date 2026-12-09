@@ -1069,7 +1069,7 @@ function tab(name, updateHistory = true) {
   panel.scrollTop = 0;
   renderSurveyChatOffer();
 }
-window.addEventListener("hashchange", () => { if (state.modeReady) tab(location.hash.slice(1), false); });
+window.addEventListener("hashchange", () => { if (state.modeReady || toolsPreviewActive()) tab(location.hash.slice(1), false); });
 window.addEventListener("keydown", (event) => {
   // A modal owns Escape; never also dismiss the tool underneath it.
   if (event.key !== "Escape" || event.defaultPrevented || event.isComposing ||
@@ -1078,7 +1078,7 @@ window.addEventListener("keydown", (event) => {
   closeTool();
 });
 document.querySelectorAll("[data-tab-target]").forEach(button => {
-  button.addEventListener("click", () => { if (state.modeReady) tab(button.dataset.tabTarget); });
+  button.addEventListener("click", () => { if (state.modeReady || toolsPreviewActive()) tab(button.dataset.tabTarget); });
 });
 document.querySelectorAll(".top-nav button").forEach((button) => {
   button.onclick = () => {
@@ -2083,6 +2083,11 @@ $("#chat-form").onsubmit = async (event) => {
   const text = chatInput.value.trim();
   if (!text || state.sending) return;
   if (!state.modeReady) {
+    if (hostedLocal && !hostedConnected) {
+      $("#chat-meta").textContent = "AI 답변을 받으려면 PC 앱 연결(승인)과 Ollama가 필요합니다. 도구 메뉴는 연결 없이 열 수 있습니다. 질문은 전송하지 않았고 입력은 그대로 있습니다.";
+      notice("AI 상담 전송에는 PC 앱 연결이 필요합니다. 위의 ‘PC에 승인 요청’을 눌러 연결해 주세요. 자기이해·진로탐색·진학탐색 도구는 연결 없이 열 수 있습니다.");
+      return;
+    }
     if (hostedLocal && hostedConnected) {
       hostedQueuedQuestion = true;
       window.JCBridge?.restart();
@@ -3792,10 +3797,7 @@ async function initializeApp() {
         initToolPanel();
         initAdmissionExplorer();
         initAdmissionPlan();
-        initAdmissionChangeExplorer();
-        initJuniorCollegeResults();
-        initEssayScheduleExplorer();
-        initGradeExplorer();
+        if (!previewInited) { initAdmissionChangeExplorer(); initJuniorCollegeResults(); initEssayScheduleExplorer(); initGradeExplorer(); }
         initInterviewPractice();
         initApplicationPlanner();
         initInquiryPlanner();
@@ -3851,6 +3853,33 @@ async function initializeApp() {
 
 $("#setup-recheck").onclick = () => hostedLocal && !hostedAppReady ? initializeApp() : refreshSetupStatus();
 
+// 승인 전 도구 열기: 상담 전송은 막고 도구 탭 이동과 정적 자료 도구만 연결한다.
+let previewInited = false;
+function toolsPreviewActive() { return hostedLocal && !hostedConnected && document.body.classList.contains("bridge-tools-open"); }
+function initToolsPreview() {
+  if (previewInited) return;
+  previewInited = true;
+  document.body.classList.remove("mode-pending");
+  const NEED = "이 도구의 자료는 PC용 앱에서 읽어 옵니다. 화면은 열 수 있지만 자료를 불러오려면 PC 앱 연결(승인)이 필요합니다. Ollama는 필요하지 않습니다.";
+  for (const id of ["survey", "explore"]) {
+    const hero = document.querySelector(`#${id} .page-hero`);
+    if (hero && !hero.querySelector(".tool-preview-note")) {
+      const note = document.createElement("p"); note.className = "tool-preview-note"; note.textContent = NEED;
+      note.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff7e0;border:1px solid #e6cf8c;font-size:13px";
+      hero.append(note);
+    }
+  }
+  const adm = document.querySelector("#admission .page-hero");
+  if (adm && !adm.querySelector(".tool-preview-note")) {
+    const note = document.createElement("p"); note.className = "tool-preview-note";
+    note.textContent = "연결 없이 쓸 수 있는 것: 2027 정시 변경사항·전문대 결과·논술 일정·등급 변환. 전형계획·입결 검색은 PC 앱 연결이 필요합니다. Ollama는 필요하지 않습니다.";
+    note.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff7e0;border:1px solid #e6cf8c;font-size:13px";
+    adm.append(note);
+  }
+  initAdmissionChangeExplorer(); initJuniorCollegeResults(); initEssayScheduleExplorer(); initGradeExplorer();
+  tab(location.hash.slice(1) || "chat", false);
+}
+
 async function init() {
   if (hostedLocal) {
     if (!window.JCBridge) { notice("연결 화면을 불러오지 못했습니다. 새로고침해 주세요."); return; }
@@ -3875,6 +3904,7 @@ async function init() {
       hostedRecoveryDelay = 1500;
       initializeApp();
     });
+    if (document.body.classList.contains("bridge-tools-open")) initToolsPreview();
     await window.JCBridge.ready;
     hostedConnected = true;
     hostedHasPaired = true;
