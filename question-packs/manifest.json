@@ -1,0 +1,73 @@
+{
+ "built": "2026-12-10",
+ "bundles": [
+  {
+   "id": "02_major",
+   "file": "02_major/2026-12-10.jsonl",
+   "records": 4445,
+   "sha256": "d3f20b75313be2e3901e823a3e3f532a81ca803d782fbe374e539970c1fa4152",
+   "keywords": [
+    "학과",
+    "전공",
+    "계열",
+    "학부"
+   ],
+   "bytes": 1904748
+  },
+  {
+   "id": "03_admission",
+   "file": "03_admission/2026-12-10.jsonl",
+   "records": 15,
+   "sha256": "0f0572fdf314e49dba54644ed6a23b8401c86ec71b9141c130a12ce179ff2235",
+   "keywords": [
+    "전형",
+    "입학",
+    "시행계획",
+    "모집요강",
+    "수시",
+    "정시"
+   ],
+   "bytes": 8993
+  },
+  {
+   "id": "01_curriculum_inquiry",
+   "file": "01_curriculum_inquiry/2026-12-10.jsonl",
+   "records": 171,
+   "sha256": "feabc572199e0a2219f7404c16a8d9610820da9366ddb454e9bb3e0c9299b7c1",
+   "keywords": [
+    "탐구",
+    "활동",
+    "세특",
+    "교육과정",
+    "실험"
+   ],
+   "bytes": 487780
+  },
+  {
+   "id": "04_job",
+   "file": "04_job/2026-12-10.jsonl",
+   "records": 552,
+   "sha256": "c4b45090eb58483a579e17f2191205c1090050c8e47de10ffa50ff5715baa434",
+   "keywords": [
+    "직업",
+    "하는 일",
+    "되려면",
+    "일을 해",
+    "일을 하"
+   ],
+   "bytes": 301103
+  },
+  {
+   "id": "05_interview",
+   "file": "05_interview/2026-12-10.jsonl",
+   "records": 21,
+   "sha256": "e0eac6ceab3af765a2022d4e12097fcadbf709aeea959edb1ec6ca2815bc2f13",
+   "keywords": [
+    "자소서",
+    "자기소개",
+    "면접"
+   ],
+   "bytes": 21356
+  }
+ ]
+}
