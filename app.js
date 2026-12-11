@@ -3865,7 +3865,7 @@ function initToolsPreview() {
     const hero = document.querySelector(`#${id} .page-hero`);
     if (hero && !hero.querySelector(".tool-preview-note")) {
       const note = document.createElement("p"); note.className = "tool-preview-note"; note.textContent = NEED;
-      note.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff7e0;border:1px solid #e6cf8c;font-size:13px";
+      note.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff7e0;border:1px solid #e6cf8c;font-size:13px;color:#6c4814";
       hero.append(note);
     }
   }
@@ -3873,7 +3873,7 @@ function initToolsPreview() {
   if (adm && !adm.querySelector(".tool-preview-note")) {
     const note = document.createElement("p"); note.className = "tool-preview-note";
     note.textContent = "연결 없이 쓸 수 있는 것: 2027 정시 변경사항·전문대 결과·논술 일정·등급 변환. 전형계획·입결 검색은 PC 앱 연결이 필요합니다. Ollama는 필요하지 않습니다.";
-    note.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff7e0;border:1px solid #e6cf8c;font-size:13px";
+    note.style.cssText = "margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff7e0;border:1px solid #e6cf8c;font-size:13px;color:#6c4814";
     adm.append(note);
   }
   initAdmissionChangeExplorer(); initJuniorCollegeResults(); initEssayScheduleExplorer(); initGradeExplorer();

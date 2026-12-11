@@ -25,6 +25,15 @@ button:disabled{opacity:.5}#send,#prepare{background:#214a39;color:white}
 .hubbar a:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .framed .hubbar{display:none}
 @media print{.hubbar{display:none}}
+@media(max-width:480px){
+  .hubbar>div{padding:4px 12px!important;gap:8px!important}
+  .hubbar span{display:none}
+  .hubbar>div>a,.hubbar nav a,.hubbar nav a:last-child{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex-shrink:0}
+  .hubbar>div>a{font-size:14px}
+  .hubbar nav{flex-wrap:nowrap!important;justify-content:flex-start;gap:2px!important;min-width:0;overflow-x:auto;font-size:13px}
+  .hubbar nav a,.hubbar nav a:last-child{min-width:34px;padding:0 5px}
+  .hubbar a:focus-visible{outline-offset:-3px}
+}
 body{background:var(--bg);color:var(--ink);font-family:var(--font)}
 #send,#prepare{background:var(--brand-navy)}
 button{border-color:var(--brand-navy);color:var(--brand-dark)}
