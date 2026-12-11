@@ -14,3 +14,20 @@ button:disabled{opacity:.5}#send,#prepare{background:#214a39;color:white}
 .turn .user{justify-self:end;background:#e0efe8}.turn a{margin-right:.6rem;font-size:.9rem}
 .composer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.5rem;margin-bottom:1rem}
 .composer label{grid-column:1/-1}textarea{width:100%;min-height:2.7rem;border:1px solid #aac0b1;border-radius:.55rem;padding:.6rem;resize:vertical;font:inherit}
+:root{--brand-navy:#16437f;--brand-dark:#0f2f5c;--bg:#eef2f7;--page:#ffffff;--ink:#16283c;--muted:#4d6176;--line:#d4dde7;--max:1440px;--pad:clamp(16px,3vw,40px);--radius:14px;--g-explore:#0f766e;--g-study:#7c3f0c;--g-ops:#5b21b6;--focus:#0b62d6;--font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Noto Sans KR",sans-serif}
+/* 공통 상단바. 페이지의 header/nav/span 일반 규칙에 덮이지 않도록 값을 모두 적는다. */
+.hubbar{display:block;position:sticky;top:0;z-index:30;flex-shrink:0;height:auto;max-width:none;margin:0;padding:0;background:#fff;border-bottom:1px solid var(--line);font:16px/1.5 var(--font);color:var(--ink);text-align:left}
+.hubbar>div{max-width:var(--max);margin:auto;padding:8px var(--pad);display:flex;gap:12px;align-items:center}
+.hubbar>div>a{font-weight:900;color:var(--brand-navy);text-decoration:none;white-space:nowrap}
+.hubbar span{color:var(--muted);font-size:.85rem}
+.hubbar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;height:auto;margin:0 0 0 auto;font-size:14px}
+.hubbar nav a,.hubbar nav a:last-child{display:inline-block;padding:3px 4px;color:var(--brand-navy);text-decoration:none;white-space:nowrap}
+.hubbar a:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.framed .hubbar{display:none}
+@media print{.hubbar{display:none}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font)}
+#send,#prepare{background:var(--brand-navy)}
+button{border-color:var(--brand-navy);color:var(--brand-dark)}
+#send,#prepare{color:#fff}
+.turn .user{background:#e8eef8}
+:focus-visible{outline:3px solid var(--focus)}
