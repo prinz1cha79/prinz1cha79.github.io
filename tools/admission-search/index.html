@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="대학별 입시 결과(등급컷·경쟁률)를 지역·대학·학과로 직접 찾아보고 내 등급과 비교할 수 있습니다. 지난 해 결과라 합격을 보장하지는 않습니다.">
 <title>입결 검색</title>
 <style>
 :root{
@@ -222,6 +223,17 @@ table.cutoff-table td{
 .grade-results-table tbody tr:hover{background:#f7faff}
 .grade-results-table td:nth-child(1),.grade-results-table td:nth-child(2),.grade-results-table td:nth-child(6),.grade-results-table td:nth-child(7){white-space:nowrap}
 .grade-selection-note{font-size:13px;color:#526785}
+/* a11y: 키보드 포커스 표시 */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #1F3864;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.header button:focus-visible, .header a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
 </style>
 <link rel="stylesheet" href="/brand.css">
 <script>if(window.top!==window)document.documentElement.classList.add("framed")</script>
