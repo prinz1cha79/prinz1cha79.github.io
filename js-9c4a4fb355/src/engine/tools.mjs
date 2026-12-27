@@ -6,6 +6,8 @@ import { search as findPrograms } from './finder.mjs';
 import { cardOf } from './consult.mjs';
 import { trendOf, classTrend } from './trend.mjs';
 import { naesinStats, trackAnalysis, comboReport, susiGyogwaReport } from './report.mjs';
+import { comboDistribution, totalRank, firstGradeStats, combinationGrades, computableUniversities } from './combo-stats.mjs';
+import { choiForStudent, predictGrade, ratioTable, parseApplications } from './susi-tools.mjs';
 import { programFor, evaluateChoi, checkApplications, findConflicts } from './susi.mjs';
 // 학생 찾기: studentId, 또는 이름(+반·번호). 이름이 겹치면 후보를 돌려줘 고르게 한다.
 export function resolveStudent(state, args) {
@@ -44,6 +46,11 @@ export const toolSpecs = [
   { name: 'combo_report', description: '학생 한 명의 수능 환산점+내신(교과) 점수 합계를, 내신 산식을 요강으로 확인한 모집단위만 돌려준다. 합격 판단이 아닌 참고 정보.', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' }, univ: { type: 'string' } }, required: [] } },
   { name: 'susi_gyogwa', description: '학생 한 명의 수시 교과 반영 점수를, 요강으로 산식을 확인한 수시 전형(고려대 학교추천·경북대 등)만 돌려준다. 참고 정보이며 합격 판단이 아니다.', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' }, univ: { type: 'string' } }, required: [] } },
   { name: 'susi_info', description: '수시 전형의 학생부종합 평가방법(서류·면접 평가요소와 배점)과 정시 이월 규칙을 요강 기준으로 돌려준다. 요강으로 확인한 전형만, 없으면 근거 없음. 합격 판단이 아니다.', input_schema: { type: 'object', properties: { univ: { type: 'string' }, type: { type: 'string' } }, required: [] } },
+  { name: 'choi_programs', description: '학생 한 명이 요강으로 확인한 모든 수시 전형의 수능최저를 충족하는지(학생→대학) 돌려준다. 참고 정보이며 합격 판단이 아니다.', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' }, univ: { type: 'string' }, dept: { type: 'string' }, college: { type: 'string' } }, required: [] } },
+  { name: 'predict_grade', description: '중간·기말 원점수와 과목 평균·표준편차로 석차등급을 추정한다(정규분포 가정, 추정치).', input_schema: { type: 'object', properties: { score: { type: 'number' }, mean: { type: 'number' }, sd: { type: 'number' } }, required: ['score', 'mean', 'sd'] } },
+  { name: 'ratio_table', description: '정시 공개 모집단위의 국·수·영·탐 반영영역 비율을 대학별로 보여 준다.', input_schema: { type: 'object', properties: { univ: { type: 'string' }, group: { type: 'string' } }, required: [] } },
+  { name: 'combo_stats', description: '수능+내신 조합 분석: 내신×수능 등급 분포표, 종합 참고 석차, 영역별 1등급 인원을 돌려준다(저장된 가상 학생 전체).', input_schema: { type: 'object', properties: {}, required: [] } },
+  { name: 'computable_universities', description: '학생 한 명의 점수가 계산되는 대학 목록(정시 모집단위 수·수시 교과 전형 수).', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' } }, required: [] } },
   { name: 'list_students', description: '저장된 학생(가명) 목록을 돌려준다. 점수는 돌려주지 않는다.', input_schema: { type: 'object', properties: {} } }
 ];
 export function callTool(name, args, ctx) {
@@ -72,6 +79,11 @@ export function callTool(name, args, ctx) {
   if (name === 'combo_report') { const rs = resolveStudent(state, args); if (!rs.student) return rs; return comboReport(rs.student, units, dataset, ctx.naesinRules || { rules: [] }, { univ: args.univ || '' }); }
   if (name === 'susi_gyogwa') { const rs = resolveStudent(state, args); if (!rs.student) return rs; return susiGyogwaReport(rs.student, ctx.susiRules, { univ: args.univ || '' }); }
   if (name === 'susi_info') { const rows = ((ctx.susiRules && ctx.susiRules.programs) || []).filter(p => (p.evaluation || p.carryover) && (!args.univ || p.univ.includes(args.univ)) && (!args.type || p.type.includes(args.type))).map(p => ({ univ: p.univ, type: p.type, evaluation: p.evaluation || null, carryover: p.carryover || null })); return { count: rows.length, note: rows.length ? '참고 정보이며 합격 판단이 아닙니다.' : '근거 없음(요강으로 확인한 전형이 없습니다)', rows }; }
+  if (name === 'choi_programs') { const rs = resolveStudent(state, args); if (!rs.student) return rs; return choiForStudent(rs.student, ctx.susiRules, { dept: args.dept || '', college: args.college || '', univ: args.univ || '' }); }
+  if (name === 'predict_grade') return predictGrade(Number(args.score), Number(args.mean), Number(args.sd));
+  if (name === 'ratio_table') { const r = ratioTable(units, args); return { ...r, rows: r.rows.slice(0, 60) }; }
+  if (name === 'combo_stats') return { distribution: comboDistribution(state.students), total: totalRank(state.students), firstGrade: firstGradeStats(state.students) };
+  if (name === 'computable_universities') { const rs = resolveStudent(state, args); if (!rs.student) return rs; return computableUniversities(rs.student, units, dataset, ctx.susiRules); }
   if (name === 'class_stats') return classStats(state.students);
   if (name === 'rank_list') return { rows: rankList(state.students) };
   if (name === 'choi_students') { const p = programFor(ctx.susiRules || { programs: [] }, args); if (!p) return { error: '미지원 — 요강으로 확인한 전형이 아닙니다' }; return { ...choiStatus(p, state.students, args.dept || '', args.college || ''), source: p.source }; }
