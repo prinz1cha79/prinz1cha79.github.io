@@ -54,8 +54,10 @@ function resolveBonus(rules, stu) {
   return out;
 }
 
+import { SPECIAL } from './univ-special.mjs';
 export function computeConversion(unit, stu, ds) {
   const sc0 = unit.scoring || {};
+  if (sc0.formula && SPECIAL[sc0.formula]) return SPECIAL[sc0.formula](unit, stu, ds, { bvLookup });
   if (sc0.alts && sc0.alts.length && !(sc0.unsupported && sc0.unsupported.length)) {   // 유형 여러 개 중 높은 점수
     let best = null;
     for (const a of sc0.alts) {
