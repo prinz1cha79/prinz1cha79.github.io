@@ -32,7 +32,7 @@ export function studentPanel(box, onChange) {
 // 자료 불러오기: 개발 사본은 data/public, 배포본은 암호화 파일(비밀번호 입력). 둘 다 같은 모양의 묶음을 돌려준다.
 export async function loadBundle(lockBox, base = '../../../') {
   const get = async p => { const r = await fetch(base + p); if (!r.ok) throw new Error(p); return r.json(); };
-  try { const [units, dataset, naesin, susi, susi2028] = await Promise.all(['units', 'dataset', 'naesin-rules', 'susi-rules', 'susi2028'].map(n => get(`data/public/${n}.json`))); return { units, dataset, naesin, susi, susi2028 }; } catch { /* 배포본 */ }
+  try { const [units, dataset, naesin, susi, susi2028] = await Promise.all(['units', 'dataset', 'naesin-rules', 'susi-rules', 'susi2028'].map(n => get(`data/public/${n}.json`))); const alimi = await get('data/public/alimi.json').catch(() => null); return { units, dataset, naesin, susi, susi2028, alimi }; } catch { /* 배포본 */ }
   let sealed; try { sealed = await get('data/vault.json'); } catch { lockBox.innerHTML = '<div class="card err">자료 파일을 찾을 수 없습니다.</div>'; return null; }
   return new Promise(res => { lockBox.innerHTML = `<div class="card"><h2>🔒 자료 잠금</h2><div class="muted">대학 자료는 암호화되어 있습니다. 비밀번호를 넣어야 불러옵니다.</div><div class="row"><label>비밀번호 <input id="lpw" type="password" autocomplete="off"></label><button id="lbtn">열기</button><span id="lmsg" class="err" role="alert"></span></div></div>`;
     $('#lbtn').onclick = async () => { try { const b = await decryptJson(sealed, $('#lpw').value); lockBox.innerHTML = ''; res(b); } catch (e) { $('#lmsg').textContent = e.message; } }; });

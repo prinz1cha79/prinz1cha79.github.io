@@ -6,19 +6,38 @@ import { search as findPrograms } from './finder.mjs';
 import { cardOf } from './consult.mjs';
 import { trendOf, classTrend } from './trend.mjs';
 import { programFor, evaluateChoi, checkApplications, findConflicts } from './susi.mjs';
+// 학생 찾기: studentId, 또는 이름(+반·번호). 이름이 겹치면 후보를 돌려줘 고르게 한다.
+export function resolveStudent(state, args) {
+  const S = state.students, a = args || {};
+  if (a.studentId != null && a.studentId !== '') { const s = S.find(x => x.id === String(a.studentId)); if (s) return { student: s }; }
+  const nm = String(a.name ?? a.studentName ?? a.studentId ?? '').trim();
+  if (!nm) return { error: '학생 id 또는 이름이 필요합니다' };
+  let c = S.filter(x => x.name === nm); if (!c.length) c = S.filter(x => x.name.includes(nm));
+  if (a.class != null) c = c.filter(x => x.class === Number(a.class)); if (a.no != null) c = c.filter(x => x.no === Number(a.no));
+  if (c.length === 1) return { student: c[0] };
+  if (!c.length) return { error: '학생을 찾을 수 없습니다' };
+  return { error: '이름이 겹칩니다. 아래 후보 중 id를 골라 다시 호출하세요', candidates: c.slice(0, 10).map(x => ({ id: x.id, name: x.name, class: x.class, no: x.no })) };
+}
+// 대학알리미 공시 지표(경쟁률·충원율·등록률). 합격 커트라인이 아니다.
+export function universityIndicators(alimi, q) {
+  const recs = (alimi && alimi.records) || []; const k = String(q || '').replace(/\s/g, '');
+  const rows = recs.filter(r => !k || r.univ.replace(/\s/g, '').includes(k) || k.includes(r.univ.replace(/대학교$/, '')));
+  return { count: rows.length, note: '합격 커트라인이 아닙니다. 대학 전체 지표(' + (alimi && alimi.meta ? '공시년도 ' + alimi.meta.svyYr : '') + ')' + (rows.length ? '' : ' — 근거 없음(공시 자료에서 찾지 못함)'), rows: rows.slice(0, 30).map(r => ({ univ: r.univ, estb: r.estb, year: r.year, competition: r.competition, fillRate: r.fillRate, regRate: r.regRate, source: r.source })) };
+}
 export const toolSpecs = [
   { name: 'search_units', description: '대학·모집단위 자료를 검색한다(대학 이름, 학과 낱말, 전형 이름 일부).', input_schema: { type: 'object', properties: { univ: { type: 'string' }, dept: { type: 'string' }, type: { type: 'string' }, group: { type: 'string', enum: ['가', '나', '다', '군외'] } } } },
-  { name: 'compute_conversion', description: '학생 한 명과 모집단위 하나의 대학별 환산점수를 계산한다. 계산 보류 자료는 숫자 대신 사유를 돌려준다.', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, unitId: { type: 'number' } }, required: ['studentId', 'unitId'] } },
-  { name: 'check_choi', description: '수시 전형의 수능최저학력기준 충족 여부를 판정한다(요강으로 확인한 대학만, 아니면 미지원).', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, univ: { type: 'string' }, type: { type: 'string' }, dept: { type: 'string' } }, required: ['studentId', 'univ', 'type'] } },
+  { name: 'compute_conversion', description: '학생 한 명과 모집단위 하나의 대학별 환산점수를 계산한다. 계산 보류 자료는 숫자 대신 사유를 돌려준다.', input_schema: { type: 'object', properties: { studentId: { type: 'string', description: '학생 id 또는 이름' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' }, unitId: { type: 'number' } }, required: ['unitId'] } },
+  { name: 'check_choi', description: '수시 전형의 수능최저학력기준 충족 여부를 판정한다(요강으로 확인한 대학만, 아니면 미지원).', input_schema: { type: 'object', properties: { studentId: { type: 'string', description: '학생 id 또는 이름' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' }, univ: { type: 'string' }, type: { type: 'string' }, dept: { type: 'string' } }, required: ['studentId', 'univ', 'type'] } },
   { name: 'check_applications', description: '수시 지원 목록의 횟수(6회)·같은 전형 중복을 점검한다.', input_schema: { type: 'object', properties: { applications: { type: 'array' } }, required: ['applications'] } },
   { name: 'find_conflicts', description: '수시 시험·면접 날짜가 겹치는 지원을 찾는다.', input_schema: { type: 'object', properties: { events: { type: 'array' } }, required: ['events'] } },
   { name: 'class_stats', description: '저장된 학생 전체의 영역별 평균·등급 분포·선택과목별 평균을 돌려준다(학급·학교 통계).', input_schema: { type: 'object', properties: {} } },
   { name: 'rank_list', description: '국수탐 표준점수 합으로 석차연명부를 만든다.', input_schema: { type: 'object', properties: {} } },
   { name: 'choi_students', description: '수시 전형의 수능최저를 충족하는 학생 명단(최저 충족 현황)을 돌려준다.', input_schema: { type: 'object', properties: { univ: { type: 'string' }, type: { type: 'string' }, dept: { type: 'string' }, college: { type: 'string' } }, required: ['univ', 'type'] } },
-  { name: 'consult_card', description: '학생 한 명의 관심 대학·지원 결과·상담 기록(개인 상담표 내용)을 돌려준다. 읽기만 한다.', input_schema: { type: 'object', properties: { studentId: { type: 'string' } }, required: ['studentId'] } },
+  { name: 'consult_card', description: '학생 한 명의 관심 대학·지원 결과·상담 기록(개인 상담표 내용)을 돌려준다. 읽기만 한다.', input_schema: { type: 'object', properties: { studentId: { type: 'string', description: '학생 id 또는 이름' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' } }, required: [] } },
   { name: 'find_programs', description: '2028 시행계획과 2027 요강 규칙에서 대학·전형 분류(학생부교과·종합·논술·체육·실기·기회균형·농어촌)로 찾는다. 자료 종류(시행계획은 요강이 아님)와 출처를 함께 돌려준다.', input_schema: { type: 'object', properties: { q: { type: 'string' }, category: { type: 'string' } } } },
-  { name: 'student_trend', description: '학생 한 명의 학력평가·모의평가 회차별 성적과 영역별 등급 변화(마지막-처음, 음수면 향상)를 돌려준다. 읽기만 한다.', input_schema: { type: 'object', properties: { studentId: { type: 'string' } }, required: ['studentId'] } },
+  { name: 'student_trend', description: '학생 한 명의 학력평가·모의평가 회차별 성적과 영역별 등급 변화(마지막-처음, 음수면 향상)를 돌려준다. 읽기만 한다.', input_schema: { type: 'object', properties: { studentId: { type: 'string', description: '학생 id 또는 이름' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' } }, required: [] } },
   { name: 'class_trend', description: '저장된 학생 전체의 회차별 영역 평균 등급 추이를 돌려준다.', input_schema: { type: 'object', properties: {} } },
+  { name: 'university_indicators', description: '대학알리미 공시 지표(정원내 신입생 경쟁률·신입생 충원율·입학전형 최종 등록률)를 대학 이름으로 조회한다. 합격 커트라인이 아니라 대학 전체 참고 지표다.', input_schema: { type: 'object', properties: { univ: { type: 'string' } }, required: [] } },
   { name: 'list_students', description: '저장된 학생(가명) 목록을 돌려준다. 점수는 돌려주지 않는다.', input_schema: { type: 'object', properties: {} } }
 ];
 export function callTool(name, args, ctx) {
@@ -29,22 +48,23 @@ export function callTool(name, args, ctx) {
     return { count: hit.length, units: hit.slice(0, 50).map(u => ({ id: u.id, univ: u.univ, group: u.group, type: u.type, dept: u.dept, source: u.source.kind })) };
   }
   if (name === 'compute_conversion') {
-    const s = state.students.find(x => x.id === args.studentId); if (!s) return { error: '학생을 찾을 수 없습니다' };
+    const rs = resolveStudent(state, args); if (!rs.student) return rs; const s = rs.student;
     const u = units.find(x => String(x.id) === String(args.unitId)); if (!u) return { error: '모집단위를 찾을 수 없습니다' };
     const r = computeConversion(u, toCalcStudent(s), dataset);
     return { unitId: u.id, univ: u.univ, dept: u.dept, status: r.status, conv: r.conv, reasons: r.reasons, notes: r.notes, source: u.source };
   }
   if (name === 'check_choi') {
-    const s = state.students.find(x => x.id === args.studentId); if (!s) return { error: '학생을 찾을 수 없습니다' };
+    const rs = resolveStudent(state, args); if (!rs.student) return rs; const s = rs.student;
     const p = programFor(ctx.susiRules || { programs: [] }, args); const r = evaluateChoi(p, toCalcStudent(s), args.dept || '', args.college || '');
     return { ...r, source: p ? p.source : null };
   }
-  if (name === 'student_trend') { const s = state.students.find(x => x.id === args.studentId); if (!s) return { error: '학생을 찾을 수 없습니다' }; const t = trendOf(ctx.exams || {}, s.id); return { exams: [...t], change: t.change, note: t.length ? '' : '입력된 학력평가 회차가 없습니다(근거 없음)' }; }
+  if (name === 'student_trend') { const rs = resolveStudent(state, args); if (!rs.student) return rs; const s = rs.student; const t = trendOf(ctx.exams || {}, s.id); return { exams: [...t], change: t.change, note: t.length ? '' : '입력된 학력평가 회차가 없습니다(근거 없음)' }; }
   if (name === 'class_trend') return { rows: classTrend(ctx.exams || {}, state.students) };
+  if (name === 'university_indicators') return universityIndicators(ctx.alimi, args.univ);
   if (name === 'class_stats') return classStats(state.students);
   if (name === 'rank_list') return { rows: rankList(state.students) };
   if (name === 'choi_students') { const p = programFor(ctx.susiRules || { programs: [] }, args); if (!p) return { error: '미지원 — 요강으로 확인한 전형이 아닙니다' }; return { ...choiStatus(p, state.students, args.dept || '', args.college || ''), source: p.source }; }
-  if (name === 'consult_card') { const s = state.students.find(x => x.id === args.studentId); if (!s) return { error: '학생을 찾을 수 없습니다' }; return cardOf(ctx.book || {}, s); }
+  if (name === 'consult_card') { const rs = resolveStudent(state, args); if (!rs.student) return rs; const s = rs.student; return cardOf(ctx.book || {}, s); }
   if (name === 'find_programs') { const rows = findPrograms({ susi2028: ctx.susi2028, susi: ctx.susiRules }, args); return { count: rows.length, note: rows.length ? '' : '근거 없음(공식 자료에서 찾지 못했습니다)', rows: rows.slice(0, 30) }; }
   if (name === 'check_applications') return checkApplications(ctx.susiRules, args.applications);
   if (name === 'find_conflicts') return { conflicts: findConflicts(ctx.susiRules, args.events) };
