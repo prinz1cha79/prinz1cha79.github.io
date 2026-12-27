@@ -63,6 +63,8 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
     if (g.careerTop) C = C.slice(0, g.careerTop);
     const main = L.map(x => ({ p: g.points[x.grade], c: x.credit })), avg = a => a.reduce((s, x) => s + x.p * x.c, 0) / a.reduce((s, x) => s + x.c, 0);
     if (!main.length && (g.careerWeight || !C.length)) return { status: 'need-input', label: '과목별 등급·단위수 입력이 필요합니다' + (g.careerPoints ? '(진로선택은 성취도 A·B·C로 입력)' : '(진로선택 과목 제외)') };
+    if (g.careerRequired && !C.length) return { status: 'need-input', label: '계산 보류 — 진로선택 과목(성취도 A·B·C) 입력이 없습니다. 요강에 진로과목 미이수 처리 규정이 없어 점수를 내지 않습니다(입학처 확인 필요)' };
+    if (g.minGraded && L.length <= g.minGraded) return { status: 'ok', score: 0, max: g.max, source: program.source, note: `요강: 석차등급을 산출할 수 있는 반영과목이 ${g.minGraded}과목 이하이면 교과 0점 처리(입력된 석차등급 과목 ${L.length}개)` };
     const v = g.careerWeight ? (C.length && main.length ? avg(main) * (1 - g.careerWeight) + avg(C) * g.careerWeight : avg(main)) : avg(main.concat(C));
     const sc = Math.round(v * 100 + 1e-9) / 100;
     return { status: 'ok', score: sc, max: program.gyogwa.max, source: program.source, note: g.note };
