@@ -63,6 +63,22 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
     const sc = Math.round(L.reduce((a, x) => a + pts[x.grade] * x.credit, 0) / den * 100 + 1e-9) / 100;
     return { status: 'ok', score: sc, max: program.gyogwa.max, source: program.source };
   }
+  if (program.gyogwa.method === 'cu-gyogwa') {   // 대구가톨릭대: 상위 N과목 석차등급 환산점수 평균 × 전형유형별 승수(교과 가산점·진로선택·의예과·약학부 제외)
+    const g = program.gyogwa, L = ((naesin && naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9);
+    if (!L.length) return { status: 'need-input', label: '과목별 등급 입력이 필요합니다(공통·일반선택 과목, 진로선택 제외)' };
+    const pts = L.map(s => g.points[s.grade]).sort((a, b) => b - a).slice(0, g.topN), r2 = v => Math.round((v + 1e-9) * 100) / 100;
+    const allNine = L.every(s => s.grade === 9), src = g.source || program.source;
+    return { status: 'ok', score: allNine ? 0 : r2(pts.reduce((a, b) => a + b, 0) / pts.length * g.mult), max: g.max, source: src, note: `상위 ${g.topN}과목 평균×${g.mult}. 교과 가산점(최대 8점)·진로선택·의예과·약학부는 제외` };
+  }
+  if (program.gyogwa.method === 'yu-gyogwa') {   // 영남대: 교과성적(공통·일반선택 600+8×(11−전 학년 석차등급) + 진로선택 32+0.8×(11−환산등급)), 출결·서류평가는 제외
+    const g = program.gyogwa, L = ((naesin && naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);
+    let x = L.length ? L.reduce((a, s) => a + s.grade * s.credit, 0) / L.reduce((a, s) => a + s.credit, 0) : naesin && naesin.avgGrade != null ? naesin.avgGrade : null;
+    if (x == null) return { status: 'need-input', label: '내신 평균등급(또는 과목별 등급·단위수) 입력이 필요합니다' };
+    x = Math.floor(x * 100 + 1e-9) / 100;   // 요강: 소수 셋째 자리에서 버림
+    const r2 = v => Math.round((v + 1e-9) * 100) / 100, src = g.source || program.source;
+    if (x >= 9) return { status: 'ok', avg: x, score: 0, max: g.max, source: src, note: '전 학년 석차등급 9등급: 교과성적 0점' };
+    return { status: 'ok', avg: x, score: r2(g.base + g.slope * (11 - x) + g.careerBase + g.careerSlope * (11 - x)), max: g.max, source: src, note: '진로선택 성취도 입력이 없어 요강의 부족 과목 규칙(전 학년 석차등급 적용)으로 계산. 출결·서류평가 점수 제외' };
+  }
   const x = naesin && naesin.avgGrade != null ? naesin.avgGrade : null; if (x == null) return { status: 'need-input', label: '내신 평균등급 입력이 필요합니다' };
   const pts = Object.fromEntries(Object.entries(program.gyogwa.points).map(([k, v]) => [+k, v]));
   let s; if (x >= 9) s = 0; else { const n = Math.max(1, Math.floor(x)); s = (pts[n] - (pts[n + 1] ?? 0)) * (n + 1 - x) + (pts[n + 1] ?? 0); }
