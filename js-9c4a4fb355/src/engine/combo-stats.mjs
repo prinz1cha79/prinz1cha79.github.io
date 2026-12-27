@@ -7,7 +7,7 @@ const rankDesc = (rows, key, out) => { const v = [...rows].sort((a, b) => b[key]
 export function comboDistribution(students) {
   const m = Array.from({ length: 9 }, () => new Array(9).fill(0)); let n = 0;
   for (const s of students) { const a = naesinAvg(s), b = csatGrade(s); if (a == null || b == null) continue; m[Math.min(9, Math.max(1, Math.round(b))) - 1][Math.min(9, Math.max(1, Math.round(a))) - 1]++; n++; }
-  return { n, matrix: m, note: '가로=내신 평균등급, 세로=수능 국·수·탐 평균등급(둘 다 반올림). 입력된 학생만 셉니다.' };
+  return { n, matrix: m, note: '가로=내신 평균등급, 세로=수능 국어·수학·탐구1·탐구2 4개 영역의 평균등급(둘 다 반올림, 영어·한국사 제외). 입력된 학생만 셉니다.' };
 }
 // 종합 석차: 수능 표준점수 합 석차와 내신 평균등급 석차를 더한 값이 작은 순(동점은 같은 석차). 참고용이며 대학 산식이 아니다.
 export function totalRank(students) {

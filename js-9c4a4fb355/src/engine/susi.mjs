@@ -79,7 +79,8 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
     if (x >= 9) return { status: 'ok', avg: x, score: 0, max: g.max, source: src, note: '전 학년 석차등급 9등급: 교과성적 0점' };
     return { status: 'ok', avg: x, score: r2(g.base + g.slope * (11 - x) + g.careerBase + g.careerSlope * (11 - x)), max: g.max, source: src, note: '진로선택 성취도 입력이 없어 요강의 부족 과목 규칙(전 학년 석차등급 적용)으로 계산. 출결·서류평가 점수 제외' };
   }
-  const x = naesin && naesin.avgGrade != null ? naesin.avgGrade : null; if (x == null) return { status: 'need-input', label: '내신 평균등급 입력이 필요합니다' };
+  const LS = ((naesin && naesin.subjects) || []).filter(s => s.grade >= 1 && s.grade <= 9 && s.credit > 0);   // 과목별 입력이 있으면 단위수 가중 평균을 우선(화면에 넣은 과목과 점수가 어긋나지 않게)
+  const x = LS.length ? LS.reduce((a, s) => a + s.grade * s.credit, 0) / LS.reduce((a, s) => a + s.credit, 0) : naesin && naesin.avgGrade != null ? naesin.avgGrade : null; if (x == null) return { status: 'need-input', label: '내신 평균등급 입력이 필요합니다' };
   const pts = Object.fromEntries(Object.entries(program.gyogwa.points).map(([k, v]) => [+k, v]));
   let s; if (x >= 9) s = 0; else { const n = Math.max(1, Math.floor(x)); s = (pts[n] - (pts[n + 1] ?? 0)) * (n + 1 - x) + (pts[n + 1] ?? 0); }
   return { status: 'ok', avg: x, score: s * program.gyogwa.multiplier, max: program.gyogwa.max, source: program.source };
