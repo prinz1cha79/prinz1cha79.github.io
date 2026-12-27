@@ -30,14 +30,14 @@ export function customCsatRank(students, { areas = ['ko', 'ma', 't1', 't2'], met
   return { n: rows.length, rows: v, note: '영어는 등급 유형에서만 더합니다. 대학별 반영 산식이 아닌 교내 참고 석차입니다.' };
 }
 // 진학자료(졸업생 지원·합불) 빈 양식과 통계 — 실제 졸업생 자료 금지, 가상 자료로만
-export const JINHAK_COLUMNS = ['졸업년도', '가명', '시기', '대학', '전형', '모집단위', '결과', '내신 평균등급', '수능 평균등급'];
+export const JINHAK_COLUMNS = ['졸업년도', '가명', '시기', '대학', '전형', '모집단위', '결과', '내신 평균등급', '수능 평균등급', '계열'];
 export const JINHAK_RESULTS = ['합격', '불합격', '예비', '등록', '포기', '미응시'];
 export const jinhakTemplateCsv = () => '\ufeff' + JINHAK_COLUMNS.join(',') + '\n';
 export function parseJinhak(text) {
   const lines = String(text || '').replace(/^\ufeff/, '').split(/\r?\n/).filter(l => l.trim()), rows = [], errors = []; if (!lines.length) return { rows, errors: ['내용이 없습니다'] };
   const d = lines[0].includes('\t') ? '\t' : ',', head = lines[0].split(d).map(h => h.trim()), idx = c => head.indexOf(c), miss = ['시기', '대학', '전형', '모집단위', '결과'].filter(c => idx(c) < 0); if (miss.length) return { rows, errors: ['머리글에 없는 칸: ' + miss.join(', ')] };
   for (let i = 1; i < lines.length; i++) { const c = lines[i].split(d).map(x => x.trim()), g = k => (idx(k) >= 0 ? c[idx(k)] || '' : ''), nv = k => { const t = g(k); if (t === '') return null; const n = Number(t); return Number.isFinite(n) ? n : NaN; };
-    const r = { year: g('졸업년도'), alias: g('가명'), season: g('시기'), univ: g('대학'), type: g('전형'), dept: g('모집단위'), result: g('결과'), naesin: nv('내신 평균등급'), csat: nv('수능 평균등급') };
+    const r = { year: g('졸업년도'), alias: g('가명'), season: g('시기'), univ: g('대학'), type: g('전형'), dept: g('모집단위'), result: g('결과'), naesin: nv('내신 평균등급'), csat: nv('수능 평균등급'), track: g('계열') };
     if (!r.univ || !r.type || !r.dept) { errors.push(`${i + 1}번째 줄: 대학·전형·모집단위가 필요합니다`); continue; } if (!['수시', '정시'].includes(r.season)) { errors.push(`${i + 1}번째 줄: 시기는 수시 또는 정시`); continue; }
     if (!JINHAK_RESULTS.includes(r.result)) { errors.push(`${i + 1}번째 줄: 결과는 ${JINHAK_RESULTS.join('·')} 중 하나`); continue; } if (Number.isNaN(r.naesin) || Number.isNaN(r.csat) || [r.naesin, r.csat].some(v => v != null && !(v >= 1 && v <= 9))) { errors.push(`${i + 1}번째 줄: 등급은 1~9`); continue; } rows.push(r); }
   return { rows, errors };
@@ -48,4 +48,4 @@ export function jinhakStats(rows) {
   const dist = Array.from({ length: 9 }, (_, i) => ({ grade: i + 1, total: 0, pass: 0 })); for (const r of rows) if (r.naesin != null) { const g = dist[Math.min(9, Math.max(1, Math.round(r.naesin))) - 1]; g.total++; if (PASS.has(r.result)) g.pass++; }
   return { n: rows.length, byUniv: [...by.values()].sort((a, b) => b.total - a.total || a.univ.localeCompare(b.univ)), naesinDist: dist, note: '입력한 졸업생 자료(빈 양식에 채운 것)만 집계합니다. 가상 자료로만 시험하세요. 합격 가능성 판단이 아닙니다.' };
 }
-export function sampleJinhak() { const U = [['가상대A', '교과', '가상학과', '수시'], ['가상대B', '종합', '가상학과', '수시'], ['가상대C', '일반', '가상학과', '정시']]; return JINHAK_COLUMNS.join(',') + '\n' + Array.from({ length: 24 }, (_, i) => { const u = U[i % 3], n = 1 + (i % 8) * 0.9; return ['2026', '가명' + (i + 1), u[3], u[0], u[1], u[2], n < 4 ? '합격' : n < 6 ? '예비' : '불합격', n.toFixed(1), (n + 0.4).toFixed(1)].join(','); }).join('\n'); }
+export function sampleJinhak() { const U = [['가상대A', '교과', '가상학과', '수시'], ['가상대B', '종합', '가상학과', '수시'], ['가상대C', '일반', '가상학과', '정시']]; return JINHAK_COLUMNS.join(',') + '\n' + Array.from({ length: 24 }, (_, i) => { const u = U[i % 3], n = 1 + (i % 8) * 0.9; return ['2026', '가명' + (i + 1), u[3], u[0], u[1], u[2], n < 4 ? '합격' : n < 6 ? '예비' : '불합격', n.toFixed(1), (n + 0.4).toFixed(1), i % 2 ? '자연' : '인문'].join(','); }).join('\n'); }
