@@ -1,0 +1,5 @@
+import { $, esc } from '../../app/shell.js'; import { neisBytes } from '../../engine/rank-tools.mjs';
+const LIM = [['창의적체험활동(자율·동아리·진로) 영역 예', 1500], ['교과 세부능력 및 특기사항 예', 1500], ['행동특성 및 종합의견 예', 1500], ['직접 입력', 500]];
+$('#out').innerHTML = `<div class="card"><h2>글자·바이트 계산</h2><label>기준 <select id="lim">${LIM.map(([n, v]) => `<option value="${v}">${esc(n)} (${v}바이트)</option>`).join('')}</select></label><label>글 <textarea id="t" rows="8" style="width:100%;box-sizing:border-box" placeholder="가상 글을 붙여 넣으세요"></textarea></label><div role="status" id="r"></div><div class="muted">계산 방식: 한글·한자 등 3바이트, 영문·숫자·기호·공백 1바이트, 줄바꿈 2바이트(나이스 입력 방식 가정). 학교 규정이 다르면 기준 바이트를 바꿔 쓰세요. 기준 바이트 수는 예시이며 해마다 지침을 확인하세요.</div></div>`;
+const upd = () => { const r = neisBytes($('#t').value), lim = Number($('#lim').value); $('#r').innerHTML = `${r.chars}자 · <b>${r.bytes}</b> / ${lim}바이트 ${r.bytes > lim ? '<b class="err">초과 ' + (r.bytes - lim) + '바이트</b>' : '<b class="ok">여유 ' + (lim - r.bytes) + '바이트</b>'}`; };
+$('#t').oninput = upd; $('#lim').onchange = upd; upd();

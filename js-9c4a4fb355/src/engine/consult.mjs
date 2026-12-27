@@ -5,7 +5,7 @@ export const emptyBook = () => ({});
 const clone = b => structuredClone(b), slot = (b, id) => (b[id] ||= { interest: [], log: [] });
 export function addInterest(book, id, it) {
   const b = clone(book), s = slot(b, id); if (s.interest.some(x => x.univ === it.univ && x.type === it.type && x.dept === it.dept && x.group === it.group)) return b;
-  s.interest.push({ univ: it.univ, type: it.type, dept: it.dept, group: it.group || '', conv: it.conv ?? null, note: it.note || '', result: '미정' }); return b;
+  s.interest.push({ univ: it.univ, type: it.type, dept: it.dept, group: it.group || '', conv: it.conv ?? null, note: it.note || '', season: it.season || '', result: '미정' }); return b;
 }
 export function removeInterest(book, id, i) { const b = clone(book); slot(b, id).interest.splice(i, 1); return b; }
 export function addLog(book, id, date, text) { if (!String(text || '').trim()) throw new Error('상담 내용을 적어 주세요'); const b = clone(book), s = slot(b, id); s.log.push({ date, text: String(text).trim() }); s.log.sort((a, c) => a.date.localeCompare(c.date)); return b; }

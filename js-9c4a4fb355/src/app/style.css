@@ -34,3 +34,4 @@ html,body{max-width:100%;overflow-x:hidden}
 .item,.evi,.card,.muted,.name{overflow-wrap:anywhere;word-break:break-word;min-width:0}
 .item .top>div{min-width:0}
 input[type=file]{max-width:100%}
+@media print { header, .banner, nav, #lock, #panel, button, input[type=file], select, label input, textarea { display: none !important; } body { background: #fff; } .card { break-inside: avoid; box-shadow: none; border: 1px solid #999; } }
