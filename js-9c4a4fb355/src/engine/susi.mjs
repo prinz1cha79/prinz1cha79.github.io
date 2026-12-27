@@ -57,11 +57,15 @@ export function findConflicts(rules, events) {
 export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '고려대', type: '학교추천' })) {
   if (!program || !program.gyogwa) return { status: 'unsupported', label: '미지원' };
   if (program.gyogwa.method === 'point-avg') {
-    const L = ((naesin && naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);
-    if (!L.length) return { status: 'need-input', label: '과목별 등급·단위수 입력이 필요합니다(진로선택 과목 제외)' };
-    const pts = program.gyogwa.points, den = L.reduce((a, x) => a + x.credit, 0);
-    const sc = Math.round(L.reduce((a, x) => a + pts[x.grade] * x.credit, 0) / den * 100 + 1e-9) / 100;
-    return { status: 'ok', score: sc, max: program.gyogwa.max, source: program.source };
+    const g = program.gyogwa, all = (naesin && naesin.subjects) || [];
+    const L = all.filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);
+    let C = g.careerPoints ? all.filter(x => g.careerPoints[x.achievement] != null && x.credit > 0).map(x => ({ p: g.careerPoints[x.achievement], c: x.credit })).sort((a, b) => b.p - a.p || b.c - a.c) : [];   // 진로선택(성취도 A·B·C) 요강 환산점수
+    if (g.careerTop) C = C.slice(0, g.careerTop);
+    const main = L.map(x => ({ p: g.points[x.grade], c: x.credit })), avg = a => a.reduce((s, x) => s + x.p * x.c, 0) / a.reduce((s, x) => s + x.c, 0);
+    if (!main.length && (g.careerWeight || !C.length)) return { status: 'need-input', label: '과목별 등급·단위수 입력이 필요합니다' + (g.careerPoints ? '(진로선택은 성취도 A·B·C로 입력)' : '(진로선택 과목 제외)') };
+    const v = g.careerWeight ? (C.length && main.length ? avg(main) * (1 - g.careerWeight) + avg(C) * g.careerWeight : avg(main)) : avg(main.concat(C));
+    const sc = Math.round(v * 100 + 1e-9) / 100;
+    return { status: 'ok', score: sc, max: program.gyogwa.max, source: program.source, note: g.note };
   }
   if (program.gyogwa.method === 'cu-gyogwa') {   // 대구가톨릭대: 상위 N과목 석차등급 환산점수 평균 × 전형유형별 승수(교과 가산점·진로선택·의예과·약학부 제외)
     const g = program.gyogwa, L = ((naesin && naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9);
@@ -86,3 +90,8 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
   return { status: 'ok', avg: x, score: s * program.gyogwa.multiplier, max: program.gyogwa.max, source: program.source };
 }
 void adjustedGrade;
+
+// 과목별 내신 입력 줄("등급,단위수" 또는 진로선택 "A,단위수")을 과목 목록으로 바꾼다.
+export function parseSubjectLines(text) {
+  return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c] = l.split(/[,\t\s]+/); const credit = Number(c); return /^[ABC]$/i.test(g) ? { name: '과목' + (i + 1), achievement: g.toUpperCase(), credit } : { name: '과목' + (i + 1), grade: Number(g), credit }; });
+}

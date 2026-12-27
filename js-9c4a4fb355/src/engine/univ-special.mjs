@@ -48,4 +48,22 @@ export function khuConvert(unit, stu, ds, h) {
   const Y = (stu.ko.s || 0) * ra.ko / 100 + (stu.ma.s || 0) * ra.ma / 100 + (b1 + b2) * ra.ta / 100;
   R.conv = r3(Y / 2 * (sc.total / 100) + eng + hist); R.parts = { Y: r3(Y), eng, hist }; R.notes.push('경희대 산식: (Y÷2)×(총점÷100)+영어·한국사 감점, 탐구는 본교 변환표준점수' + (k ? ', 과탐 과목당 4점 가산' : '')); return R;
 }
-export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert };
+// 연세대(서울) 일반전형 '가'군 수능 반영점수(950점 환산, 학생부 점수 별도). 유형 Ⅰ(인문): 국어×3/2+수학+영어+탐구2과목 변환점수 합(사탐 과목당 3% 가산),
+// 유형 Ⅱ(자연): 국어+수학×3/2+영어+탐구 합×3/2(과탐 과목당 3% 가산), 유형 Ⅲ(통합): 국어+수학+영어+탐구 평균. 각각 ×(950/800, 950/900, 950/600) − 한국사 감점, 소수 다섯째 자리 반올림.
+const r4 = v => Math.round((v + 1e-9) * 10000) / 10000;
+export function yonseiConvert(unit, stu, ds, h) {
+  const sc = unit.scoring, y = sc.yv, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
+  const b = ds && ds.bv && ds.bv[sc.bv && sc.bv.key];
+  if (!b) return { ...R, status: 'unsupported', reasons: ['연세대 탐구 통합변환점수표가 자료에 없어 계산하지 않습니다'] };
+  const eng = (sc.englishTable || [])[stu.en - 1], hist = (sc.historyTable || [])[stu.hi - 1];
+  if (eng == null || hist == null) return { ...R, status: 'unsupported', reasons: ['영어·한국사 등급이 필요합니다'] };
+  const bonus = t => y.bonus === 'sci' ? (isSci(t.sub) ? 1.03 : 1) : y.bonus === 'soc' ? (isSci(t.sub) ? 1 : 1.03) : 1;
+  const bv = t => { const x = h.bvLookup(b, t.p); return x.v == null ? null : x.v * bonus(t); };
+  const b1 = bv(stu.t1), b2 = bv(stu.t2);
+  if (b1 == null || b2 == null) return { ...R, status: 'unsupported', reasons: ['탐구 백분위가 필요합니다'] };
+  const ko = stu.ko.s || 0, ma = stu.ma.s || 0, t = b1 + b2;
+  const sum = y.type === 'I' ? ko * 1.5 + ma + eng + t : y.type === 'II' ? ko + ma * 1.5 + eng + t * 1.5 : ko + ma + eng + t / 2;
+  R.conv = r4(sum * y.mult - hist); R.parts = { sum: r4(sum), eng, hist };
+  R.notes.push('연세대 수능 반영점수(950점 환산). 학생부 점수(교과 최대 50점)는 포함하지 않음'); return R;
+}
+export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert };

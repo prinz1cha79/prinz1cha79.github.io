@@ -4,7 +4,7 @@ import { computeConversion } from '../engine/calc.mjs';
 import { textFromFile } from './formimport.js'; import { senjinCsv, daegyoTsv } from '../engine/forms.mjs';
 import { readXlsx, sheetToTsv } from '../engine/xlsx.mjs';
 import { applyNaesin, naesinSupport } from '../engine/naesin.mjs';
-import { programFor, evaluateChoi, checkApplications, findConflicts, susiNaesin } from '../engine/susi.mjs';
+import { programFor, evaluateChoi, checkApplications, findConflicts, susiNaesin, parseSubjectLines } from '../engine/susi.mjs';
 import { decryptJson } from '../engine/vault.mjs';
 import { verdictOf } from '../engine/verdict.mjs';
 
@@ -58,12 +58,12 @@ function openEdit(id) {
   const inp = (n, v, w = 72) => `<input name="${n}" aria-label="${n}" type="number" step="any" value="${v ?? ''}" style="width:${w}px">`;
   box.innerHTML = `<h2>${esc(s.name)} 수정</h2><form id="fm"><div class="row"><label>영어 등급 ${inp('en', u.en, 64)}</label><label>한국사 등급 ${inp('hi', u.hi, 64)}</label><label>내신 평균등급 ${inp('avg', s.naesin && s.naesin.avgGrade, 72)}</label></div>
   ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label></div>`).join('')}
-  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4) — 경북대 교과 환산용, 진로선택 과목 제외<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(x => x.grade + ',' + x.credit).join('\n'))}</textarea></label>
+  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(x => (x.achievement || x.grade) + ',' + x.credit).join('\n'))}</textarea></label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
     const su = { ko: { sel: f.get('ko_sel'), s: n('ko_s'), p: n('ko_p') }, ma: { sel: f.get('ma_sel'), s: n('ma_s'), p: n('ma_p') }, en: n('en'), hi: n('hi'), t1: { sub: f.get('t1_sub'), s: n('t1_s'), p: n('t1_p') }, t2: { sub: f.get('t2_sub'), s: n('t2_s'), p: n('t2_p') }, l2: u.l2 };
     const avg = f.get('avg') === '' ? null : n('avg');
-    const subjects = String(f.get('subs') || '').split('\n').map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c] = l.split(/[,\s]+/).map(Number); return { name: '과목' + (i + 1), grade: g, credit: c }; });
+    const subjects = parseSubjectLines(String(f.get('subs') || ''));
     try { state = updateStudent(state, id, { suneung: su, naesin: { ...(s.naesin || {}), avgGrade: avg, subjects } }); save(); msg = '수정했습니다'; renderStu(); } catch (x) { $('#emsg').textContent = x.message; } };
 }
 function sampleText() {

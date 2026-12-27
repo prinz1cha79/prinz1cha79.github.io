@@ -21,7 +21,7 @@ export function convertedGradeFromAchievement(level, ratio) {
 }
 export function avgGradeKorea(subjects) {
   let num = 0, den = 0;
-  for (const s of subjects) { const g = s.achievement ? convertedGradeFromAchievement(s.achievement, s.ratio) : adjustedGrade(s.grade, s.enrolled); num += g * s.credit; den += s.credit; }
+  for (const s of subjects) { if (s.achievement ? !s.ratio : !(s.grade >= 1 && s.grade <= 9)) continue; const g = s.achievement ? convertedGradeFromAchievement(s.achievement, s.ratio) : adjustedGrade(s.grade, s.enrolled); num += g * s.credit; den += s.credit; }
   return den ? num / den : null;
 }
 export function naesinSupport(unit, rules) {

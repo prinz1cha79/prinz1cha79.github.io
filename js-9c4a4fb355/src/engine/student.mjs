@@ -30,7 +30,7 @@ export function validateStudent(input) {
   if (s.naesin) {
     const a = s.naesin.avgGrade;
     if (a != null && !(isNum(a) && a >= 1 && a <= 9)) errors.push('내신 평균등급은 1~9 사이 숫자여야 합니다');
-    for (const x of s.naesin.subjects || []) if (!(x.grade >= 1 && x.grade <= 9)) errors.push(`내신 과목 등급 오류: ${x.name}`);
+    for (const x of s.naesin.subjects || []) if (!(x.grade >= 1 && x.grade <= 9) && !/^[ABC]$/.test(x.achievement || '')) errors.push(`내신 과목 등급 오류: ${x.name}`);
   }
   return { errors, student: s };
 }
