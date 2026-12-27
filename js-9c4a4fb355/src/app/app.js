@@ -150,7 +150,7 @@ function render() { ({ stu: renderStu, res: renderRes, susi: renderSusi, dat: re
 window.__app = { setTab, get state() { return state; }, loadData };
 // 배포본: 자료는 모두 암호화 파일(data/vault.json) 안에 있고, 비밀번호를 넣어야 불러온다. (개발용 사본에서는 data/public 이 있어 이 단계가 없다)
 async function checkLock() {
-  try { const r = await fetch('../../data/public/units.json'); if (r.ok) return; } catch { /* 배포본 */ }
+  try { const r = await fetch('../../data/public/units.json'); if (r.ok) { try { await loadData('../../data/public/'); } catch { /* 수동으로 불러오기 */ } return; } } catch { /* 배포본 */ }
   let sealed = null; try { const r = await fetch('../../data/vault.json'); if (r.ok) sealed = await r.json(); } catch { /* 없음 */ }
   const box = $('#lock'); if (!sealed) { box.innerHTML = '<div class="card err">자료 파일을 찾을 수 없습니다.</div>'; return; }
   box.innerHTML = `<div class="card"><h2>🔒 자료 잠금</h2><div class="muted">대학 자료는 암호화되어 있습니다. 비밀번호를 넣어야 불러옵니다. (학생 입력은 비밀번호 없이도 가능, 이 브라우저에만 저장)</div><div class="row"><label>비밀번호 <input id="lpw" type="password" autocomplete="off"></label><button id="lbtn">열기</button><span id="lmsg" role="alert" class="err"></span></div></div>`;
