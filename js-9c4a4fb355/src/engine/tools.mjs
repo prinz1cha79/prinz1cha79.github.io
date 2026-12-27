@@ -10,6 +10,7 @@ import { comboDistribution, totalRank, firstGradeStats, combinationGrades, compu
 import { termTrend, subjectVsCsat, binDistribution, customCsatRank } from './rank2.mjs';
 import { susiRankList, naesinRankList, improvementSim, gradeGapDistribution, participation, applyTrends, neisBytes } from './rank-tools.mjs';
 import { choiForStudent, predictGrade, ratioTable, parseApplications } from './susi-tools.mjs';
+import { examPredict, csatMinCheck, gradeFromRank } from './predict.mjs';
 import { programFor, evaluateChoi, checkApplications, findConflicts } from './susi.mjs';
 // 학생 찾기: studentId, 또는 이름(+반·번호). 이름이 겹치면 후보를 돌려줘 고르게 한다.
 export function resolveStudent(state, args) {
@@ -62,6 +63,8 @@ export const toolSpecs = [
   { name: 'neis_bytes', description: '글의 글자 수와 나이스 방식 바이트 수(한글 3, 영문·숫자 1, 줄바꿈 2)를 계산한다.', input_schema: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] } },
   { name: 'custom_rank', description: '맞춤형 수능 석차: 반영 영역(ko·ma·en·t1·t2), 점수 유형(s 표준·p 백분위·g 등급), 탐구 처리(sum·avg·top)로 교내 참고 석차.', input_schema: { type: 'object', properties: { areas: { type: 'array' }, metric: { type: 'string' }, tam: { type: 'string' } }, required: [] } },
   { name: 'subject_vs_csat', description: '교과(국어·수학·영어·사회·과학)별 내신 평균등급과 수능 영역 등급 비교(학급 평균).', input_schema: { type: 'object', properties: {}, required: [] } },
+  { name: 'exam_grade', description: '석차와 응시인원으로 9등급/5등급을 계산하고 한 등급 위 석차 한계를 돌려준다.', input_schema: { type: 'object', properties: { subject: { type: 'string' }, rank: { type: 'number' }, n: { type: 'number' }, scheme: { type: 'number', enum: [9, 5] } }, required: ['rank', 'n'] } },
+  { name: 'csat_min_check', description: '직접 입력한 수능 최저 규칙(상위 개수·등급 합·한국사)을 현재 학생들에 적용해 충족 여부를 돌려준다.', input_schema: { type: 'object', properties: { count: { type: 'number' }, sumMax: { type: 'number' }, hiMax: { type: 'number' }, tam: { type: 'string', enum: ['each', 'avg'] } }, required: ['count', 'sumMax'] } },
   { name: 'term_trend', description: '학생 한 명의 학기별 내신 평균등급 추이.', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' } }, required: [] } },
   { name: 'list_students', description: '저장된 학생(가명) 목록을 돌려준다. 점수는 돌려주지 않는다.', input_schema: { type: 'object', properties: {} } }
 ];
@@ -105,6 +108,8 @@ export function callTool(name, args, ctx) {
   if (name === 'neis_bytes') return neisBytes(args.text);
   if (name === 'custom_rank') return customCsatRank(state.students, { areas: args.areas || ['ko', 'ma', 't1', 't2'], metric: args.metric || 's', tam: args.tam || 'sum' });
   if (name === 'subject_vs_csat') return { rows: subjectVsCsat(state.students) };
+  if (name === 'exam_grade') { const p = examPredict([{ subject: args.subject || '과목', rank: args.rank, n: args.n }], args.scheme === 5 ? 5 : 9); return p.errors.length ? { error: p.errors[0] } : { ...p.rows[0], grade: gradeFromRank(args.rank, args.n, args.scheme === 5 ? 5 : 9) }; }
+  if (name === 'csat_min_check') { const c = csatMinCheck((state && state.students) || [], { count: args.count, sumMax: args.sumMax, hiMax: args.hiMax ?? null, tam: args.tam || 'each' }); return { ok: c.ok, n: c.n, rows: c.rows.map(r => ({ name: r.name, ok: r.ok, reason: r.reason })), note: c.note }; }
   if (name === 'term_trend') { const rs = resolveStudent(state, args); if (!rs.student) return rs; return { rows: termTrend((rs.student.naesin && rs.student.naesin.subjects) || []) }; }
   if (name === 'class_stats') return classStats(state.students);
   if (name === 'rank_list') return { rows: rankList(state.students) };

@@ -1,0 +1,14 @@
+import { $, esc, studentPanel } from '../../app/shell.js'; import { csatMinCheck, minCsv } from '../../engine/predict.mjs';
+let rule = { areas: ['ko', 'ma', 'en', 't1', 't2'], tam: 'each', count: 2, sumMax: 5, hiMax: null, everyMax: null };
+const AR = [['ko', '국어'], ['ma', '수학'], ['en', '영어'], ['t1', '탐구1'], ['t2', '탐구2']], dl = (n, t) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = n; a.click(); };
+const nv = id => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
+function draw(st) {
+  const S = (st && st.students) || [], c = csatMinCheck(S, rule);
+  $('#out').innerHTML = `<div class="card"><h2>최저 규칙 직접 입력</h2><div class="muted">예: 국·수·영·탐 중 2개 합 5 이내, 한국사 4등급 이내. 대학별 문구는 모집요강을 보고 직접 옮겨 넣으세요.</div><div class="row">${AR.map(([k, n]) => `<label><input type="checkbox" class="ar" value="${k}" ${rule.areas.includes(k) ? 'checked' : ''}> ${n}</label>`).join('')}</div>
+  <div class="row"><label>탐구 처리 <select id="tm"><option value="each" ${rule.tam === 'each' ? 'selected' : ''}>각각</option><option value="avg" ${rule.tam === 'avg' ? 'selected' : ''}>평균(소수 그대로)</option></select></label><label>상위 개수 <input id="cn" type="number" min="1" max="5" value="${rule.count}" style="width:4em"></label><label>등급 합 이내 <input id="sm" type="number" value="${rule.sumMax}" style="width:4em"></label><label>한국사 이내 <input id="hi" type="number" value="${rule.hiMax ?? ''}" style="width:4em"></label><label>각 등급 이내 <input id="ev" type="number" value="${rule.everyMax ?? ''}" style="width:4em"></label></div></div>
+  <div class="card"><h2>충족 학생 ${c.ok}/${c.n}명</h2>${c.n ? `<div style="overflow-x:auto"><table><thead><tr><th>반</th><th>번호</th><th>이름</th><th>충족</th><th>선택 영역</th><th>합</th><th>사유</th></tr></thead><tbody>${c.rows.map(r => `<tr><td>${r.class ?? ''}</td><td>${r.no ?? ''}</td><td>${esc(r.name)}</td><td>${r.ok ? '<b class="ok">충족</b>' : '미충족'}</td><td>${esc(r.picked.join('+'))}</td><td>${Number.isFinite(r.sum) ? r.sum : ''}</td><td>${esc(r.reason)}</td></tr>`).join('')}</tbody></table></div><div class="row"><button id="bC">CSV 저장</button><button id="bP">인쇄</button></div>` : '<div class="muted">학생을 넣어 주세요(가상 샘플).</div>'}<div class="muted">${esc(c.note)}</div></div>`;
+  const rd = () => { rule = { areas: [...document.querySelectorAll('.ar')].filter(x => x.checked).map(x => x.value), tam: $('#tm').value, count: nv('#cn') || 1, sumMax: nv('#sm') ?? 5, hiMax: nv('#hi'), everyMax: nv('#ev') }; draw(st); };
+  document.querySelectorAll('.ar').forEach(x => x.onchange = rd); for (const i of ['#tm', '#cn', '#sm', '#hi', '#ev']) $(i).onchange = rd;
+  if ($('#bC')) { $('#bC').onclick = () => dl('최저충족.csv', minCsv(c)); $('#bP').onclick = () => window.print(); }
+}
+const panel = studentPanel($('#panel'), draw); draw(panel.state);
