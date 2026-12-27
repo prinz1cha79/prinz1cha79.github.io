@@ -485,8 +485,28 @@ window.fetch = (input, options = {}) => {
       && url.pathname.startsWith('/cutoff/') && window.parent?.JCBridge?.request) {
     return window.parent.JCBridge.request(url.pathname + url.search, options);
   }
+  if (url.origin === location.origin && url.pathname.startsWith('/cutoff/')) {
+    return nativeFetch(input, options).then(function(r){
+      if (r.ok) return r;
+      return cutoffUnavailable();
+    }, function(){ return cutoffUnavailable(); });
+  }
   return nativeFetch(input, options);
 };
+// 공개 사이트에는 입결 자료 서버가 없어 /cutoff/* 요청이 404 가 된다.
+// 빈 결과로 오해하지 않도록 안내문을 한 번 표시하고 빈 JSON 을 돌려준다.
+function cutoffUnavailable(){
+  if (!document.getElementById('cutoff-unavailable-note')) {
+    const n = document.createElement('p');
+    n.id = 'cutoff-unavailable-note';
+    n.setAttribute('role', 'status');
+    n.style.cssText = 'margin:8px 0;padding:10px 12px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:8px;font-size:13px;line-height:1.5;';
+    n.textContent = '이 화면에는 입결 자료가 연결돼 있지 않아 검색 결과가 비어 있습니다. 결과가 없다는 뜻이 아니라 자료를 불러오지 못한 것입니다. 입결은 과거 학년도 자료이며 올해 합격 가능성을 뜻하지 않습니다.';
+    document.body.insertBefore(n, document.body.firstChild);
+  }
+  return new Response(JSON.stringify({results:[],count:0,regions:[],universities:[],departments:[],notice:''}),
+    {status:200, headers:{'Content-Type':'application/json'}});
+}
 const API = location.origin;
 // Turn 31-144: feature flag — flip false to fully suppress band chart UI.
 const ENABLE_BAND_CHART = true;
