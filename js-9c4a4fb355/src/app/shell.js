@@ -37,3 +37,19 @@ export async function loadBundle(lockBox, base = '../../../') {
   return new Promise(res => { lockBox.innerHTML = `<div class="card"><h2>🔒 자료 잠금</h2><div class="muted">대학 자료는 암호화되어 있습니다. 비밀번호를 넣어야 불러옵니다.</div><div class="row"><label>비밀번호 <input id="lpw" type="password" autocomplete="off"></label><button id="lbtn">열기</button><span id="lmsg" class="err" role="alert"></span></div></div>`;
     $('#lbtn').onclick = async () => { try { const b = await decryptJson(sealed, $('#lpw').value); lockBox.innerHTML = ''; res(b); } catch (e) { $('#lmsg').textContent = e.message; } }; });
 }
+
+// 인쇄(PDF)에서는 입력칸을 숨기므로, 칸마다 '이름: 값' 글자를 따로 만들어 둔다(화면에서는 숨김, 인쇄에서만 보임)
+function syncPrintValues() {
+  document.querySelectorAll('#out label').forEach(l => {
+    const c = l.querySelector('select, input'); if (!c) return; if (c.type === 'file') { l.classList.add('pvl'); return; } let txt;
+    if (c.type === 'checkbox') txt = (c.checked ? '☑ ' : '☐ ') + l.textContent.trim();
+    else { const v = c.tagName === 'SELECT' ? (c.selectedOptions[0] || {}).text : c.value, n = l.firstChild && l.firstChild.nodeType === 3 ? l.firstChild.textContent.trim() : ''; txt = n + ': ' + (v || '(비움)'); }
+    let pv = l.nextElementSibling; if (!(pv && pv.classList.contains('pv'))) { pv = document.createElement('span'); pv.className = 'pv'; l.after(pv); }
+    l.classList.add('pvl'); if (pv.textContent !== txt) pv.textContent = txt;
+  });
+}
+if (typeof document !== 'undefined') {
+  let busy = false; const run = () => { if (busy) return; busy = true; try { syncPrintValues(); } finally { busy = false; } };
+  const start = () => { const o = document.querySelector('#out'); if (o) new MutationObserver(run).observe(o, { childList: true, subtree: true }); run(); document.addEventListener('input', run); document.addEventListener('change', run); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+}
