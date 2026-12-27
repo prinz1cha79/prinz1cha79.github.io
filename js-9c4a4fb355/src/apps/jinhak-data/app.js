@@ -1,0 +1,14 @@
+import { $, esc } from '../../app/shell.js'; import { JINHAK_COLUMNS, jinhakTemplateCsv, parseJinhak, jinhakStats, sampleJinhak } from '../../engine/rank2.mjs'; import { csvOf } from '../../engine/rank-tools.mjs';
+const KEY = 'jeongsi_ours_jinhak_v1_sample'; let rows = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } })(), msg = '';
+const dl = (n, t) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = n; a.click(); };
+function draw() {
+  const s = jinhakStats(rows);
+  $('#out').innerHTML = `<div class="card"><h2>진학자료 입력 (졸업생 지원·합불)</h2><div class="muted">실제 졸업생 자료는 넣지 않습니다. 빈 양식을 내려받아 가상 자료로 시험하거나, 학교에서 승인된 환경에서만 채워 쓰세요. 값은 이 브라우저에만 저장됩니다.</div><div class="row"><button id="bT">빈 양식(CSV)</button><button id="bS">가상 자료 넣기</button><label>양식 올리기 <input id="fJ" type="file" accept=".csv,.tsv,.txt"></label><button id="bD">저장한 자료 모두 지우기</button></div><div role="status">${esc(msg)} · 저장된 ${rows.length}건</div></div>
+  <div class="card"><h2>진학결과(대학별)</h2>${s.n ? `<div style="overflow-x:auto"><table><thead><tr><th>대학</th><th>시기</th><th>지원</th><th>합격·등록</th></tr></thead><tbody>${s.byUniv.map(r => `<tr><td>${esc(r.univ)}</td><td>${r.season}</td><td>${r.total}</td><td>${r.pass}</td></tr>`).join('')}</tbody></table></div><div class="row"><button id="bC">엑셀(CSV) 저장</button><button id="bP">인쇄</button></div>` : '<div>자료가 없습니다. (근거 없음)</div>'}</div>
+  <div class="card"><h2>내신 등급별 합격자 분포</h2>${s.n ? `<table><thead><tr><th>내신 등급(반올림)</th>${s.naesinDist.map(g => `<th>${g.grade}</th>`).join('')}</tr></thead><tbody><tr><th>지원</th>${s.naesinDist.map(g => `<td>${g.total || ''}</td>`).join('')}</tr><tr><th>합격·등록</th>${s.naesinDist.map(g => `<td>${g.pass || ''}</td>`).join('')}</tr></tbody></table>` : '<div>자료가 없습니다.</div>'}<div class="muted">${esc(s.note)}</div></div>`;
+  $('#bT').onclick = () => dl('진학자료_빈양식.csv', jinhakTemplateCsv()); $('#bS').onclick = () => { const r = parseJinhak(sampleJinhak()); rows = r.rows; localStorage.setItem(KEY, JSON.stringify(rows)); msg = '가상 자료 24건'; draw(); };
+  $('#fJ').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = parseJinhak(await f.text()); rows = rows.concat(r.rows); localStorage.setItem(KEY, JSON.stringify(rows)); msg = `${r.rows.length}건 저장` + (r.errors.length ? ` · 확인 필요 ${r.errors.length}건: ` + r.errors.slice(0, 3).join(' / ') : ''); draw(); };
+  $('#bD').onclick = () => { if (rows.length && confirm('이 브라우저에 저장한 진학자료를 모두 지울까요?')) { rows = []; localStorage.removeItem(KEY); msg = '지웠습니다'; draw(); } };
+  if ($('#bC')) { $('#bC').onclick = () => dl('진학결과.csv', csvOf(['대학', '시기', '지원', '합격·등록'], s.byUniv.map(r => [r.univ, r.season, r.total, r.pass]))); $('#bP').onclick = () => window.print(); }
+}
+draw();

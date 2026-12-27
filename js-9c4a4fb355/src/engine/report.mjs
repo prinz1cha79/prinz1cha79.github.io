@@ -3,7 +3,7 @@
 import { avgGradeKorea, applyNaesin, naesinSupport } from './naesin.mjs';
 import { computeConversion } from './calc.mjs';
 import { toCalcStudent } from './student.mjs';
-export const NAESIN_COLUMNS = ['반', '번호', '이름', '학기', '교과', '과목', '등급', '단위수'];   // 교과(국어·영어·수학·사회·과학 …)는 비워도 됨(교과조합별 내신에만 쓰임)
+export const NAESIN_COLUMNS = ['반', '번호', '이름', '학기', '교과', '과목', '구분', '등급', '단위수', '원점수', '과목평균', '표준편차'];   // 구분(공통·일반선택·진로선택)·원점수·과목평균·표준편차는 비워도 됨   // 교과(국어·영어·수학·사회·과학 …)는 비워도 됨(교과조합별 내신에만 쓰임)
 export const naesinTemplateCsv = () => '\ufeff' + NAESIN_COLUMNS.join(',') + '\n';
 const num = v => { const t = String(v ?? '').trim(); if (t === '') return null; const n = Number(t); return Number.isFinite(n) ? n : NaN; };
 // 과목 한 줄 = 한 행. 같은 학생의 여러 행을 모아 naesin.subjects 로 만든다(진로선택 과목은 넣지 않는다).
@@ -20,7 +20,10 @@ export function parseNaesinTable(text, students) {
     if (!sub) { errors.push(`${i + 1}번째 줄(${name}): 과목이 비었습니다`); continue; }
     if (!(grade >= 1 && grade <= 9)) { errors.push(`${i + 1}번째 줄(${name}): 등급은 1~9`); continue; }
     if (!(credit > 0 && credit <= 20)) { errors.push(`${i + 1}번째 줄(${name}): 단위수는 0보다 크고 20 이하`); continue; }
-    (by.get(s.id) || by.set(s.id, []).get(s.id)).push({ name: sub, term: g('학기'), group: g('교과'), grade, credit });
+    const raw = num(g('원점수')), avg = num(g('과목평균')), sd = num(g('표준편차')), kind = g('구분');
+    if ([raw, avg, sd].some(v => v !== null && Number.isNaN(v)) || (raw != null && !(raw >= 0 && raw <= 100)) || (sd != null && !(sd > 0))) { errors.push(`${i + 1}번째 줄(${name}): 원점수(0~100)·과목평균·표준편차(0보다 큼)가 올바르지 않습니다`); continue; }
+    if (kind && !['공통', '일반선택', '진로선택'].includes(kind)) { errors.push(`${i + 1}번째 줄(${name}): 구분은 공통·일반선택·진로선택 중 하나`); continue; }
+    (by.get(s.id) || by.set(s.id, []).get(s.id)).push({ name: sub, term: g('학기'), group: g('교과'), kind, grade, credit, raw, avg, sd });
   }
   return { patches: [...by].map(([id, subjects]) => ({ id, naesin: { subjects, avgGrade: avgGradeKorea(subjects) } })), errors };
 }

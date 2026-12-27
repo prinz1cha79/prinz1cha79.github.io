@@ -7,6 +7,7 @@ import { cardOf } from './consult.mjs';
 import { trendOf, classTrend } from './trend.mjs';
 import { naesinStats, trackAnalysis, comboReport, susiGyogwaReport } from './report.mjs';
 import { comboDistribution, totalRank, firstGradeStats, combinationGrades, computableUniversities } from './combo-stats.mjs';
+import { termTrend, subjectVsCsat, binDistribution, customCsatRank } from './rank2.mjs';
 import { susiRankList, naesinRankList, improvementSim, gradeGapDistribution, participation, applyTrends, neisBytes } from './rank-tools.mjs';
 import { choiForStudent, predictGrade, ratioTable, parseApplications } from './susi-tools.mjs';
 import { programFor, evaluateChoi, checkApplications, findConflicts } from './susi.mjs';
@@ -59,6 +60,9 @@ export const toolSpecs = [
   { name: 'participation', description: '수능 선택과목(국어·수학·탐구)별 응시 현황.', input_schema: { type: 'object', properties: {}, required: [] } },
   { name: 'apply_trends', description: '이 학교(저장된 상담 기록)의 대학·전형·모집단위별 관심·지원 집계. 다른 학교 자료가 아니다.', input_schema: { type: 'object', properties: {}, required: [] } },
   { name: 'neis_bytes', description: '글의 글자 수와 나이스 방식 바이트 수(한글 3, 영문·숫자 1, 줄바꿈 2)를 계산한다.', input_schema: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] } },
+  { name: 'custom_rank', description: '맞춤형 수능 석차: 반영 영역(ko·ma·en·t1·t2), 점수 유형(s 표준·p 백분위·g 등급), 탐구 처리(sum·avg·top)로 교내 참고 석차.', input_schema: { type: 'object', properties: { areas: { type: 'array' }, metric: { type: 'string' }, tam: { type: 'string' } }, required: [] } },
+  { name: 'subject_vs_csat', description: '교과(국어·수학·영어·사회·과학)별 내신 평균등급과 수능 영역 등급 비교(학급 평균).', input_schema: { type: 'object', properties: {}, required: [] } },
+  { name: 'term_trend', description: '학생 한 명의 학기별 내신 평균등급 추이.', input_schema: { type: 'object', properties: { studentId: { type: 'string' }, name: { type: 'string' }, class: { type: 'number' }, no: { type: 'number' } }, required: [] } },
   { name: 'list_students', description: '저장된 학생(가명) 목록을 돌려준다. 점수는 돌려주지 않는다.', input_schema: { type: 'object', properties: {} } }
 ];
 export function callTool(name, args, ctx) {
@@ -99,6 +103,9 @@ export function callTool(name, args, ctx) {
   if (name === 'participation') return participation(state.students);
   if (name === 'apply_trends') return applyTrends(ctx.book || {});
   if (name === 'neis_bytes') return neisBytes(args.text);
+  if (name === 'custom_rank') return customCsatRank(state.students, { areas: args.areas || ['ko', 'ma', 't1', 't2'], metric: args.metric || 's', tam: args.tam || 'sum' });
+  if (name === 'subject_vs_csat') return { rows: subjectVsCsat(state.students) };
+  if (name === 'term_trend') { const rs = resolveStudent(state, args); if (!rs.student) return rs; return { rows: termTrend((rs.student.naesin && rs.student.naesin.subjects) || []) }; }
   if (name === 'class_stats') return classStats(state.students);
   if (name === 'rank_list') return { rows: rankList(state.students) };
   if (name === 'choi_students') { const p = programFor(ctx.susiRules || { programs: [] }, args); if (!p) return { error: '미지원 — 요강으로 확인한 전형이 아닙니다' }; return { ...choiStatus(p, state.students, args.dept || '', args.college || ''), source: p.source }; }

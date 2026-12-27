@@ -11,16 +11,20 @@ export function susiRankList(students, program, rules) {
 }
 // 내신 석차연명부: 교과 조합·단위수 반영 여부·소수 자리 설정으로 평균등급 석차(과목에 교과가 없으면 전과목만)
 export const COMBO_GROUPS = { 전과목: null, 국영수: ['국어', '영어', '수학'], 국영수사: ['국어', '영어', '수학', '사회'], 국영수과: ['국어', '영어', '수학', '과학'], 국영수사과: ['국어', '영어', '수학', '사회', '과학'] };
-export function naesinRankList(students, { combo = '전과목', weighted = true, digits = 2 } = {}) {
+export const zOf = x => (x.raw != null && x.avg != null && x.sd > 0 ? (x.raw - x.avg) / x.sd : null);
+// 설정: combo(교과 조합), weighted(단위수), digits, metric('grade' 석차등급 | 'z' Z점수 단위수 가중 평균 | 'raw' 원점수 가중 평균), gradeWeights({1,2,3}: 학년별 반영 비율, 없으면 전 학년 동일), includeCareer(진로선택 포함, 기본 true)
+export function naesinRankList(students, { combo = '전과목', weighted = true, digits = 2, metric = 'grade', gradeWeights = null, includeCareer = true } = {}) {
   const groups = COMBO_GROUPS[combo]; const rows = [];
   for (const s of students) {
-    let L = ((s.naesin && s.naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0); if (groups) L = L.filter(x => groups.includes(x.group));
-    let avg = null; if (L.length) avg = weighted ? L.reduce((a, x) => a + x.grade * x.credit, 0) / L.reduce((a, x) => a + x.credit, 0) : L.reduce((a, x) => a + x.grade, 0) / L.length;
-    else if (!groups && s.naesin && s.naesin.avgGrade != null) avg = s.naesin.avgGrade;
+    let L = ((s.naesin && s.naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0); if (groups) L = L.filter(x => groups.includes(x.group)); if (!includeCareer) L = L.filter(x => x.kind !== '진로선택');
+    const val = x => (metric === 'z' ? zOf(x) : metric === 'raw' ? (x.raw ?? null) : x.grade); L = metric === 'grade' ? L : L.filter(x => val(x) != null);
+    const wOf = x => { const yr = Number(String(x.term || '').slice(0, 1)); return (gradeWeights && gradeWeights[yr] != null ? gradeWeights[yr] : 1) * (weighted ? x.credit : 1); };
+    let avg = null; if (L.length) { const den = L.reduce((a, x) => a + wOf(x), 0); avg = den > 0 ? L.reduce((a, x) => a + val(x) * wOf(x), 0) / den : null; }
+    else if (!groups && metric === 'grade' && s.naesin && s.naesin.avgGrade != null) avg = s.naesin.avgGrade;
     if (avg != null) rows.push({ id: s.id, name: s.name, class: s.class, no: s.no, avg: Math.round(avg * 10 ** digits) / 10 ** digits, n: L.length });
   }
-  rank(rows, 'avg', false); rows.sort((a, b) => a.rank - b.rank || (a.class - b.class) || (a.no - b.no));
-  return { n: rows.length, skipped: students.length - rows.length, rows, note: '교과 조합은 과목의 교과 칸이 있어야 계산됩니다. 같은 평균은 같은 석차입니다. 합격 판단이 아닙니다.' };
+  rank(rows, 'avg', metric !== 'grade', 'rank'); rows.sort((a, b) => a.rank - b.rank || (a.class - b.class) || (a.no - b.no));
+  return { n: rows.length, skipped: students.length - rows.length, rows, metric, note: '석차등급은 낮을수록 앞입니다. Z점수·원점수는 높을수록 앞이며 원점수·과목평균·표준편차가 입력된 과목만 계산하며 Z가 높을수록 평균보다 잘한 것입니다. 교과 조합은 과목의 교과 칸이 있어야 합니다. 합격 판단이 아닙니다.' };
 }
 // 내신 등급 향상 예측: 과목 하나의 등급을 목표까지 올렸을 때 전체 평균등급과(요강 산식 확인 전형의) 교과 점수 변화
 export function improvementSim(subjects, rules, programs) {
@@ -57,6 +61,6 @@ export function neisBytes(text) { let b = 0, chars = 0; for (const ch of String(
 // 가상 내신 과목(시험용): 학생 번호로 결정되는 지어낸 값
 export function sampleNaesinCsv(students) {
   const S = [['국어', '문학'], ['국어', '독서'], ['수학', '수학I'], ['수학', '수학II'], ['영어', '영어I'], ['사회', '통합사회'], ['과학', '통합과학'], ['사회', '한국사']], rows = [];
-  students.forEach((s, k) => S.forEach(([g, n], j) => rows.push([s.class, s.no, s.name, '1-' + (1 + (j % 2)), g, n, 1 + ((k * 3 + j * 5) % 5), 3 + (j % 2)])));
-  return ['반,번호,이름,학기,교과,과목,등급,단위수', ...rows.map(r => r.join(','))].join('\n');
+  students.forEach((s, k) => S.forEach(([g, n], j) => { const gr = 1 + ((k * 3 + j * 5) % 5); rows.push([s.class, s.no, s.name, '1-' + (1 + (j % 2)), g, n, '공통', gr, 3 + (j % 2), 95 - gr * 8, 70, 12]); }));
+  return ['반,번호,이름,학기,교과,과목,구분,등급,단위수,원점수,과목평균,표준편차', ...rows.map(r => r.join(','))].join('\n');
 }
