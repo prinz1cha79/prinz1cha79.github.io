@@ -1,0 +1,71 @@
+// 수시 지원 분석: 수능최저 충족 판정, 지원 횟수·중복 점검, 시험·면접 날짜 겹침, 학생부 교과 환산(요강으로 확인한 대학만).
+import { adjustedGrade } from './naesin.mjs';
+export function programFor(rules, { univ, type }) {
+  return (rules.programs || []).find(p => p.univ === univ && p.type === type) || null;
+}
+const sumLowest = (arr, n) => arr.slice().sort((a, b) => a - b).slice(0, n).reduce((a, b) => a + b, 0);
+export function evaluateChoi(program, stu, dept = '', college = '') {
+  if (!program) return { status: 'unsupported', label: '미지원 — 요강으로 확인한 전형이 아닙니다' };
+  if (program.deptOnly && !program.deptOnly.some(d => dept.includes(d)) && dept) return { status: 'unsupported', label: '미지원 — 이 모집단위는 요강 확인 대상이 아닙니다' };
+  if (!program.choi || !program.choi.length) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
+  const needCollege = program.choi.some(r => r.when && r.when.collegeOnly);
+  const rule = program.choi.find(r => { const w = r.when || {}; if (w.deptOnly) return dept && w.deptOnly.some(d => dept.includes(d)); if (w.collegeOnly) return college && w.collegeOnly.some(c => college.includes(c)); if (w.deptExclude) return !w.deptExclude.some(d => dept.includes(d)); return true; });
+  if (!rule) {
+    if (needCollege && !college) return { status: 'need-input', ok: null, label: '입력 필요: 단과대(모집단위가 속한 대학)' };
+    return { status: 'unsupported', label: '미지원 — 해당 모집단위 기준을 찾지 못했습니다' };
+  }
+  if (rule.none) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
+  const miss = []; const g = { 국: stu.ko && stu.ko.g, 수: stu.ma && stu.ma.g, 영: stu.en };
+  const tams = [stu.t1 && stu.t1.g, stu.t2 && stu.t2.g].filter(x => x != null);
+  if (rule.tamMode) { g.탐 = tams.length >= 2 ? (rule.tamMode === 'avg-round' ? Math.round((tams[0] + tams[1]) / 2 + 1e-9) : Math.floor((tams[0] + tams[1]) / 2)) : null; }
+  else g.탐 = tams.length ? sumLowest(tams, rule.tamBest || 1) : null;
+  for (const a of rule.areas) if (g[a] == null) miss.push(a);
+  if (rule.hanguksaMax != null && stu.hi == null) miss.push('한국사');
+  if (miss.length) return { status: 'need-input', ok: null, label: '입력 필요: ' + miss.join(', ') };
+  const must = rule.must || []; const rest = rule.areas.filter(a => !must.includes(a)).map(a => g[a]);
+  const sum = must.reduce((t, a) => t + g[a], 0) + sumLowest(rest, rule.pick - must.length);
+  const sumOk = sum <= rule.maxSum, hOk = rule.hanguksaMax == null || stu.hi <= rule.hanguksaMax;
+  const hTxt = rule.hanguksaMax == null ? ' · 한국사 응시 필수' : ` · 한국사 ${stu.hi}등급 (기준 ${rule.hanguksaMax}등급 이내)`;
+  return { status: 'ok', ok: sumOk && hOk, sum, maxSum: rule.maxSum, pick: rule.pick, hanguksa: stu.hi, hanguksaMax: rule.hanguksaMax, detail: g,
+    label: `${must.length ? must.join('·') + ' 포함 ' : ''}${rule.areas.join('·')} 중 ${rule.pick}개 영역 등급 합 ${sum} (기준 ${rule.maxSum} 이내)${hTxt} → ${sumOk && hOk ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
+}
+export function checkApplications(rules, apps) {
+  const b = rules.basic, ex = new Set(b.exemptKinds); const problems = [];
+  const counted = apps.filter(a => !(a.kind && ex.has(a.kind))).length;
+  const seen = new Map();
+  for (const a of apps) { const k = a.univ + '|' + a.type; if (seen.has(k) && seen.get(k) !== a.dept) problems.push(`${a.univ} ${a.type}: 같은 전형에는 한 모집단위만 지원할 수 있습니다`); seen.set(k, a.dept); }
+  if (counted > b.maxApplications) problems.push(`지원 횟수 ${counted}회 — ${b.maxApplications}회를 넘으면 ${b.maxApplications + 1}번째 지원서부터 무효입니다`);
+  return { ok: problems.length === 0, counted, max: b.maxApplications, invalidFrom: counted > b.maxApplications ? b.maxApplications + 1 : null, problems, source: b.source };
+}
+function examOf(rules, ev) {
+  if (ev.manual) return [{ ...ev.manual, kind: ev.type }];
+  const p = programFor(rules, ev); if (!p) return null;
+  let ex = p.exam || []; if (ev.track) { const t = ex.filter(e => !e.track || e.track === ev.track); ex = t; }
+  return ex;
+}
+export function findConflicts(rules, events) {
+  const list = [];
+  events.forEach((ev, i) => { const ex = examOf(rules, ev); if (ex) ex.forEach(e => list.push({ i, ev, ...e })); });
+  const out = [];
+  for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+    const x = list[a], y = list[b]; if (x.i === y.i || x.date !== y.date) continue;
+    out.push({ date: x.date, a: `${x.ev.univ} ${x.ev.type}`, b: `${y.ev.univ} ${y.ev.type}`, sameTime: !!(x.time && y.time && x.time === y.time), note: '같은 날 시험이 겹칩니다. 입실 시각·고사장을 대학 안내로 확인하세요' });
+  }
+  return out;
+}
+// 학교추천 교과 반영 점수 = 교과평균등급점수 × 0.9 (고려대 2027 수시 요강 13쪽)
+export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '고려대', type: '학교추천' })) {
+  if (!program || !program.gyogwa) return { status: 'unsupported', label: '미지원' };
+  if (program.gyogwa.method === 'point-avg') {
+    const L = ((naesin && naesin.subjects) || []).filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);
+    if (!L.length) return { status: 'need-input', label: '과목별 등급·단위수 입력이 필요합니다(진로선택 과목 제외)' };
+    const pts = program.gyogwa.points, den = L.reduce((a, x) => a + x.credit, 0);
+    const sc = Math.round(L.reduce((a, x) => a + pts[x.grade] * x.credit, 0) / den * 100 + 1e-9) / 100;
+    return { status: 'ok', score: sc, max: program.gyogwa.max, source: program.source };
+  }
+  const x = naesin && naesin.avgGrade != null ? naesin.avgGrade : null; if (x == null) return { status: 'need-input', label: '내신 평균등급 입력이 필요합니다' };
+  const pts = Object.fromEntries(Object.entries(program.gyogwa.points).map(([k, v]) => [+k, v]));
+  let s; if (x >= 9) s = 0; else { const n = Math.max(1, Math.floor(x)); s = (pts[n] - (pts[n + 1] ?? 0)) * (n + 1 - x) + (pts[n + 1] ?? 0); }
+  return { status: 'ok', avg: x, score: s * program.gyogwa.multiplier, max: program.gyogwa.max, source: program.source };
+}
+void adjustedGrade;
