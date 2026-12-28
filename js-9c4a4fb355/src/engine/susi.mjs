@@ -45,9 +45,11 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
     const knownNoScience = rule.allowNoTam && !selected.length && entries.every(t => academicSubjects.has(subjectKey(t?.sub)) && validGrade(t.g))
       && new Set(entries.map(t => subjectKey(t.sub))).size === entries.length;
     if (knownNoScience) areas = areas.filter(a => a !== '탐');
-    else if (new Set(selected.map(t => subjectKey(t.sub))).size < count) return pending(`${rule.tamGroup === 'science' ? '과학탐구' : '사회·과학탐구'} ${count}과목의 과목명과 등급을 확인해 주세요.`);
+    else if (!(rule.useL2 && count === 1 && validGrade(stu.l2?.g)) && new Set(selected.map(t => subjectKey(t.sub))).size < count) return pending(`${rule.tamGroup === 'science' ? '과학탐구' : '사회·과학탐구'} ${count}과목의 과목명과 등급을 확인해 주세요.`);
+    if (rule.needBio && !selected.some(t => /^생명과학/.test(subjectKey(t.sub)))) return { status: 'ok', ok: false, label: '생명과학 Ⅰ·Ⅱ 중 1과목 필수 → 미충족' };
     tams = selected.map(t => t.g);
   }
+  if (rule.useL2 && validGrade(stu.l2?.g)) tams.push(stu.l2.g);
   if (rule.tamMode) { g.탐 = tams.length >= 2 ? (rule.tamMode === 'avg' ? (tams[0] + tams[1]) / 2 : rule.tamMode === 'avg-round' ? Math.round((tams[0] + tams[1]) / 2 + 1e-9) : Math.floor((tams[0] + tams[1]) / 2)) : null; }
   else g.탐 = tams.length ? sumLowest(tams, rule.tamBest || 1) : null;
   if (rule.en12 && g.영 != null && g.영 <= 2) g.영 = 1;
@@ -98,6 +100,8 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
   if (!program || !program.gyogwa) return { status: 'unsupported', label: '미지원' };
   const target = deptName(dept);
   if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
+  if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
+  if (program.gyogwa.deptScoped && !program.deptOnly.some(name => target === name)) return pending('해당 전형의 모집단위를 확인해 주세요.');
   const variant = program.gyogwa.deptVariants?.[target];
   const ex = extraGyogwa(program, naesin) || extra512(program, naesin, variant); if (ex) return ex;
   if (program.gyogwa.method === 'point-avg') {
@@ -143,12 +147,12 @@ void adjustedGrade;
 export function parseSubjectLines(text) {
   return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c, ...rest] = l.split(/[,\t\s]+/); const credit = Number(c), name = '과목' + (i + 1);
     const tags = {}, nums = [];   // 뒤에 붙는 값: 숫자(원점수·성취비율), 교과(국·영·수·사·과·한·기), 공통/일선
-    for (const t of rest) { if (t === '') continue; if (Number.isFinite(Number(t))) nums.push(Number(t)); else if (t === '공통') tags.common = true; else if (/^(일선|일반|선택)$/.test(t)) tags.common = false; else if (/^(m|math)$/i.test(t)) tags.math = true; else { const k = subjectGroup(t); if (k) tags.group = k; } }
-    if (/^[ABC]$/i.test(g)) { const o = { name, achievement: g.toUpperCase(), credit, ...tags }; delete o.math; if (nums.length >= 3) o.ratio = nums.slice(0, 3); return o; }
+    for (const t of rest) { if (t === '') continue; if (Number.isFinite(Number(t))) nums.push(Number(t)); else if (t === '공통') tags.common = true; else if (/^(일선|일반|선택)$/.test(t)) tags.common = false; else if (t === '전문') tags.professional = true; else if (/^(m|math)$/i.test(t)) tags.math = true; else { const k = subjectGroup(t); if (k) tags.group = k; } }
+    if (/^[ABC]$/i.test(g) || (tags.professional && /^[DE]$/i.test(g))) { const o = { name, achievement: g.toUpperCase(), credit, ...tags }; delete o.math; if (nums.length >= 3) o.ratio = nums.slice(0, 3); return o; }
     const o = { name, grade: Number(g), credit, ...tags }; if (nums.length) o.raw = nums[0]; if (o.group === '수') o.math = true; return o; });
 }
 // 과목 한 줄 문자열(입력 줄과 같은 형식으로 되돌림)
 export function subjectLineText(x) {
-  const k = subjectGroup(x.group), tail = [...(k ? [k] : x.math ? ['수'] : []), ...(x.common === true ? ['공통'] : x.common === false ? ['일선'] : [])];
+  const k = subjectGroup(x.group), tail = [...(k ? [k] : x.math ? ['수'] : []), ...(x.common === true ? ['공통'] : x.common === false ? ['일선'] : []), ...(x.professional ? ['전문'] : [])];
   return x.achievement ? [x.achievement, x.credit, ...(x.ratio || []), ...tail].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...tail].join(',');
 }

@@ -30,7 +30,7 @@ export function validateStudent(input) {
   if (s.naesin) {
     const a = s.naesin.avgGrade;
     if (a != null && !(isNum(a) && a >= 1 && a <= 9)) errors.push('내신 평균등급은 1~9 사이 숫자여야 합니다');
-    for (const x of s.naesin.subjects || []) { if (!(x.grade >= 1 && x.grade <= 9) && !/^[ABC]$/.test(x.achievement || '')) errors.push(`내신 과목 등급 오류: ${x.name} (등급은 1~9, 진로선택은 성취도 A·B·C로 "등급,단위수" 형식 입력)`); else if (x.credit != null && !(x.credit > 0)) errors.push(`내신 과목 단위수 오류: ${x.name} (단위수는 0보다 큰 숫자)`); }
+    for (const x of s.naesin.subjects || []) { if (!(x.grade >= 1 && x.grade <= 9) && !(x.professional ? /^[ABCDE]$/ : /^[ABC]$/).test(x.achievement || '')) errors.push(`내신 과목 등급 오류: ${x.name} (등급 1~9, 진로선택 A·B·C, 전문교과 A~E는 ‘전문’ 표시)`); else if (x.credit != null && !(x.credit > 0)) errors.push(`내신 과목 단위수 오류: ${x.name} (단위수는 0보다 큰 숫자)`); }
   }
   return { errors, student: s };
 }

@@ -61,6 +61,87 @@ export function extra512(program, naesin, variant) {
   }
   if (!L.length) return needL();
 
+  if (['baek-top', 'hansung', 'eulji-all', 'anyang-top'].includes(g.kind)) {
+    if (L.some(x => !Number.isInteger(x.grade))) return hold('계산 보류 — 석차등급은 1~9 정수로 입력해 주세요.');
+    if (!tagged(L) || (g.kind === 'hansung' && !tagged(C))) return hold(NEED_TAG);
+    const groups = ['국', '수', '영', '사', '과', '한'];
+    const eligible = grades => L.filter(x => grades.includes(x.g));
+    const ratioOK = x => Array.isArray(x.ratio) && x.ratio.length === 3
+      && x.ratio.every(v => Number.isFinite(v) && v >= 0 && v <= 100) && Math.abs(sum(x.ratio, v => v) - 100) <= 0.5;
+
+    if (g.kind === 'baek-top') {
+      const pool = eligible(groups);
+      const pad = Array.from({ length: Math.max(0, 15 - pool.length) }, () => ({ grade: 9, credit: 10 }));
+      const main = topTie(pool.concat(pad), 15, x => -x.grade, xs => wavg(xs, x => x.grade));
+      if (main.ambiguous) return hold('계산 보류 — 15과목 경계에서 같은 등급의 이수단위에 따라 점수가 달라집니다.');
+      const careerPool = C.filter(x => !x.professional);
+      if (careerPool.some(x => x.ratio && !ratioOK(x))) return hold('계산 보류 — 진로선택 성취도별 학생비율을 확인해 주세요.');
+      const career = careerPool.filter(ratioOK).map(x => {
+        const i = 'ABC'.indexOf(x.achievement);
+        return [1, 2, 4][i] + sum(x.ratio.slice(0, i + 1), v => v) / 50;
+      }).sort((a, b) => a - b).slice(0, 3);
+      while (career.length < 3) career.push(6);
+      const avg = cut(sum(career, v => v) / 3, 2);
+      const points = [90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40][Math.min(10, Math.floor((avg - 1) * 2 + 1e-8))];
+      const score = r(540 + (10 - main.value) * 30 + points, 2);
+      const absent = naesin?.absent;
+      if (!Number.isInteger(absent) || absent < 0) return ok(score, '전형총점 보류 — 미인정 결석일수가 필요합니다.');
+      const attendance = [100, 85, 70, 55, 40][[0, 3, 8, 15, Infinity].findIndex(v => absent <= v)];
+      return { ...ok(r(score + attendance, 2), `교과 ${score}점, 출결 ${attendance}점.`), max: 1000, scoreLabel: '학생부 반영 점수(교과·출결)' };
+    }
+
+    if (g.kind === 'hansung') {
+      const group = x => x.g === '한' ? '사' : x.g;
+      if (all.some(x => x.professional && !x.g)) return hold(NEED_TAG);
+      if (g.top && !variant) return hold('계산 보류 — 교과우수 모집단위명을 입력해 주세요.');
+      let fourth = variant;
+      if (variant === '사회·과학') {
+        const credits = k => sum(all.filter(x => group(x) === k), x => x.credit);
+        if (credits('사') === credits('과')) return hold('계산 보류 — 사회·과학 이수단위가 같을 때의 반영교과 선택 근거가 없습니다.');
+        fourth = credits('사') > credits('과') ? '사' : '과';
+      }
+      const include = g.top ? ['국', '수', '영', fourth] : groups;
+      const graded = L.filter(x => include.includes(group(x)));
+      const ungraded = all.filter(x => include.includes(group(x)) && !Number.isInteger(x.grade) && /^[ABCDE]$/.test(x.achievement || ''));
+      const cmp = (a, b) => a.grade - b.grade || b.credit - a.credit;
+      const main = g.top ? include.flatMap(k => graded.filter(x => group(x) === k).sort(cmp).slice(0, 3)) : graded;
+      if (g.top && main.length < 12) return hold('계산 보류 — 반영교과별 석차등급 과목이 각 3개 이상 필요합니다.');
+      if (!g.top && sum(graded.concat(ungraded), x => x.credit) < 80) return hold('계산 보류 — 지역균형은 반영교과 80단위 이상이 필요합니다.');
+      if (!main.length) return needL();
+      const achievementOrder = (a, b) => a.achievement.localeCompare(b.achievement) || b.credit - a.credit;
+      const sorted = ungraded.sort(achievementOrder);
+      const chosen = g.top ? sorted.slice(0, 3) : sorted;
+      const boundary = g.top && chosen[2];
+      const tied = boundary ? sorted.slice(3).filter(x => achievementOrder(x, boundary) === 0) : [];
+      if (chosen.concat(tied).some(x => !x.professional && x.achievement !== 'A' && !ratioOK(x))) return hold('계산 보류 — 진로선택 B·C의 학생비율 입력이 필요합니다. 전문교과는 줄 끝에 전문을 붙여 주세요.');
+      const cv = x => {
+        if (x.professional) return [1, 2, 4, 6, 8]['ABCDE'.indexOf(x.achievement)];
+        if (x.achievement === 'A') return 1;
+        const ratio = x.achievement === 'B' ? x.ratio[1] + x.ratio[2] : x.ratio[2];
+        return ratio > 89 ? 1 : ratio > 60 ? 2 : 4;
+      };
+      if (tied.length && new Set(chosen.filter(x => achievementOrder(x, boundary) === 0).concat(tied).map(cv)).size > 1) {
+        return hold('계산 보류 — 진로선택 3과목 경계의 성취도와 단위가 같고 변환등급이 다릅니다.');
+      }
+      const applied = chosen.map(x => ({ ...x, grade: cv(x) }));
+      return ok(r(wavg(main.concat(applied), P), 2));
+    }
+
+    const pool = eligible(g.kind === 'eulji-all' ? groups : g.deptGroups[variant] || []);
+    if (g.kind === 'anyang-top' && !variant) return hold('계산 보류 — 아리학생부교과 모집단위명을 입력해 주세요.');
+    if (!pool.length) return hold(NEED_TAG);
+    if (g.kind === 'eulji-all') {
+      const credits = sum(pool, x => x.credit);
+      const score = r(wavg(pool, P) * (credits < 80 ? 0.94 : 1), 2);
+      return ok(r(score * 10, 2), credits < 80 ? `반영 ${credits}단위, 점수표에 0.94 적용.` : `반영 ${credits}단위.`);
+    }
+    const limit = variant === '자유전공' ? 15 : 12;
+    if (pool.length < limit) return hold(`계산 보류 — 반영과목이 ${limit}개 미만일 때의 산식이 요강에 없습니다.`);
+    const top = topTie(pool, limit, P, xs => wavg(xs, P));
+    if (top.ambiguous) return hold('계산 보류 — 상위 과목 경계에서 같은 등급의 이수단위에 따라 점수가 달라집니다.');
+    return ok(r(top.value, 2));
+  }
+
   if (g.kind === 'topn') {   // 교과 묶음별 상위 n과목 점수 평균(부족분은 missPoint) × 비율 → A, 진로선택 상위 n과목 → B. (A×aMul + B×bMul) × 이수단위 가중치. 설정은 모두 자료(g)에 있다
     const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
     if (!all9.length) return needL();
