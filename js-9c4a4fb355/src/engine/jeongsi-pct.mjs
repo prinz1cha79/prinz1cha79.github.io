@@ -25,23 +25,43 @@ export function pctConvert(unit, stu, ds, h) {
   if (nTam < (j.tam === 'top1' ? 1 : 2)) return no(j.tam === 'top1' ? '탐구 성적이 필요합니다' : '탐구 2과목 성적이 필요합니다');
   const ko = val(stu.ko, kind.ko), ma0 = val(stu.ma, kind.ma);
   if (ko == null || ma0 == null) return no('국어·수학 성적이 필요합니다');
-  const ma = ma0 * (/미적|기하/.test(stu.ma.sel || '') ? 1 + (j.mathAdv || 0) : 1);
+  const adv = /미적|기하/.test(stu.ma.sel || '');
+  let ma = ma0 * (adv ? 1 + (j.mathAdv || 0) : 1);
+  if (j.mathAll) ma = Math.min(100, ma0 * (1 + j.mathAll));   // 선택과목과 무관한 수학 가산(100 상한)
+  if (j.advTopOnly && adv) {   // 수학이 우수 영역일 때만 가산
+    if (ma0 >= ko) ma = ma0 * (1 + j.advTopOnly);
+    else if (ma0 * (1 + j.advTopOnly) > ko) return no('수학 가산점을 영역 순위를 정하기 전에 적용하는지 요강에 없어 이 점수에서는 계산하지 않습니다');
+  }
   const have = tv.filter(v => v != null);
   const ta = j.tam === 'top1' ? Math.max(...have) : j.tam === 'sum2' ? tv[0] + tv[1] : (tv[0] + tv[1]) / 2;
-  const v = { ko, ma, en, ta }, name = { ko: '국', ma: '수', en: '영', ta: '탐' };
-  let sum = 0; const sel = [];
-  for (const gr of j.pick) {
-    const ord = gr.of.map(x => [x, v[x]]).sort((a, b) => b[1] - a[1]);
-    ord.forEach(([x, val2], i) => { const w = gr.w[i] || 0; if (w) { sum += val2 * w / 100; sel.push(name[x]); } });
+  const v = { ko, ma, en, ta }, name = { ko: '국', ma: '수', en: '영', ta: '탐', hi: '한' };
+  if (j.hiArea) v.hi = j.hiArea[stu.hi - 1];
+  // j.alts: 반영비율 조합이 여러 개면 높은 점수. gr.must: 반드시 반영하는 영역(나머지 자리는 of 에서 높은 순). gr.rest: 앞 묶음에서 쓴 영역은 제외.
+  const pickSum = (val, picks) => {
+    let t = 0; const used = [], keys = [];
+    for (const gr of picks) {
+      let ord = gr.of.filter(x => !(gr.rest && keys.includes(x))).map(x => [x, val[x]]).sort((a, b) => b[1] - a[1]);
+      if (gr.must) ord = [...ord.slice(0, gr.w.length - gr.must.length), ...gr.must.map(x => [x, val[x]])].sort((a, b) => b[1] - a[1]);
+      ord.forEach(([x, val2], i) => { const w = gr.w[i] || 0; if (w) { t += val2 * w / 100; used.push(name[x]); keys.push(x); } });
+    }
+    return { t, used };
+  };
+  let sum = -Infinity, sel = [];
+  for (const picks of j.alts || [j.pick]) {
+    const r = pickSum(v, picks);
+    if (r.t > sum) { sum = r.t; sel = r.used; }
   }
+  if (j.baseRound != null) sum = Math.round(sum * 10 ** j.baseRound + 1e-7) / 10 ** j.baseRound;
   const sciP = tams.filter(t => t && isSci(t.sub) && t.p != null).map(t => t.p);
   let addSci = j.sciTop && sciP.length ? Math.max(...sciP) * j.sciTop : 0;
   if (j.sciBoth && tams.every(t => isSci(t.sub))) {   // 과탐 2과목: 탐구 환산점수의 일정 비율 가산
-    const w = j.pick.reduce((a, gr) => a + (gr.of.includes('ta') ? gr.w[0] : 0), 0);
+    const w = (j.pick || j.alts[0]).reduce((a, gr) => a + (gr.of.includes('ta') ? gr.w[0] : 0), 0);
     addSci += ta * w / 100 * j.mult * j.sciBoth;
   }
-  const k = 10 ** (j.floor || j.round || 2);
-  const total = (sum * j.mult + hist + enAdd + addSci) * (j.factor || 1);
+  const k = 10 ** (j.floor ?? j.round ?? 2);
+  const addM = j.mathAdd && adv && sel.includes('수') ? ma0 * j.mathAdd : 0;
+  let total = (sum * j.mult + hist + enAdd + addSci + addM) * (j.factor || 1);
+  if (j.cap != null) total = Math.min(total, j.cap);
   R.conv = (j.floor ? Math.floor(total * k + 1e-7) : Math.round(total * k + 1e-7)) / k;
   R.sel = sel; R.parts = { base: sum * j.mult, addE: enAdd, addH: hist, addSci };
   if (j.note) R.notes.push(j.note);

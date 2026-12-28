@@ -60,6 +60,8 @@ function ratioText(s) {
   if (s.w) return `국×${s.w.ko}·수×${s.w.ma}·탐 2과목 합×${s.w.ta}`;
   if (s.sk) return s.sk.alts.map(c => `${c.label}: 국×${c.ko}·수×${c.ma}·탐×${c.ta}·영×${c.en}`).join(' 또는 ');
   if (s.yv) return ({ I: '유형Ⅰ: 국×1.5+수+영+탐 2과목 합', II: '유형Ⅱ: 국+수×1.5+영+탐 합×1.5', III: '유형Ⅲ: 국+수+영+탐 평균' })[s.yv.type] || '';
+  if (s.j && s.j.alts) return s.j.alts.map(a => ratioText({ j: { pick: a } })).join(' 또는 ') + ' 중 높은 점수';
+  if (s.j && s.j.pick && s.j.pick.some(g => g.must)) return s.j.pick.map(g => `${g.must.map(x => AREA[x]).join('·')} 필수 + ${g.of.map(x => AREA[x]).join('·')} 중 높은 ${g.w.length - g.must.length}개, 점수 순 ${g.w.join('·')}`).join(' / ');
   if (s.j && s.j.pick) return s.j.pick.map(g => { const w = g.w.filter(x => x), n = g.of.map(k => AREA[k]).join('·'); return g.of.length === 1 ? `${n} ${w[0]}` : `${n} 중 점수 높은 순 ${w.join('·')}`; }).join(' / ');
   const r = s.ratio || {};
   return ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / ');
