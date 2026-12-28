@@ -4,6 +4,7 @@ import { extraGyogwa } from './susi-extra.mjs';
 import { extra512, subjectGroup } from './susi-512.mjs';
 import { batchGyogwa } from './susi-batch-2027.mjs';
 import { nextGyogwa } from './susi-next-2027.mjs';
+import { reviewGyogwa } from './susi-review-2027.mjs';
 import { TAM_SUB } from './student.mjs';
 export function programFor(rules, { univ, type }) {
   return (rules.programs || []).find(p => p.univ === univ && p.type === type) || null;
@@ -38,7 +39,7 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   let areas = rule.areas;
   const entries = [stu.t1, stu.t2];
   let tams = entries.map(t => t?.g).filter(x => x != null);
-  if (rule.tamGroup) {
+  if (rule.tamGroup && !rule.skipTam) {
     const allowed = rule.tamGroup === 'science' ? scienceSubjects : academicSubjects;
     if (entries.some(t => t?.g != null && !academicSubjects.has(subjectKey(t.sub)) && !t.sub?.startsWith('직업'))) return pending('탐구 선택과목을 입력해 주세요.');
     const selected = entries.filter(t => allowed.has(subjectKey(t?.sub)));
@@ -110,6 +111,7 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
   if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
   if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
   if (program.gyogwa.deptScoped && !program.deptOnly.some(name => target === name)) return pending('해당 전형의 모집단위를 확인해 주세요.');
+  if (program.gyogwa.method === 'review-2027') return reviewGyogwa(program, naesin ?? {}, target);
   const scope = program.gyogwa.deptVariants;
   const exact = String(dept || '').normalize('NFKC').replace(/\s+/g, '');
   const variant = program.gyogwa.method === 'next-2027' && scope && Object.hasOwn(scope, exact)
