@@ -72,3 +72,21 @@ export function susiGyogwaReport(student, susiRules, { univ = '' } = {}) {
   }
   return { count: rows.length, rows, note: '요강으로 산식을 확인한 수시 전형의 교과 점수입니다. 참고 정보이며 합격 가능성 판단이 아닙니다.' };
 }
+
+// 화면 입력 줄 "학기,과목,등급,단위수[,교과]"(예: 1-1,국어,2,4)로 한 학생의 학기별 내신을 넣는다.
+// 기존 과목은 그대로 두고 같은 학기·과목만 바꾼다. 오류가 있으면 patch 는 null(아무것도 저장하지 않음). 원본 학생 객체는 바꾸지 않는다.
+export function applyTermLines(student, text) {
+  const errors = [], add = [];
+  String(text || '').split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim(); if (!line) return; const c = line.split(',').map(x => x.trim()), at = `${i + 1}번째 줄`;
+    if (c.length < 4 || c.length > 5) { errors.push(`${at}: "학기,과목,등급,단위수[,교과]" 형식으로 넣으세요`); return; }
+    const [term, name, g, u, group = ''] = c, grade = Number(g), credit = Number(u);
+    if (!term) { errors.push(`${at}: 학기가 비었습니다(예: 1-1)`); return; } if (!name) { errors.push(`${at}: 과목이 비었습니다`); return; }
+    if (!Number.isInteger(grade) || grade < 1 || grade > 9) { errors.push(`${at}: 등급은 1~9 정수`); return; }
+    if (!(credit > 0 && credit <= 20)) { errors.push(`${at}: 단위수는 0보다 크고 20 이하`); return; }
+    add.push({ name, term, group, kind: '', grade, credit, raw: null, avg: null, sd: null });
+  });
+  if (errors.length || !add.length) return { patch: null, errors: errors.length ? errors : ['넣을 줄이 없습니다'], added: 0 };
+  const old = ((student.naesin && student.naesin.subjects) || []).filter(x => !add.some(a => a.term === x.term && a.name === x.name)), subjects = [...old, ...add];
+  return { patch: { naesin: { ...(student.naesin || {}), subjects, avgGrade: avgGradeKorea(subjects) } }, errors: [], added: add.length };
+}

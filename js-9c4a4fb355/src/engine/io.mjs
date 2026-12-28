@@ -73,3 +73,13 @@ export function dedupeAgainst(state, rows) {
   for (const r of rows) { if (have.has(key(r))) skipped.push(r); else { have.add(key(r)); fresh.push(r); } }
   return { fresh, skipped };
 }
+
+// 반이동: 선택한 학생들의 반을 바꾼다(번호는 그대로). 새 반에 같은 번호가 이미 있으면 막는다. 원본 상태는 바꾸지 않는다
+export function moveStudents(state, ids, toClass) {
+  const c = Number(toClass); if (!Number.isInteger(c) || c < 1 || c > 99) throw new Error('이동할 반은 1~99 사이 정수여야 합니다');
+  const st = structuredClone(state), set = new Set(ids);
+  for (const id of set) if (!st.students.some(s => s.id === id)) throw new Error('학생을 찾을 수 없습니다: ' + id);
+  for (const s of st.students) if (set.has(s.id)) s.class = c;
+  const seen = new Map(); for (const s of st.students) { const k = s.class + '-' + s.no; if (s.no != null && s.no !== '' && seen.has(k)) throw new Error(`${s.class}반 ${s.no}번이 이미 있습니다(번호를 먼저 바꾸세요)`); seen.set(k, 1); }
+  return st;
+}

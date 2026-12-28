@@ -51,3 +51,15 @@ export function searchUnits(units, { univ = '', group = '', track = '', type = '
     .map(u => { const s = u.scoring, r = s.ratio || {}; return { id: u.id, univ: u.univ, group: u.group, track: u.track, type: u.type, dept: u.dept, use: s.use, area: s.area, tamCount: s.tamCount, ratio: ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / '), englishMode: s.englishMode, englishTable: s.englishTable, historyTable: s.historyTable, top: s.top, total: s.total, ref: u.source && u.source.ref, version: u.source && u.source.version }; });
 }
 export const unitsCsv = rows => csvOf(['대학', '군', '계열', '전형', '모집단위', '활용지표', '반영영역', '탐구수', '반영비율', '영어', '최저', '출처'], rows.map(r => [r.univ, r.group, r.track, r.type, r.dept, r.use, r.area, r.tamCount, r.ratio, r.englishMode, r.top, r.version]));
+
+export const EXAM_TERMS = [1, 2, 3].flatMap(y => [1, 2].flatMap(t => ['중간', '기말'].map(k => `${y}학년 ${t}학기 ${k}`)));
+// 석차% 위치 그래프(SVG 문자열): 과목마다 0~100% 막대에 등급 경계(누적 비율)와 내 위치 점. 왼쪽이 상위
+export function positionSvg(rows, scheme = 9) {
+  const R = (rows || []).filter(r => r && Number.isFinite(r.pct)); if (!R.length) return '';
+  const cum = CUM[scheme].slice(0, -1), W = 520, X0 = 70, X1 = 500, H = 28 + 30 * R.length, X = p => X0 + (X1 - X0) * Math.min(100, Math.max(0, p)) / 100;
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  let o = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="과목별 석차 위치">`;
+  cum.forEach((c, i) => { o += `<text x="${X(c).toFixed(1)}" y="12" font-size="10" text-anchor="middle">${i + 1}등급</text>`; });
+  R.forEach((r, i) => { const y = 28 + 30 * i; o += `<text x="4" y="${y + 4}" font-size="12">${esc(r.subject)}</text><rect x="${X0}" y="${y - 8}" width="${X1 - X0}" height="16" fill="#eef2f8"/>` + cum.map(c => `<line class="cut" x1="${X(c).toFixed(1)}" y1="${y - 8}" x2="${X(c).toFixed(1)}" y2="${y + 8}" stroke="#9aa7bd"/>`).join('') + `<circle cx="${X(r.pct).toFixed(1)}" cy="${y}" r="5" fill="#d9480f"/><text x="${(X(r.pct) + 8).toFixed(1)}" y="${y + 4}" font-size="11">${r.pct.toFixed(1)}%${r.grade ? ' · ' + r.grade + '등급' : ''}</text>`; });
+  return o + '</svg>';
+}
