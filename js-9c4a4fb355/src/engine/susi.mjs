@@ -1,3 +1,4 @@
+import { finalistGyogwa } from './susi-finalists-2027.mjs';
 // 수시 지원 분석: 수능최저 충족 판정, 지원 횟수·중복 점검, 시험·면접 날짜 겹침, 학생부 교과 환산(요강으로 확인한 대학만).
 import { adjustedGrade } from './naesin.mjs';
 import { extraGyogwa } from './susi-extra.mjs';
@@ -20,6 +21,12 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   if (!program) return { status: 'unsupported', label: '미지원 — 요강으로 확인한 전형이 아닙니다' };
   const target = deptName(dept);
   if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
+  if (program.gyogwa?.method === 'finalists-2027') {
+    if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
+    if (program.gyogwa.deptScoped && !program.deptOnly.includes(target)) return pending('전형별 모집단위를 확인해 주세요.');
+    if (program.gyogwa.kind === 'knue') return knueChoi(stu,target);
+    if (program.gyogwa.kind === 'yongin' && ![stu.ko?.g,stu.ma?.g,stu.en].every(validGrade)) return pending('국어·수학·영어 등급을 확인해 주세요.');
+  }
   if (program.deptOnly && !program.deptOnly.some(d => dept.includes(d)) && dept) return { status: 'unsupported', label: '미지원 — 이 모집단위는 요강 확인 대상이 아닙니다' };
   if (!program.choi || !program.choi.length) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
   const needCollege = program.choi.some(r => r.when && r.when.collegeOnly);
@@ -112,6 +119,7 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
   if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
   if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
   if (program.gyogwa.deptScoped && !program.deptOnly.some(name => target === name)) return pending('해당 전형의 모집단위를 확인해 주세요.');
+  if (program.gyogwa.method === 'finalists-2027') return finalistGyogwa(program, naesin ?? {}, target);
   if (program.gyogwa.method === 'review-2027') return reviewGyogwa(program, naesin ?? {}, target);
   const scope = program.gyogwa.deptVariants;
   const exact = String(dept || '').normalize('NFKC').replace(/\s+/g, '');
@@ -170,4 +178,23 @@ export function parseSubjectLines(text) {
 export function subjectLineText(x) {
   const k = subjectGroup(x.group), tail = [...(k ? [k] : x.math ? ['수'] : []), ...(x.common === true ? ['공통'] : x.common === false ? ['일선'] : []), ...(x.professional ? ['전문'] : []), ...(x.term ? [x.term] : [])];
   return x.achievement ? [x.achievement, x.credit, ...(x.ratio || []), ...(x.ratio && x.raw != null ? [x.raw] : []), ...tail].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...tail].join(',');
+}
+
+function knueChoi(stu,dept) {
+  const entries=[stu.t1,stu.t2];
+  const names=entries.map(x=>subjectKey(x?.sub));
+  const grades=[stu.ko?.g,stu.ma?.g,stu.en,stu.hi,...entries.map(x=>x?.g)];
+  if (!grades.every(validGrade) || new Set(names).size!==2 || names.some(n=>!academicSubjects.has(n))) {
+    return pending('국어·수학·영어·한국사와 서로 다른 사탐·과탐 두 과목의 이름과 등급을 확인해 주세요. 직탐은 별도 확인이 필요합니다.');
+  }
+  const majors={물리교육과:'물리학',화학교육과:'화학',생물교육과:'생명과학',지구과학교육과:'지구과학'};
+  const allScience=['수학교육과','환경교육과'].includes(dept);
+  const mathBonus=allScience||Object.hasOwn(majors,dept);
+  const choice=String(stu.ma?.sel??'').replace(/\s+/g,'');
+  if (mathBonus && !['미적분','기하','확률과통계'].includes(choice)) return pending('수학 선택과목을 확인해 주세요.');
+  const scienceBonus=allScience ? names.every(n=>scienceSubjects.has(n)) : Boolean(majors[dept]&&names.some(n=>n.startsWith(majors[dept])));
+  const adjustment=Number(mathBonus&&choice!=='확률과통계')+Number(scienceBonus);
+  const total=grades[0]+grades[1]+grades[2]+(grades[4]+grades[5])/2-adjustment;
+  return {status:'ok',ok:total<=12,sum:total,maxSum:12,pick:4,hanguksa:stu.hi,
+    label:'국어·수학·영어·탐구 4합 '+total+' (기준 12, 가산 '+adjustment+') '+(total<=12?'충족':'미충족')};
 }

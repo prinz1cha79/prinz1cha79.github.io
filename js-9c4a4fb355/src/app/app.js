@@ -68,7 +68,9 @@ function openEdit(id) {
   ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label><label>등급 ${inp(k + '_g', o.gradeInferred === false ? o.g : null, 60)}</label></div>`).join('')}
   <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수 · 한성대 전문교과는 D,3,수,전문 · 일부 대학은 교과 표시 국·영·수·사·과·한·기 필요 예: 2,4,국 · 제주대는 공통/일선도 2,4,국,공통 · 수원대·배재대는 학기도 2,4,국,2-1 · 배재대 제2외국어는 외, 한문은 한문 · 한남대 진로는 성취도·단위·A/B/C 비율·원점수·교과 예: A,3,35,35,30,91,국) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
   <label>고교 졸업 여부 ${sel('graduated', ['미입력', '졸업예정', '졸업'], s.naesin?.graduated === true ? '졸업' : s.naesin?.graduated === false ? '졸업예정' : '미입력')}</label>
-  <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대는 미인정 지각·조퇴·결과 합계 3회당 결석 1일 포함) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
+  <label><input name="completeTranscript" type="checkbox" ${s.naesin?.completeTranscript ? 'checked' : ''}> 반영 대상 전체 교과 성적을 입력함</label>
+  <label>봉사시간(한국교원대) ${inp('volunteerHours', s.naesin?.volunteerHours, 64)}</label>
+  <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대·송원대는 지각·조퇴·결과의 대학별 환산분 포함) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
     const area = (k, choice) => {
@@ -84,7 +86,7 @@ function openEdit(id) {
     const su = { ko: area('ko', 'sel'), ma: area('ma', 'sel'), en: n('en'), hi: n('hi'), t1: area('t1', 'sub'), t2: area('t2', 'sub'), l2: u.l2 };
     const avg = f.get('avg') === '' ? null : n('avg');
     const subjects = parseSubjectLines(String(f.get('subs') || ''));
-    try { state = updateStudent(state, id, { suneung: su, naesin: { ...(s.naesin || {}), avgGrade: avg, subjects, graduated: f.get('graduated') === '미입력' ? undefined : f.get('graduated') === '졸업', absent: f.get('absent') === '' || f.get('absent') == null ? null : n('absent') } }); save(); msg = '수정했습니다'; renderStu(); } catch (x) { $('#emsg').textContent = x.message; } };
+    try { state = updateStudent(state, id, { suneung: su, naesin: { ...(s.naesin || {}), avgGrade: avg, subjects, completeTranscript: f.has('completeTranscript'), volunteerHours: f.get('volunteerHours') === '' ? null : n('volunteerHours'), graduated: f.get('graduated') === '미입력' ? undefined : f.get('graduated') === '졸업', absent: f.get('absent') === '' || f.get('absent') == null ? null : n('absent') } }); save(); msg = '수정했습니다'; renderStu(); } catch (x) { $('#emsg').textContent = x.message; } };
 }
 function sampleText() {
   const rows = [['99', '1', '샘플가1', '언어와 매체', 128, 92, '', '미적분', 131, 95, '', 2, 2, '생명과학I', 63, 90, '', '지구과학I', 60, 85, '', '', '', 2.1, ''],
@@ -148,7 +150,7 @@ function renderSusi() {
   if (!curId || !state.students.find(s => s.id === curId)) curId = state.students[0].id;
   const so = state.students.find(s => s.id === curId), cs = toCalcStudent(so), P = susiRules.programs || [], dept = window._sd || '', col = window._sc || '';
   const rows = P.map(p => { const na = p.gyogwa ? susiNaesin(susiRules, so.naesin || {}, p, dept) : null;
-    const ch = (p.gyogwa?.method === 'next-2027' || (p.gyogwa?.method === 'batch-2027' && p.requireDept)) && na.status !== 'ok'
+    const ch = (p.gyogwa?.method === 'finalists-2027' || p.gyogwa?.method === 'next-2027' || (p.gyogwa?.method === 'batch-2027' && p.requireDept)) && na.status !== 'ok'
       ? { ok: null, label: na.label }
       : evaluateChoi(p, cs, dept, col);
     return `<div class="item"><div class="top"><div><span class="tag">${esc(p.category)}</span><span class="name">${esc(p.univ)} ${esc(p.type)}</span></div><button class="addapp" data-id="${p.id}">지원 목록에 담기</button></div>
