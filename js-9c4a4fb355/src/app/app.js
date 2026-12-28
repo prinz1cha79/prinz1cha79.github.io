@@ -73,7 +73,7 @@ function openEdit(id) {
   <label>봉사시간(한국교원대) ${inp('volunteerHours', s.naesin?.volunteerHours, 64)}</label>
   <label>2학년 미인정 결석일수(경동대, 지각·조퇴·결과 제외) ${inp('secondYearAbsent', s.naesin?.secondYearAbsent, 64)}</label>
   <label>질병 제외 결석일수(경일대) ${inp('nonIllnessAbsent', s.naesin?.nonIllnessAbsent, 64)}</label>
-  <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대·송원대는 지각·조퇴·결과의 대학별 환산분 포함 · 호남대는 졸업예정자 3-1까지, 졸업자 3학년 전체) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
+  <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대·송원대·예수대는 지각·조퇴·결과의 대학별 환산분 포함 · 호남대는 졸업예정자 3-1까지, 졸업자 3학년 전체) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
     const area = (k, choice) => {
@@ -155,7 +155,7 @@ function renderSusi() {
   const so = state.students.find(s => s.id === curId), cs = toCalcStudent(so), P = susiRules.programs || [], dept = window._sd || '', col = window._sc || '';
   const rows = P.map(p => { const na = p.gyogwa ? susiNaesin(susiRules, so.naesin || {}, p, dept) : null;
     const ch = na?.holdChoi ? { ok: null, label: '확인 필요: ' + na.holdChoi }
-      : (['finalists-2027','regional-2027'].includes(p.gyogwa?.method) || p.gyogwa?.method === 'next-2027' || (p.gyogwa?.method === 'batch-2027' && p.requireDept)) && na.status !== 'ok'
+      : (['finalists-2027','regional-2027','verified-2027'].includes(p.gyogwa?.method) || p.gyogwa?.method === 'next-2027' || (p.gyogwa?.method === 'batch-2027' && p.requireDept)) && na.status !== 'ok'
       ? { ok: null, label: na.label }
       : evaluateChoi(p, cs, dept, col);
     return `<div class="item"><div class="top"><div><span class="tag">${esc(p.category)}</span><span class="name">${esc(p.univ)} ${esc(p.type)}</span></div><button class="addapp" data-id="${p.id}">지원 목록에 담기</button></div>

@@ -1,3 +1,4 @@
+import { verifiedGyogwa, verifiedChoi } from './susi-verified-2027.mjs';
 import { regionalGyogwa } from './susi-regional-2027.mjs';
 import { finalistGyogwa } from './susi-finalists-2027.mjs';
 // 수시 지원 분석: 수능최저 충족 판정, 지원 횟수·중복 점검, 시험·면접 날짜 겹침, 학생부 교과 환산(요강으로 확인한 대학만).
@@ -22,6 +23,10 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   if (!program) return { status: 'unsupported', label: '미지원 — 요강으로 확인한 전형이 아닙니다' };
   const target = deptName(dept);
   if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
+  if (program.gyogwa?.method === 'verified-2027') {
+    if (!program.deptOnly.includes(target)) return pending('해당 전형의 모집단위를 확인해 주세요.');
+    return verifiedChoi(program, stu, target);
+  }
   if (program.gyogwa?.method === 'regional-2027') {
     if (program.gyogwa.holdDept?.some(name=>target.includes(name))) return pending(program.gyogwa.holdReason);
     if (program.gyogwa.deptScoped&&!program.deptOnly.includes(target)) return pending('전형별 모집단위와 지원 자격을 확인해 주세요.');
@@ -136,6 +141,7 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
   if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
   if (program.gyogwa.deptScoped && !program.deptOnly.some(name => target === name)) return pending('해당 전형의 모집단위를 확인해 주세요.');
   if (program.gyogwa.method === 'finalists-2027') return finalistGyogwa(program, naesin ?? {}, target);
+  if (program.gyogwa.method === 'verified-2027') return verifiedGyogwa(program, naesin ?? {}, target);
   if (program.gyogwa.method === 'regional-2027') return regionalGyogwa(program, naesin ?? {}, target);
   if (program.gyogwa.method === 'review-2027') return reviewGyogwa(program, naesin ?? {}, target);
   const scope = program.gyogwa.deptVariants;
