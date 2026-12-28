@@ -67,6 +67,7 @@ export function computeConversion(unit, stu, ds) {
   if (rq) {
     const why = [];
     if (rq.math && !/미적|기하/.test((stu.ma && stu.ma.sel) || '')) why.push('이 모집단위는 수학 미적분·기하 응시자만 지원할 수 있습니다');
+    if (rq.sci1 && !(isSci(stu.t1 && stu.t1.sub) || isSci(stu.t2 && stu.t2.sub))) why.push('이 모집단위는 과학탐구를 1과목 이상 응시해야 지원할 수 있습니다');
     if (rq.sci2 && !(isSci(stu.t1 && stu.t1.sub) && isSci(stu.t2 && stu.t2.sub))) why.push('이 모집단위는 과학탐구 2과목 응시자만 지원할 수 있습니다');
     if (why.length) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: why };
   }

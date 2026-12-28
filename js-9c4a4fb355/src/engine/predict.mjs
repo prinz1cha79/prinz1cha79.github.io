@@ -49,6 +49,15 @@ export function myPosition(rows, { univ = '', type = '', season = '', mine = {} 
 const AREA = { ko: '국', ma: '수', en: '영', ta: '탐' };
 // 반영비율 글: 고정 비율, 점수 높은 순 비율(j.pick), 계수식 두 개 중 높은 값(sk.alts)을 그대로 적는다
 function ratioText(s) {
+  if (s.w && s.w.hold) return '국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(계산 보류)';
+  if (s.w && s.w.ist) return '국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(Ⅱ 5% 가산)';
+  if (s.w && s.w.sch) return s.w.sch.med ? '800 + (국 20·수 30·영 30·탐 2과목 평균 20)×2' : '800 + (국·수·영 중 높은 2개 40%씩 + 탐 1과목 20%)×2';
+  if (s.w && s.w.wku) return s.w.wku.best ? '국·수 높은 표준점수 1개 + 영어 + 탐구 1과목' : `국×${s.w.wku.ko}·수×${s.w.wku.ma} + 영어 + 탐구 2과목(표·백 평균)`;
+  if (s.w && s.w.edu) return s.w.edu === 'snue' ? '국·수·탐(2과목) 표준점수 × 266.7/160' : '(국+수+영+탐 2과목) × 500/800 + 한국사';
+  if (s.w && s.w.pick) return `백분위 ${s.w.pick === 'ko' ? '국어' : '수학'} + 나머지(영어 환산·탐구 1과목 포함) 높은 2개 합`;
+  if (s.w && s.w.tam === 'mx') return `국 ${s.w.ko}·수 ${s.w.ma}·탐 ${s.w.ta}점(표준점수÷최고점)`;
+  if (s.w && s.w.kind === 'p') return `백분위 국×${s.w.ko}·수×${s.w.ma}·탐 ${s.w.best1 ? '우수 1과목' : '2과목 합'}×${s.w.ta}`;
+  if (s.w) return `국×${s.w.ko}·수×${s.w.ma}·탐 2과목 합×${s.w.ta}`;
   if (s.sk) return s.sk.alts.map(c => `${c.label}: 국×${c.ko}·수×${c.ma}·탐×${c.ta}·영×${c.en}`).join(' 또는 ');
   if (s.yv) return ({ I: '유형Ⅰ: 국×1.5+수+영+탐 2과목 합', II: '유형Ⅱ: 국+수×1.5+영+탐 합×1.5', III: '유형Ⅲ: 국+수+영+탐 평균' })[s.yv.type] || '';
   if (s.j && s.j.pick) return s.j.pick.map(g => { const w = g.w.filter(x => x), n = g.of.map(k => AREA[k]).join('·'); return g.of.length === 1 ? `${n} ${w[0]}` : `${n} 중 점수 높은 순 ${w.join('·')}`; }).join(' / ');
@@ -56,7 +65,7 @@ function ratioText(s) {
   return ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / ');
 }
 // 비고: 계산 보류 사유, 응시 조건, 가산 안내
-const memoText = s => [...(s.unsupported || []), ...(s.req && s.req.math ? ['수학 미적분·기하 필수'] : []), ...(s.req && s.req.sci2 ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
+const memoText = s => [...(s.unsupported || []), ...(s.req && s.req.math ? ['수학 미적분·기하 필수'] : []), ...(s.req && s.req.sci1 ? ['과학탐구 1과목 이상 필수'] : []), ...(s.w && s.w.note ? [s.w.note] : []), ...(s.req && s.req.sci2 ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
 // 정시 모집단위 검색(공식 확인된 2027 요강 규칙 자료): 대학·군·계열·전형유형·모집단위
 export function searchUnits(units, { univ = '', group = '', track = '', type = '', dept = '', tam = '' } = {}) {
   return units.filter(u => (!univ || u.univ.includes(univ)) && (!group || u.group === group) && (!track || u.track === track) && (!type || u.type.includes(type)) && (!dept || (u.dept || '').includes(dept) || (u.unitName || '').includes(dept)) && (!tam || String(u.scoring.tamCount) === tam))

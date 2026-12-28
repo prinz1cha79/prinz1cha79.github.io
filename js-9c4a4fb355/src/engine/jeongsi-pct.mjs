@@ -1,6 +1,7 @@
 // 영역 순위별 비율형 정시 산식(2027). 비율·환산표·가산 규칙은 모두 unit.scoring.j(자료)에 있고 여기에는 계산 방식만 둔다.
 // 점수 = Σ(묶음마다 점수 높은 순으로 비율 적용) × 배수 + 한국사 가감 + 영어 감점 + 탐구 최상위 과목 가산
 const isSci = s => /물리|화학|생명|지구/.test(s || '');
+const r4 = v => Math.round((v + 1e-10) * 10000) / 10000;
 export function pctConvert(unit, stu, ds, h) {
   const sc = unit.scoring, j = sc.j, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
   const no = m => ({ ...R, status: 'unsupported', reasons: [m] });
@@ -101,5 +102,133 @@ export function skkuConvert(unit, stu, ds, h) {
   }
   R.conv = best.total; R.sel = [best.label]; R.parts = { addH: -hist };
   R.notes.push('성균관대 산식: ' + best.label + ' 적용(두 식 중 높은 점수), 각 연산 소수 둘째 자리');
+  return R;
+}
+
+// 영역 점수 × 계수의 합(국립대 등 '점수 × 반영점수 ÷ 200' 꼴). sc.w = {ko,ma,ta:계수, tam:'bv'|'s'|'p', en[9], hist[9], sci:{rate,both}, cap, floor}
+// 과학기술원(KAIST·DGIST) 수능우수자: 국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(Ⅱ과목은 5% 가산). 변환표는 표준점수로 찾는다.
+function istConvert(unit, stu, R, no) {
+  const w = unit.scoring.w, ko = stu.ko.s, ma = stu.ma.s, tams = [stu.t1, stu.t2].map(t => ({ sub: String(t.sub || '').replace(/\s/g, '').replace('Ⅱ', 'II').replace('Ⅰ', 'I'), s: t.s }));
+  if (!/미적|기하/.test((stu.ma && stu.ma.sel) || '')) return no('수학 미적분 또는 기하를 응시해야 지원할 수 있습니다');
+  if (!tams.every(t => w.tamStd[t.sub]) || tams[0].sub === tams[1].sub) return no('과학탐구 2과목을 응시해야 지원할 수 있습니다');
+  if (w.diffField && tams[0].sub.replace(/I+$/, '') === tams[1].sub.replace(/I+$/, '')) return no('서로 다른 분야의 과학탐구 2과목을 응시해야 지원할 수 있습니다');
+  if (ko == null || ma == null || tams.some(t => t.s == null)) return no('국어·수학·탐구 2과목 표준점수가 필요합니다');
+  const en = w.en[stu.en - 1], hist = w.hist[stu.hi - 1];
+  if (en == null || hist == null) return no('영어·한국사 등급이 필요합니다');
+  let sum = ko + ma + en + hist, bonus = 0;
+  for (const t of tams) {
+    const tb = w.tamStd[t.sub], v = tb.t[t.s] != null ? tb.t[t.s] : tb.floor != null && t.s < tb.floor ? tb.t[tb.floor] : null;
+    if (v == null) return no('공지된 변환표준점수표에 없는 탐구 표준점수입니다');
+    sum += v; if (/II$/.test(t.sub)) bonus += v * 0.05;
+  }
+  R.conv = r4(sum + bonus); R.parts = { eng: en, hist, bonus: r4(bonus) };
+  if (w.note) R.notes.push(w.note);
+  return R;
+}
+export function wsumConvert(unit, stu, ds, h) {
+  const sc = unit.scoring, w = sc.w, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
+  const no = m => ({ ...R, status: 'unsupported', reasons: [m] });
+  if (w.hold) return no(w.hold);
+  if (w.ist) return istConvert(unit, stu, R, no);
+  if (w.tam === 'mx') return maxConvert(unit, stu, ds, R, no);
+  if (w.pick) return pickConvert(unit, stu, R, no);
+  if (w.sch) return schConvert(unit, stu, R, no);
+  if (w.wku) return wkuConvert(unit, stu, R, no);
+  if (w.edu) return eduConvert(unit, stu, R, no);
+  const eng = w.en[stu.en - 1], hist = w.hist[stu.hi - 1];
+  if (w.minMsg && (w.en[stu.en - 1] === null || w.hist[stu.hi - 1] === null)) return no(w.minMsg);
+  if (eng == null || hist == null) return no('영어·한국사 등급이 필요합니다');
+  const b = w.tam === 'bv' ? ds && ds.bv && ds.bv[sc.bv && sc.bv.key] : null;
+  if (w.tam === 'bv' && !b) return no('탐구 변환표준점수표가 자료에 없어 계산하지 않습니다');
+  const tams = [stu.t1, stu.t2], tv = tams.map(t => (w.tam === 'bv' ? (t.p == null ? null : h.bvLookup(b, t.p, isSci(t.sub)).v) : w.tam === 's' ? t.s : t.p));
+  const ko = w.kind === 'p' ? stu.ko.p : stu.ko.s, ma = w.kind === 'p' ? stu.ma.p : stu.ma.s;
+  if (ko == null || ma == null || tv.some(v => v == null)) return no('국어·수학·탐구 점수가 필요합니다');
+  if (w.sci && w.sci.mixedHold && tams.filter(t => isSci(t.sub)).length === 1) return no(w.sci.mixedHold);
+  const ac = x => (w.acap != null ? Math.min(x, w.acap) : x); // 영역별 상한
+  let v = ac(ko * w.ko) + ac(ma * w.ma) + ac((w.best1 ? Math.max(tv[0], tv[1]) : tv[0] + tv[1]) * w.ta) + eng + hist, bonus = 0;
+  if (w.sci) { const sci = tams.map(t => isSci(t.sub)); if (!w.sci.both || (sci[0] && sci[1])) tv.forEach((x, i) => { if (sci[i]) bonus += x * w.sci.rate; }); }
+  if (w.math && /미적|기하/.test((stu.ma && stu.ma.sel) || '')) bonus += ma * w.ma * w.math;
+  v += bonus;
+  if (w.cap != null) v = Math.min(v, w.cap);
+  R.conv = w.floor != null ? Math.floor(v * 10 ** w.floor + 1e-6) / 10 ** w.floor : w.round != null ? Math.round(v * 10 ** w.round + 1e-6) / 10 ** w.round : r4(v);
+  R.parts = { eng, hist, bonus: r4(bonus) };
+  if (w.note) R.notes.push(w.note);
+  return R;
+}
+
+// 표준점수 ÷ 그 해 영역·과목 최고점 방식(경상국립대 요강 34쪽). 영역 점수는 다섯째 자리까지(여섯째 절사), 총점은 둘째 자리(셋째 반올림).
+function maxConvert(unit, stu, ds, R, no) {
+  const w = unit.scoring.w, MX = (ds && ds.mx) || {}, f5 = v => Math.floor(v * 1e5 + 1e-6) / 1e5;
+  const eng = w.en[stu.en - 1];
+  if (eng == null) return no('영어 등급이 필요합니다');
+  const tams = [stu.t1, stu.t2], sub = t => String(t.sub || '').replace(/[\s·]/g, '').replace(/Ⅱ/g, 'II').replace(/Ⅰ/g, 'I');
+  if (w.ko && stu.ko.s == null || w.ma && stu.ma.s == null || tams.some(t => t.s == null)) return no('국어·수학·탐구 표준점수가 필요합니다');
+  if (w.ko && !MX['국어'] || w.ma && !MX['수학'] || tams.some(t => !MX[sub(t)])) return no('표준점수 최고점이 자료에 없어 계산하지 않습니다(직업탐구 등)');
+  const ko = w.ko ? f5(w.ko * stu.ko.s / MX['국어']) : 0, ma = w.ma ? f5(w.ma * stu.ma.s / MX['수학']) : 0;
+  const tam = f5(w.ta * (tams[0].s / MX[sub(tams[0])] + tams[1].s / MX[sub(tams[1])]) / 2);
+  const subs = tams.map(sub), bonus = w.sci2bonus && tams.every(t => isSci(t.sub)) && subs.some(x => /II$/.test(x)) ? f5(tam * w.sci2bonus) : 0;
+  R.conv = Math.round((ko + ma + eng + tam + bonus) * 100 + 1e-6) / 100;
+  R.parts = { eng, bonus };
+  return R;
+}
+
+// 기준 영역 1개 + 나머지(영어 환산 포함, 탐구는 높은 1과목) 가운데 높은 2개의 합(한남대 요강 29쪽). 한국사 가점을 더해도 만점을 넘지 않는다.
+function pickConvert(unit, stu, R, no) {
+  const w = unit.scoring.w, eng = w.en[stu.en - 1], hist = w.hist[stu.hi - 1], base = stu[w.pick];
+  if (eng == null || hist == null) return no('영어·한국사 등급이 필요합니다');
+  const tams = [stu.t1.p, stu.t2.p].filter(v => v != null), other = w.pick === 'ko' ? stu.ma.p : stu.ko.p;
+  if (base.p == null || other == null || !tams.length) return no('국어·수학·탐구 백분위가 필요합니다');
+  const top = [other, eng, Math.max(...tams)].sort((a, b) => b - a);
+  R.conv = Math.round(Math.min(base.p + top[0] + top[1] + hist, w.cap) * 100 + 1e-6) / 100;
+  R.parts = { eng, hist };
+  return R;
+}
+
+// 순천향대 정시 요강 42쪽. 800 + [가중 백분위] × 2. 한국사는 점수에 넣지 않는다.
+function schConvert(unit, stu, R, no) {
+  const w = unit.scoring.w, en = w.en[stu.en - 1], adv = /미적|기하/.test((stu.ma && stu.ma.sel) || '');
+  if (en == null) return no('영어 등급이 필요합니다');
+  const ko = stu.ko.p, ma = stu.ma.p == null ? null : stu.ma.p * (w.sch.math && adv ? 1.1 : 1), tams = [stu.t1, stu.t2].filter(t => t.p != null);
+  if (ko == null || ma == null || !tams.length) return no('국어·수학·탐구 백분위가 필요합니다');
+  let part;
+  if (w.sch.med) {
+    if (tams.length < 2) return no('탐구 2과목 백분위가 필요합니다');
+    part = ko * 0.2 + ma * 0.3 + en * 0.3 + tams.reduce((n, t) => n + t.p * (isSci(t.sub) ? 1.1 : 1), 0) / 2 * 0.2;
+  } else {
+    const top = [ko, ma, en].sort((a, b) => b - a);
+    part = (top[0] + top[1]) * 0.4 + Math.max(...tams.map(t => t.p)) * 0.2;
+  }
+  R.conv = Math.round((800 + part * 2) * 10000 + 1e-6) / 10000;
+  return R;
+}
+
+// 원광대 정시 요강 29쪽. 국·수는 표준점수, 탐구는 과목별 0.5×(표준점수+백분위), 영어·한국사는 등급 점수.
+function wkuConvert(unit, stu, R, no) {
+  const w = unit.scoring.w, c = w.wku, en = w.en[stu.en - 1], hist = w.hist[stu.hi - 1];
+  if (en == null || hist == null) return no('영어·한국사 등급이 필요합니다');
+  const tams = [stu.t1, stu.t2].filter(t => t.s != null && t.p != null).map(t => 0.5 * (t.s + t.p));
+  if (stu.ko.s == null || stu.ma.s == null || tams.length < c.n) return no('국어·수학 표준점수와 탐구 표준점수·백분위가 필요합니다');
+  const km = c.best ? Math.max(stu.ko.s, stu.ma.s) : stu.ko.s * c.ko + stu.ma.s * c.ma;
+  const tam = c.n === 1 ? Math.max(...tams) : tams[0] + tams[1];
+  R.conv = Math.round((km + tam + en + hist) * 10000 + 1e-6) / 10000;
+  R.parts = { eng: en, hist };
+  return R;
+}
+
+// 서울교대(14쪽): (국·수·탐 2과목 합 표준점수)×266.7/160, 영역별 266.7 상한·다섯째 자리 반올림, 영어·한국사는 최저학력기준만.
+// 공주교대(5~6쪽): (국+수+영 환산+탐 2과목 표준점수)×500/800 둘째 자리 반올림 + 한국사 가산점.
+function eduConvert(unit, stu, R, no) {
+  const w = unit.scoring.w, ko = stu.ko.s, ma = stu.ma.s, t = [stu.t1.s, stu.t2.s];
+  if (ko == null || ma == null || t.some(v => v == null)) return no('국어·수학·탐구 2과목 표준점수가 필요합니다');
+  if (w.edu === 'snue') {
+    if (!(stu.en <= 3 && stu.hi <= 4)) return no('수능최저학력기준(영어 3등급·한국사 4등급 이내) 미충족');
+    const area = v => r4(Math.min(v * 266.7 / 160, 266.7));
+    R.conv = r4(area(ko) + area(ma) + area(t[0] + t[1]));
+    return R;
+  }
+  const en = w.en[stu.en - 1], hist = w.hist[stu.hi - 1];
+  if (en == null || hist == null) return no('영어·한국사 등급이 필요합니다');
+  R.conv = r4(Math.round((ko + ma + en + t[0] + t[1]) * 500 / 800 * 100 + 1e-6) / 100 + hist);
+  R.parts = { eng: en, hist };
   return R;
 }
