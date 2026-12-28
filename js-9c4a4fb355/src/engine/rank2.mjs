@@ -49,3 +49,12 @@ export function jinhakStats(rows) {
   return { n: rows.length, byUniv: [...by.values()].sort((a, b) => b.total - a.total || a.univ.localeCompare(b.univ)), naesinDist: dist, note: '입력한 졸업생 자료(빈 양식에 채운 것)만 집계합니다. 가상 자료로만 시험하세요. 합격 가능성 판단이 아닙니다.' };
 }
 export function sampleJinhak() { const U = [['가상대A', '교과', '가상학과', '수시'], ['가상대B', '종합', '가상학과', '수시'], ['가상대C', '일반', '가상학과', '정시']]; return JINHAK_COLUMNS.join(',') + '\n' + Array.from({ length: 24 }, (_, i) => { const u = U[i % 3], n = 1 + (i % 8) * 0.9; return ['2026', '가명' + (i + 1), u[3], u[0], u[1], u[2], n < 4 ? '합격' : n < 6 ? '예비' : '불합격', n.toFixed(1), (n + 0.4).toFixed(1), i % 2 ? '자연' : '인문'].join(','); }).join('\n'); }
+
+// 학기별 평균등급 추이 꺾은선 그래프(SVG 문자열). 등급은 위쪽이 1등급. 점이 2개 미만이면 빈 문자열
+export function trendSvg(rows) {
+  const R = (rows || []).filter(r => r && Number.isFinite(r.avg)); if (R.length < 2) return '';
+  const W = 60 + 80 * (R.length - 1) + 40, H = 180, X = i => 50 + 80 * i, Y = g => 20 + (Math.min(9, Math.max(1, g)) - 1) / 8 * (H - 60);
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const line = R.map((r, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(r.avg).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="학기별 평균등급 추이"><path d="${line}" fill="none" stroke="#2a6fdb" stroke-width="2"/>` + R.map((r, i) => `<circle cx="${X(i)}" cy="${Y(r.avg).toFixed(1)}" r="4" fill="#2a6fdb"/><text x="${X(i)}" y="${(Y(r.avg) - 8).toFixed(1)}" font-size="11" text-anchor="middle">${r.avg.toFixed(2)}</text><text x="${X(i)}" y="${H - 8}" font-size="11" text-anchor="middle">${esc(r.term)}</text>`).join('') + '<text x="4" y="14" font-size="10">1등급</text><text x="4" y="' + (H - 44) + '" font-size="10">9등급</text></svg>';
+}

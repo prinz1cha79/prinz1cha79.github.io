@@ -57,6 +57,12 @@ function resolveBonus(rules, stu) {
 import { SPECIAL } from './univ-special.mjs';
 export function computeConversion(unit, stu, ds) {
   const sc0 = unit.scoring || {};
+  if (sc0.tamConvKey) {   // 입학처가 공지한 탐구 변환표준점수(백분위→점수)로 탐구 점수를 바꿔 계산
+    const T = ds.tamConv && ds.tamConv[sc0.tamConvKey]; if (!T) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: ['탐구 변환표준점수 표가 자료에 없어 계산하지 않습니다'] };
+    const cv = t => { const tb = isSci(t.sub) ? T.sci : T.soc, v = tb && tb[t.p]; return v == null ? null : { ...t, s: v }; };
+    const a = cv(stu.t1), c = cv(stu.t2); if (!a || !c) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: ['탐구 백분위로 변환표준점수를 찾지 못했습니다(직업탐구 등 입력 불가)'] };
+    return computeConversion({ ...unit, scoring: { ...sc0, tamConvKey: null } }, { ...stu, t1: a, t2: c }, ds);
+  }
   if (sc0.formula && SPECIAL[sc0.formula]) return SPECIAL[sc0.formula](unit, stu, ds, { bvLookup });
   if (sc0.alts && sc0.alts.length && !(sc0.unsupported && sc0.unsupported.length)) {   // 유형 여러 개 중 높은 점수
     let best = null;
