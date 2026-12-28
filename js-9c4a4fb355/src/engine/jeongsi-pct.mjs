@@ -24,10 +24,10 @@ export function pctConvert(unit, stu, ds, h) {
     return v == null ? null : Math.min(j.areaCap ?? Infinity, v * (1 + rate));   // areaCap: 가산 후 영역 만점 상한
   });
   const nTam = tv.filter(v => v != null).length;
-  if (nTam < (j.tam === 'split' ? 0 : j.tam === 'top1' ? 1 : 2)) return no(j.tam === 'top1' ? '탐구 성적이 필요합니다' : '탐구 2과목 성적이 필요합니다');
+  if (nTam < (j.tam === 'split' || j.tam === 'avg2o' ? 0 : j.tam === 'top1' ? 1 : 2)) return no(j.tam === 'top1' ? '탐구 성적이 필요합니다' : '탐구 2과목 성적이 필요합니다');
   const ko = val(stu.ko, kind.ko), ma0 = val(stu.ma, kind.ma);
   if (ko == null || ma0 == null) return no('국어·수학 성적이 필요합니다');
-  const adv = /미적|기하/.test(stu.ma.sel || '');
+  const adv = (j.advRe ? new RegExp(j.advRe) : /미적|기하/).test(stu.ma.sel || '');
   let ma = ma0 * (adv ? 1 + (j.mathAdv || 0) : 1);
   if (j.mathAll) ma = Math.min(100, ma0 * (1 + j.mathAll));   // 선택과목과 무관한 수학 가산(100 상한)
   if (j.advTopOnly && adv) {   // 수학이 우수 영역일 때만 가산
@@ -37,7 +37,7 @@ export function pctConvert(unit, stu, ds, h) {
   if (j.mathStat != null && /확/.test(stu.ma.sel || '')) ma *= j.mathStat;
   if (j.areaCap != null) ma = Math.min(ma, j.areaCap);
   const have = tv.filter(v => v != null);
-  const ta = j.tam === 'top1' ? Math.max(...have) : j.tam === 'sum2' ? tv[0] + tv[1] : (tv[0] + tv[1]) / 2;
+  const ta = j.tam === 'top1' ? Math.max(...have) : j.tam === 'sum2' ? tv[0] + tv[1] : j.tam === 'avg2o' && nTam < 2 ? 0 : (tv[0] + tv[1]) / 2;   // avg2o: 탐구 1과목 응시는 반영하지 않음
   const v = { ko, ma, en, ta }, name = { ko: '국', ma: '수', en: '영', ta: '탐', hi: '한' };
   if (j.hiArea) v.hi = j.hiArea[stu.hi - 1];
   if (j.tam === 'split') { v.t1 = tv[0] ?? 0; v.t2 = tv[1] ?? 0; name.t1 = '탐1'; name.t2 = '탐2'; }   // 탐구 두 과목을 따로 한 영역씩 고르는 대학
@@ -56,6 +56,8 @@ export function pctConvert(unit, stu, ds, h) {
     const r = pickSum(v, picks);
     if (r.t > sum) { sum = r.t; sel = r.used; }
   }
+  // j.advSafe: 수학 가산을 영역 선택 전에 더하는지 요강 문장이 분명하지 않을 때, 가산 때문에 수학이 새로 선택되면 계산하지 않는다.
+  if (j.advSafe && adv && sel.includes('수') && !(j.alts || [j.pick]).some(picks => pickSum({ ...v, ma: ma0 }, picks).used.includes('수'))) return no('수학 가산점을 영역 선택 전에 더하는지 요강에 없어, 가산 때문에 선택 영역이 바뀌는 이 점수에서는 계산하지 않습니다');
   // j.sciUnk [1과목, 2과목]: 과탐 가산을 어느 점수에 곱하는지 요강에 없을 때, 가산이 결과를 바꾸면 계산하지 않는다.
   const nSci = tams.filter(t => t && isSci(t.sub)).length;
   if (j.sciUnk && nSci) {
@@ -69,6 +71,10 @@ export function pctConvert(unit, stu, ds, h) {
     const w = (j.pick || j.alts[0]).reduce((a, gr) => a + (gr.of.includes('ta') ? gr.w[0] : 0), 0);
     addSci += ta * w / 100 * j.mult * j.sciBoth;
   }
+  // 정액 가산: advFlat(미적분·기하), sciFlat(과탐 과목당), sciBothAdd(과탐 2과목이고 탐구가 반영 영역일 때)
+  if (j.advFlat && adv) addSci += j.advFlat;
+  if (j.sciFlat) addSci += j.sciFlat * nSci;
+  if (j.sciBothAdd && nSci === 2 && sel.includes('탐')) addSci += j.sciBothAdd;
   const k = 10 ** (j.floor ?? j.round ?? 2);
   const addM = j.mathAdd && adv && sel.includes('수') ? ma0 * j.mathAdd : 0;
   let total = (sum * j.mult + (j.base || 0) + hist + enAdd + addSci + addM) * (j.factor || 1);

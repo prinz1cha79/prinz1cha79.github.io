@@ -64,6 +64,30 @@ export function extra512(program, naesin) {
     }
     return ok(r((A * g.aMul + B * (g.bMul || 0) + (g.base || 0)) * C, d), `일반 ${A}${g.career ? ' · 진로 ' + B : ''}${note}.`);
   }
+  if (g.kind === 'pool') {   // 교과 묶음별 상위 n과목 + 진로선택 상위 n과목을 모아 단위 가중 평균 → 기본점수 + 평균×배수. careerMode 'ratioGrade'는 성취도별 학생비율로 환산석차등급(교통대 요강 53쪽)
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
+    if (!all9.length) return needL();
+    if (!tagged(all9) || !tagged(ach)) return hold(NEED_TAG);
+    const gradeTop = c => [4, 11, 23, 40, 60, 77, 89, 96, 100].findIndex(v => c <= v + 1e-9) + 1;
+    let careerPt = x => g.careerPoints[x.achievement];
+    if (g.careerMode === 'ratioGrade') {
+      const pool = ach.filter(x => g.career.of.includes(x.g));
+      if (pool.some(x => !Array.isArray(x.ratio) || x.ratio.length !== 3 || x.ratio.some(v => !(v >= 0)) || Math.abs(x.ratio[0] + x.ratio[1] + x.ratio[2] - 100) > 0.5)) return hold('진로선택 과목은 "성취도,단위수,A비율,B비율,C비율"(예: A,3,20,40,40)로 넣어야 계산됩니다(A 과목도 필요)');
+      careerPt = x => { const [a, b] = x.ratio; const gr = x.achievement === 'A' ? 1 + a / 100 : x.achievement === 'B' ? gradeTop(a) + (a + b) / 100 : gradeTop(a + b) + 1; return 100 - (gr - 1) * g.careerStep; };
+    }
+    const run = dir => {
+      const take = (list, pt, n) => list.map(x => ({ credit: x.credit, pt: pt(x) })).sort((a, b) => b.pt - a.pt || dir * (b.credit - a.credit)).slice(0, n);
+      const got = g.sets.flatMap(m => take(all9.filter(x => m.of.includes(x.g)), P, m.n)).concat(g.career ? take(ach.filter(x => g.career.of.includes(x.g)), careerPt, g.career.n) : []);
+      return got.length ? wavg(got, x => x.pt) : null;
+    };
+    const avg = run(1);
+    if (avg == null) return hold(NEED_TAG);
+    if (!g.tieByCredit && Math.abs(avg - run(-1)) > 1e-9) return hold('계산 보류 — 점수가 같은 과목의 단위수에 따라 결과가 달라집니다(요강에 선택 순서 없음)');
+    let k = 1, note = '';
+    if (g.bonus) { const units = sum(all9.concat(ach).filter(x => g.bonus.of.includes(x.g)), x => x.credit); if (units >= g.bonus.min) { k = 1 + g.bonus.rate; note = ` · 이수단위 ${units} → 가산 ${g.bonus.rate * 100}%`; } }
+    const score = (g.base || 0) + avg * k * g.mult;
+    return ok(r(Math.min(score, g.cap ?? Infinity), 2), `반영과목 평균 ${r(avg, 4)}${note}.`);
+  }
   if (g.kind === 'wavg9') {   // 석차등급 과목 점수의 단위 가중 평균 × wMain + 진로선택 평균 × wCareer. 진로가 없으면 일반과목 100%. 없는 교과는 9등급·정해진 단위로 채운다
     const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
     if (!all9.length) return needL();
