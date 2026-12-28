@@ -79,6 +79,8 @@ function computeOne(unit, stu, ds) {
   const ratio = { 국: ra.ko || 0, 수: rm || 0, 영: ra.en || 0, 탐: ra.ta || 0 };
   const use = sc.use || '백', stot = sc.total || 1000, kS = sc.scale || 1, MX = ds.mx;
   const subMax = s => (MX && MX[norm(s)]) || 70;
+  const mh = sc.bonusRules && sc.bonusRules.sci && sc.bonusRules.sci.mixedHold;
+  if (mh && isSci(stu.t1.sub) !== isSci(stu.t2.sub)) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: ['가산 규정 확인 필요: ' + mh + '. 계산하지 않으니 입학처에 확인하세요'] };
   const bonus = resolveBonus(sc.bonusRules, stu);
   const bvb = sc.bv && sc.bv.applied ? ds.bv[sc.bv.key] : null;
   if (sc.bv && sc.bv.applied && !bvb) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: ['변환표준점수 표가 자료에 없어 계산하지 않습니다(성적 발표 후 입학처 공고 표가 필요)'] };

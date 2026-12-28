@@ -15,6 +15,7 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
     if (needCollege && !college) return { status: 'need-input', ok: null, label: '입력 필요: 단과대(모집단위가 속한 대학)' };
     return { status: 'unsupported', label: '미지원 — 해당 모집단위 기준을 찾지 못했습니다' };
   }
+  if (rule.hold) return { status: 'need-input', ok: null, label: '확인 필요: ' + rule.hold };
   if (rule.none) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
   const miss = []; const g = { 국: stu.ko && stu.ko.g, 수: stu.ma && stu.ma.g, 영: stu.en };
   const tams = [stu.t1 && stu.t1.g, stu.t2 && stu.t2.g].filter(x => x != null);
