@@ -1,5 +1,6 @@
 // 수시 지원 분석: 수능최저 충족 판정, 지원 횟수·중복 점검, 시험·면접 날짜 겹침, 학생부 교과 환산(요강으로 확인한 대학만).
 import { adjustedGrade } from './naesin.mjs';
+import { extraGyogwa } from './susi-extra.mjs';
 export function programFor(rules, { univ, type }) {
   return (rules.programs || []).find(p => p.univ === univ && p.type === type) || null;
 }
@@ -24,10 +25,10 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   if (miss.length) return { status: 'need-input', ok: null, label: '입력 필요: ' + miss.join(', ') };
   const must = rule.must || []; const rest = rule.areas.filter(a => !must.includes(a)).map(a => g[a]);
   const sum = must.reduce((t, a) => t + g[a], 0) + sumLowest(rest, rule.pick - must.length);
-  const sumOk = sum <= rule.maxSum, hOk = rule.hanguksaMax == null || stu.hi <= rule.hanguksaMax;
+  const sumOk = rule.eachMax != null ? sumLowest(rest, rule.pick - must.length) >= 0 && rest.slice().sort((a, b) => a - b).slice(0, rule.pick - must.length).every(v => v <= rule.eachMax) && must.every(a => g[a] <= rule.eachMax) : sum <= rule.maxSum, hOk = rule.hanguksaMax == null || stu.hi <= rule.hanguksaMax;
   const hTxt = rule.hanguksaMax == null ? ' · 한국사 응시 필수' : ` · 한국사 ${stu.hi}등급 (기준 ${rule.hanguksaMax}등급 이내)`;
   return { status: 'ok', ok: sumOk && hOk, sum, maxSum: rule.maxSum, pick: rule.pick, hanguksa: stu.hi, hanguksaMax: rule.hanguksaMax, detail: g,
-    label: `${must.length ? must.join('·') + ' 포함 ' : ''}${rule.areas.join('·')} 중 ${rule.pick}개 영역 등급 합 ${sum} (기준 ${rule.maxSum} 이내)${hTxt} → ${sumOk && hOk ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
+    label: `${must.length ? must.join('·') + ' 포함 ' : ''}${rule.areas.join('·')} 중 ${rule.pick}개 영역 ${rule.eachMax != null ? `각 ${rule.eachMax}등급 이내(등급 ${rest.slice().sort((a, b) => a - b).slice(0, rule.pick - must.length).join('·')})` : `등급 합 ${sum} (기준 ${rule.maxSum} 이내)`}${hTxt} → ${sumOk && hOk ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
 }
 export function checkApplications(rules, apps) {
   const b = rules.basic, ex = new Set(b.exemptKinds); const problems = [];
@@ -56,6 +57,7 @@ export function findConflicts(rules, events) {
 // 학교추천 교과 반영 점수 = 교과평균등급점수 × 0.9 (고려대 2027 수시 요강 13쪽)
 export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '고려대', type: '학교추천' })) {
   if (!program || !program.gyogwa) return { status: 'unsupported', label: '미지원' };
+  const ex = extraGyogwa(program, naesin); if (ex) return ex;
   if (program.gyogwa.method === 'point-avg') {
     const g = program.gyogwa, all = (naesin && naesin.subjects) || [];
     const L = all.filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);
@@ -95,5 +97,9 @@ void adjustedGrade;
 
 // 과목별 내신 입력 줄("등급,단위수" 또는 진로선택 "A,단위수")을 과목 목록으로 바꾼다.
 export function parseSubjectLines(text) {
-  return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c] = l.split(/[,\t\s]+/); const credit = Number(c); return /^[ABC]$/i.test(g) ? { name: '과목' + (i + 1), achievement: g.toUpperCase(), credit } : { name: '과목' + (i + 1), grade: Number(g), credit }; });
+  return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c, ...rest] = l.split(/[,\t\s]+/); const credit = Number(c), name = '과목' + (i + 1);
+    if (/^[ABC]$/i.test(g)) { const o = { name, achievement: g.toUpperCase(), credit }; if (rest.length >= 3) o.ratio = rest.slice(0, 3).map(Number); return o; }
+    const o = { name, grade: Number(g), credit }; if (rest.length && rest[0] !== '' && Number.isFinite(Number(rest[0]))) o.raw = Number(rest[0]); if (rest[1] === '수' || /^m(ath)?$/i.test(rest[1] || '')) o.math = true; return o; });
 }
+// 과목 한 줄 문자열(입력 줄과 같은 형식으로 되돌림)
+export function subjectLineText(x) { return x.achievement ? [x.achievement, x.credit, ...(x.ratio || [])].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...(x.math ? ['수'] : [])].join(','); }

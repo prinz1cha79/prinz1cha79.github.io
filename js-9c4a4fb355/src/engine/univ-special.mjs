@@ -64,6 +64,6 @@ export function yonseiConvert(unit, stu, ds, h) {
   const ko = stu.ko.s || 0, ma = stu.ma.s || 0, t = b1 + b2;
   const sum = y.type === 'I' ? ko * 1.5 + ma + eng + t : y.type === 'II' ? ko + ma * 1.5 + eng + t * 1.5 : ko + ma + eng + t / 2;
   R.conv = r4(sum * y.mult - hist); R.parts = { sum: r4(sum), eng, hist };
-  R.notes.push('연세대 수능 반영점수(950점 환산). 학생부 점수(교과 최대 50점)는 포함하지 않음'); return R;
+  R.notes.push('연세대 수능 반영점수(' + (sc.total || 950) + '점 환산). 학생부 점수(교과 최대 50점)는 포함하지 않음'); return R;
 }
 export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert };
