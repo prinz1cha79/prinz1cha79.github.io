@@ -14,6 +14,11 @@ const round = (v,d) => Math.round((v+1e-9)*10**d)/10**d;
 
 export function regularFollow(unit, stu) {
   const s=unit.scoring;
+  if (s.componentMax != null && !s.unsupported?.length) {
+    const result=auditRegularComponent(unit,stu);
+    if (result.status!=='ok') return result;
+    return {...hold(s.totalNote),component:{score:result.conv,max:s.componentMax}};
+  }
   if (s.unsupported?.length) return hold(s.unsupported.join(' · '));
   return auditRegularComponent(unit,stu);
 }
@@ -45,6 +50,31 @@ export function auditRegularComponent(unit,stu) {
   const top=Math.max(...t), e=s.englishTable[stu.en-1], h=s.historyTable?.[stu.hi-1] ?? 0;
   const finish = v=>({status:'ok',conv:round(v,s.digits??2),notes:[s.note],warns:[],reasons:[]});
   switch (branch) {
+    case 'dongyang':
+      return finish((sum(rank([a,b,e]).slice(0,2))*.35+top*.3)*10+h);
+    case 'kornu':
+      return finish((sum(rank([a,b,e]).slice(0,2))*.4+top*.2)*(s.total/100));
+    case 'kyungwoon':
+      return finish(sum(rank([a,b,e,top]).slice(0,3))*(mode==='mixed'?.6:2)+h);
+    case 'far-east':
+      return finish((sum(rank([a,b,e]).slice(0,2))*.35+top*.3)*(s.total/100));
+    case 'nambu':
+      return mode==='mixed'
+        ? finish(300+weight([a,b,e,h,top],[.3,.3,.25,.05,.1])*3)
+        : finish(weight([a,b,e,h,top],[.3,.3,.3,.05,.05])*10);
+    case 'gimcheon':
+      return finish(weight([Math.max(a,b),e,top],[.4,.4,.2])*9+h);
+    case 'jungwon': {
+      const math=mode==='stem' && key(stu.ma.sel)==='미적분' ? b*1.1 : b;
+      const value=sum(rank([a,math,e,top]).slice(0,3))*.333;
+      return mode==='practical' ? finish(value+.1) : finish(value*10+1);
+    }
+    case 'sehan': {
+      const points=s.englishTable;
+      const bestGrade=Math.min(...t);
+      return finish(weight([points[a-1],points[b-1],e,points[bestGrade-1]],[.25,.25,.25,.25])+h);
+    }
+
     case 'mokpo-maritime':
       return finish(weight([a,b,e,average(...t)],s.weights)*10);
     case 'namseoul':

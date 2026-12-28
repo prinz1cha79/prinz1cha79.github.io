@@ -94,19 +94,20 @@ function sampleText() {
 }
 function itemHTML(u, s, stuObj) {
   const r = computeConversion(u, s, dataset), nz = naesinSupport(u, naesinRules), key = 'u' + u.id;
-  const na = nz.supported ? applyNaesin(u, r.conv, stuObj.naesin, naesinRules) : null;
+  const na = nz.supported && !r.component ? applyNaesin(u, r.conv, stuObj.naesin, naesinRules) : null;
   const score = r.status === 'ok' ? `${r.conv.toFixed(u.scoring.digits || 2)}<span class="muted">${u.scoring.total != null ? ' / ' + u.scoring.total : ' (만점 없는 합산점)'}</span>` : '<span class="muted">계산 보류</span>';
-  const nline = nz.supported ? (na.status === 'ok' ? `<div>내신(교과) ${na.naesin.toFixed(2)}점 → 수능+내신 합계 <b>${na.total.toFixed(2)}</b></div>` : `<div class="muted">내신: ${esc(na.label)}</div>`) : `<div class="muted"><span class="tag hold">내신 미지원</span> 요강으로 확인한 대학만 계산합니다</div>`;
+  const nline = r.component ? '' : nz.supported ? (na.status === 'ok' ? `<div>내신(교과) ${na.naesin.toFixed(2)}점 → 수능+내신 합계 <b>${na.total.toFixed(2)}</b></div>` : `<div class="muted">내신: ${esc(na.label)}</div>`) : `<div class="muted"><span class="tag hold">내신 미지원</span> 요강으로 확인한 대학만 계산합니다</div>`;
   const rec = results.find(x => x.univ === u.univ && String(u.dept).includes(String(x.dept).split(',')[0]));
   const lastY = rec && [...rec.years].reverse().find(y => y.convCut != null), vd = lastY && r.status === 'ok' && u.scoring.total != null && lastY.convCut > u.scoring.total * 0.5 ? verdictOf(r.conv, lastY.convCut, u.scoring.total) : null;
   const vline = vd && vd.diffPct != null ? `<div class="muted">작년(${lastY.year}) 대학 발표 컷과의 차이 ${vd.diffPct > 0 ? '+' : ''}${vd.diffPct}% (참고 표시 — 합격 판단 아님, 척도 확인 필요)</div>` : '';
   const src = u.source || {}, nsrc = nz.supported ? nz.rule.source : null;
   return `<div class="item"><div class="top"><div><span class="tag">${esc(u.group)}${u.group === '군외' ? '' : '군'}</span><span class="name">${esc(u.univ)}</span> <span class="muted">${esc(u.type)}</span><br>${esc(String(u.dept).slice(0, 40))}</div><div class="score">${score}</div></div>
+  ${r.component ? `<div>수능 성분 <b>${r.component.score.toFixed(u.scoring.digits ?? 2)} / ${r.component.max}</b>${u.scoring.historyTable ? ' <span class="muted">(가산 전 만점 · 성분에는 한국사 가산 포함)</span>' : ''}</div>` : ''}
   ${r.status !== 'ok' ? `<div class="muted">사유: ${esc(r.reasons.join('; '))}</div>` : u.scoring.totalNote ? `<div class="muted">${esc(u.scoring.totalNote)}</div>` : ''}${nline}${vline}
   ${quotaHTML(u)}
   <button class="ev" data-k="${key}" aria-expanded="${open.has(key)}" aria-controls="p-${key}" style="margin-top:6px">근거 보기</button>
   <div id="p-${key}" ${open.has(key) ? '' : 'hidden'}>
-   <div class="evi"><h4>자료 근거</h4>${esc(src.kind || '근거 없음')} · 확인일 ${esc(src.checkedAt || '없음')} · 버전 ${esc(src.version || '없음')}<br><span class="muted">${esc(src.ref || '출처 주소 없음')}</span>${nsrc ? `<br>내신 산식: ${esc(nsrc.ref)} · ${esc(nsrc.page)} · 확인일 ${esc(nsrc.checkedAt)}` : ''}</div>
+   <div class="evi"><h4>자료 근거</h4>${esc(src.kind || '근거 없음')} · 확인일 ${esc(src.checkedAt || '없음')} · 버전 ${esc(src.version || '없음')}<br><span class="muted">${esc(src.ref || '출처 주소 없음')} ${esc(src.page || '')}</span>${nsrc ? `<br>내신 산식: ${esc(nsrc.ref)} · ${esc(nsrc.page)} · 확인일 ${esc(nsrc.checkedAt)}` : ''}</div>
    <div class="evi frame"><h4>상담 프레임 (합격 판단에 쓰지 않음)</h4>환산점은 대학 산식으로 계산한 참고 값입니다. 작년 컷·경쟁률·내신 반영은 지원 전에 대학 요강으로 직접 확인하세요.</div></div></div>`;
 }
 function renderRes() {
