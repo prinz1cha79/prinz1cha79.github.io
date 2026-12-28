@@ -81,7 +81,7 @@ export function applyTermLines(student, text) {
     const line = raw.trim(); if (!line) return; const c = line.split(',').map(x => x.trim()), at = `${i + 1}번째 줄`;
     if (c.length < 4 || c.length > 5) { errors.push(`${at}: "학기,과목,등급,단위수[,교과]" 형식으로 넣으세요`); return; }
     const [term, name, g, u, group = ''] = c, grade = Number(g), credit = Number(u);
-    if (!term) { errors.push(`${at}: 학기가 비었습니다(예: 1-1)`); return; } if (!name) { errors.push(`${at}: 과목이 비었습니다`); return; }
+    if (!/^([1-3]-[12]|[1-3]학년\s*[12]학기)$/.test(term)) { errors.push(`${at}: 학기는 1-1~3-2 또는 "1학년 1학기" 형식으로 넣으세요(입력: ${term || '비어 있음'})`); return; } if (!name) { errors.push(`${at}: 과목이 비었습니다`); return; }
     if (!Number.isInteger(grade) || grade < 1 || grade > 9) { errors.push(`${at}: 등급은 1~9 정수`); return; }
     if (!(credit > 0 && credit <= 20)) { errors.push(`${at}: 단위수는 0보다 크고 20 이하`); return; }
     add.push({ name, term, group, kind: '', grade, credit, raw: null, avg: null, sd: null });
@@ -90,3 +90,6 @@ export function applyTermLines(student, text) {
   const old = ((student.naesin && student.naesin.subjects) || []).filter(x => !add.some(a => a.term === x.term && a.name === x.name)), subjects = [...old, ...add];
   return { patch: { naesin: { ...(student.naesin || {}), subjects, avgGrade: avgGradeKorea(subjects) } }, errors: [], added: add.length };
 }
+
+// 교과 성적표 등급 칸: 석차등급이 없는 진로선택 줄은 성취도(A·B·C), 둘 다 없으면 빈 칸
+export const gradeCell = x => (x.grade ?? x.achievement ?? '');
