@@ -54,6 +54,7 @@ function resolveBonus(rules, stu) {
   return out;
 }
 
+import { regularBatch } from './regular-batch-2027.mjs';
 import { SPECIAL } from './univ-special.mjs';
 // 정시 수능최저학력기준: {areas, count, sumMax, must, tam:'avg'|'avgFloor'|'top1', hiMax, label}. 충족이면 null, 아니면 점수를 내지 않는 사유.
 export function minReason(rule, stu) {
@@ -70,6 +71,7 @@ export function minReason(rule, stu) {
 }
 export function computeConversion(unit, stu, ds) {
   const sc0 = unit.scoring || {};
+  if (sc0.formula === 'regular-batch-2027') return regularBatch(unit, stu, ds);
   if (sc0.tamConvKey) {   // 입학처가 공지한 탐구 변환표준점수(백분위→점수)로 탐구 점수를 바꿔 계산
     const T = ds.tamConv && ds.tamConv[sc0.tamConvKey]; if (!T) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: ['탐구 변환표준점수 표가 자료에 없어 계산하지 않습니다'] };
     const cv = t => { const tb = isSci(t.sub) ? T.sci : T.soc, v = tb && tb[t.p]; return v == null ? null : { ...t, s: v }; };

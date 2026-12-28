@@ -14,7 +14,11 @@ function checkArea(label, o, selList, selKey, errors, optional = false) {
   if (!out[selKey] || (selList && !selList.includes(out[selKey]))) errors.push(`${label} 선택과목이 올바르지 않습니다: ${out[selKey] ?? '(빈칸)'}`);
   if (!isNum(out.s) || out.s < 0 || out.s > 200) errors.push(`${label} 표준점수가 올바르지 않습니다`);
   if (!isNum(out.p) || out.p < 0 || out.p > 100) errors.push(`${label} 백분위는 0~100 이어야 합니다`);
-  if (out.g == null && isNum(out.p)) out.g = pctToGrade(out.p);
+  if (out.gradeInferred === false && (!Number.isInteger(out.g) || out.g < 1 || out.g > 9)) errors.push(`${label} 등급은 1~9 정수여야 합니다`);
+  if (out.g == null && isNum(out.p)) {
+    out.g = pctToGrade(out.p);
+    out.gradeInferred = true;
+  }
   return out;
 }
 export function validateStudent(input) {

@@ -9,6 +9,8 @@ const hold = label => ({ status: 'need-input', label });
 export function subjectGroup(s) {
   const t = String(s || '').trim();
   if (!t) return '';
+  if (/^(외|제2외국어)$/.test(t)) return '외';
+  if (t === '한문') return t;
   if (/^(한|한국사)$/.test(t)) return '한';
   if (/^국(어)?($|\()/.test(t)) return '국';
   if (/^영(어)?($|\()/.test(t)) return '영';

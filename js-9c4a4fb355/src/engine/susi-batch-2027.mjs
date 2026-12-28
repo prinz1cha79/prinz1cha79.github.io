@@ -16,7 +16,7 @@ export function batchGyogwa(program, input, variant) {
   if (g.deptVariants && !variant) return hold('요강에서 모집단위의 계열을 확인할 수 없습니다.');
   const supplied = input?.subjects || [];
   if (supplied.some(x => x.professional)) return hold('전문교과의 대학별 인정 범위를 확인해 주세요.');
-  if (!['mokpo', 'koreatech', 'suwon'].includes(g.kind) && supplied.some(x => x.term === '3-2')) {
+  if (!['mokpo', 'koreatech', 'suwon', 'paichai'].includes(g.kind) && supplied.some(x => x.term === '3-2')) {
     return hold('3학년 2학기 과목을 제외해 주세요. 이 전형은 3학년 1학기까지 반영합니다.');
   }
   const rows = supplied.map(row => ({ ...row, group: row.name === '한국사' ? '한' : subjectGroup(row.group) }));
@@ -36,6 +36,20 @@ export function batchGyogwa(program, input, variant) {
     return hold('요강 기준 미인정 결석일수를 입력해 주세요. 지각·조퇴·결과 환산은 해당 대학 기준을 적용합니다.');
   }
 
+  if (g.kind === 'paichai') {
+    if (rows.some(x => !/^[123]-[12]$/.test(x.term || ''))) return hold('과목별 학기와 교과를 입력해 주세요(예: 2,4,국,2-1).');
+    const eligible = rows.filter(x => x.term !== '3-2' && x.credit >= 2)
+      .map(x => ({ ...x, grade: x.achievement ? [4, 5, 7][ABC(x.achievement)] : x.grade }));
+    const pools = [select(eligible, core), select(eligible, ['한', '사', '과', '외', '한문'])];
+    const groups = pools.map(pool => {
+      const ordered = pool.slice().sort((a, b) => a.grade - b.grade || Number(b.term[0]) - Number(a.term[0]) || b.credit - a.credit);
+      return ordered.slice(0, 5).concat(Array.from({ length: Math.max(0, 5 - ordered.length) }, () => ({ grade: 9, credit: 1, term: '1-1' })));
+    });
+    const bonus = sum(groups.flat().map(x => Number(x.term[0]) === 1 ? 0 : Number(x.term[0])));
+    const total = sum(groups.map(group => round(weighted(group, points), 3) * 5)) + bonus;
+    if (total > 1000) return hold('학년 가산 후 1,000점을 넘는 경우 상한 적용을 확인해 주세요.');
+    return result(total, 3);
+  }
   if (g.kind === 'chosun') {
     const graded = select(L, [...academic, '한']);
     if (!graded.length) return missing;

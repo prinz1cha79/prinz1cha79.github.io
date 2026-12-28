@@ -65,12 +65,22 @@ function openEdit(id) {
   const sel = (n, list, v) => `<select name="${n}" aria-label="${n}">${list.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
   const inp = (n, v, w = 72) => `<input name="${n}" aria-label="${n}" type="number" step="any" value="${v ?? ''}" style="width:${w}px">`;
   box.innerHTML = `<h2>${esc(s.name)} 수정</h2><form id="fm"><div class="row"><label>영어 등급 ${inp('en', u.en, 64)}</label><label>한국사 등급 ${inp('hi', u.hi, 64)}</label><label>내신 평균등급 ${inp('avg', s.naesin && s.naesin.avgGrade, 72)}</label></div>
-  ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label></div>`).join('')}
-  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수 · 한성대 전문교과는 D,3,수,전문 · 일부 대학은 교과 표시 국·영·수·사·과·한·기 필요 예: 2,4,국 · 제주대는 공통/일선도 2,4,국,공통 · 수원대는 학기도 2,4,국,2-1) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
+  ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label><label>등급 ${inp(k + '_g', o.gradeInferred === false ? o.g : null, 60)}</label></div>`).join('')}
+  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수 · 한성대 전문교과는 D,3,수,전문 · 일부 대학은 교과 표시 국·영·수·사·과·한·기 필요 예: 2,4,국 · 제주대는 공통/일선도 2,4,국,공통 · 수원대·배재대는 학기도 2,4,국,2-1 · 배재대 제2외국어는 외, 한문은 한문) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
   <label>미인정 결석일수(대학별 출결 환산 기준 적용, 해당 대학 계산 시 입력) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
-    const su = { ko: { sel: f.get('ko_sel'), s: n('ko_s'), p: n('ko_p') }, ma: { sel: f.get('ma_sel'), s: n('ma_s'), p: n('ma_p') }, en: n('en'), hi: n('hi'), t1: { sub: f.get('t1_sub'), s: n('t1_s'), p: n('t1_p') }, t2: { sub: f.get('t2_sub'), s: n('t2_s'), p: n('t2_p') }, l2: u.l2 };
+    const area = (k, choice) => {
+      const value = { [choice]: f.get(k + '_' + choice), s: n(k + '_s'), p: n(k + '_p') };
+      const entered = f.get(k + '_g');
+      if (entered !== '') return { ...value, g: Number(entered), gradeInferred: false };
+      const previous = u[k];
+      if (previous.gradeInferred == null && previous.g != null && previous[choice] === value[choice] && previous.p === value.p && previous.s === value.s) {
+        return { ...value, g: previous.g };
+      }
+      return { ...value, g: null, gradeInferred: true };
+    };
+    const su = { ko: area('ko', 'sel'), ma: area('ma', 'sel'), en: n('en'), hi: n('hi'), t1: area('t1', 'sub'), t2: area('t2', 'sub'), l2: u.l2 };
     const avg = f.get('avg') === '' ? null : n('avg');
     const subjects = parseSubjectLines(String(f.get('subs') || ''));
     try { state = updateStudent(state, id, { suneung: su, naesin: { ...(s.naesin || {}), avgGrade: avg, subjects, absent: f.get('absent') === '' || f.get('absent') == null ? null : n('absent') } }); save(); msg = '수정했습니다'; renderStu(); } catch (x) { $('#emsg').textContent = x.message; } };
@@ -84,7 +94,7 @@ function sampleText() {
 function itemHTML(u, s, stuObj) {
   const r = computeConversion(u, s, dataset), nz = naesinSupport(u, naesinRules), key = 'u' + u.id;
   const na = nz.supported ? applyNaesin(u, r.conv, stuObj.naesin, naesinRules) : null;
-  const score = r.status === 'ok' ? `${r.conv.toFixed(2)}<span class="muted">${u.scoring.total != null ? ' / ' + u.scoring.total : ' (만점 없는 합산점)'}</span>` : '<span class="muted">계산 보류</span>';
+  const score = r.status === 'ok' ? `${r.conv.toFixed(u.scoring.digits || 2)}<span class="muted">${u.scoring.total != null ? ' / ' + u.scoring.total : ' (만점 없는 합산점)'}</span>` : '<span class="muted">계산 보류</span>';
   const nline = nz.supported ? (na.status === 'ok' ? `<div>내신(교과) ${na.naesin.toFixed(2)}점 → 수능+내신 합계 <b>${na.total.toFixed(2)}</b></div>` : `<div class="muted">내신: ${esc(na.label)}</div>`) : `<div class="muted"><span class="tag hold">내신 미지원</span> 요강으로 확인한 대학만 계산합니다</div>`;
   const rec = results.find(x => x.univ === u.univ && String(u.dept).includes(String(x.dept).split(',')[0]));
   const lastY = rec && [...rec.years].reverse().find(y => y.convCut != null), vd = lastY && r.status === 'ok' && u.scoring.total != null && lastY.convCut > u.scoring.total * 0.5 ? verdictOf(r.conv, lastY.convCut, u.scoring.total) : null;

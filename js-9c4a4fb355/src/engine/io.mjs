@@ -33,11 +33,11 @@ export function parseTable(text) {
     for (const k of TEMPLATE_COLUMNS) if (/점수|백분위|등급|^반$|^번호$/.test(k)) { const v = num(g(k)); nums[k] = v; if (Number.isNaN(v)) badNum = k; }
     const l2g = nums['제2외국어/한문 등급'];
     const stu = { name: String(g('이름')).trim(), class: nums['반'], no: nums['번호'],
-      suneung: { ko: { sel: norm(g('국어 선택과목')), s: nums['국어 표준점수'], p: nums['국어 백분위'], g: nums['국어 등급'] },
-        ma: { sel: norm(g('수학 선택과목')), s: nums['수학 표준점수'], p: nums['수학 백분위'], g: nums['수학 등급'] },
+      suneung: { ko: { sel: norm(g('국어 선택과목')), s: nums['국어 표준점수'], p: nums['국어 백분위'], g: nums['국어 등급'], gradeInferred: nums['국어 등급'] == null },
+        ma: { sel: norm(g('수학 선택과목')), s: nums['수학 표준점수'], p: nums['수학 백분위'], g: nums['수학 등급'], gradeInferred: nums['수학 등급'] == null },
         en: nums['영어 등급'], hi: nums['한국사 등급'],
-        t1: { sub: norm(g('탐구1 과목')), s: nums['탐구1 표준점수'], p: nums['탐구1 백분위'], g: nums['탐구1 등급'] },
-        t2: { sub: norm(g('탐구2 과목')), s: nums['탐구2 표준점수'], p: nums['탐구2 백분위'], g: nums['탐구2 등급'] },
+        t1: { sub: norm(g('탐구1 과목')), s: nums['탐구1 표준점수'], p: nums['탐구1 백분위'], g: nums['탐구1 등급'], gradeInferred: nums['탐구1 등급'] == null },
+        t2: { sub: norm(g('탐구2 과목')), s: nums['탐구2 표준점수'], p: nums['탐구2 백분위'], g: nums['탐구2 등급'], gradeInferred: nums['탐구2 등급'] == null },
         l2: norm(g('제2외국어/한문 과목')) ? { sub: norm(g('제2외국어/한문 과목')), g: l2g } : null },
       naesin: { avgGrade: num(g('내신 평균등급')) }, hakgibu: { memo: String(g('학생부 메모') ?? '').trim() } };
     if (badNum) { errors.push(`${i + 1}번째 줄(${stu.name || '이름 없음'}): '${badNum}' 칸이 숫자가 아닙니다`); continue; }

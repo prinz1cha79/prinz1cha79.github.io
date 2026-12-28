@@ -49,6 +49,26 @@ export function myPosition(rows, { univ = '', type = '', season = '', mine = {} 
 const AREA = { ko: '국', ma: '수', en: '영', ta: '탐' };
 // 반영비율 글: 고정 비율, 점수 높은 순 비율(j.pick), 계수식 두 개 중 높은 값(sk.alts)을 그대로 적는다
 function ratioText(s) {
+  if (s.formula === 'regular-batch-2027') {
+    if (s.unsupported.length) return '';
+    const fixed = ['국어', '수학', '영어', '탐구'];
+    const coefficients = (weights, scale = 1) => weights.map((weight, i) => fixed[i] + ' ' + Number((weight * scale).toFixed(2))).join('·');
+    switch (s.branch) {
+      case 'koreatech': {
+        const pct = w => coefficients([w[0], w[1], s.englishTable[0] / 100, w[3]], 100);
+        return s.alt ? 'A ' + pct(s.weights) + ' / B ' + pct(s.alt) + ' 중 높은 값' : pct(s.weights);
+      }
+      case 'teacher': return '백분위 계수 ' + coefficients(s.weights);
+      case 'marine': return '표준점수 계수 ' + coefficients(s.weights) + ' · 영어 등급점수';
+      case 'kumoh': return s.ranked ? '우수 3영역 45·35·20%' : '우수 3영역 각 33.33%';
+      case 'kunsan': return coefficients(s.weights, 100) + '%';
+      case 'suncheon': return s.pharm ? '수학과 과탐 평균 필수 + 국어·영어 중 우수 1개' : s.fixed.map(i => fixed[i]).join('·') + ' 필수, 3영역 합';
+      case 'dongeui': return '국·수 표준점수 + 영어 등급점수 + 탐구 2과목 ' + (s.med ? '변환점수 합' : '표준점수 합');
+      case 'sunmoon': return s.use === '등급' ? '등급 환산 우수 2영역 합' : '백분위·영어환산 우수 3영역 각 33.3%';
+      case 'hanseo': return s.flight ? '국 20·수 30·영 30·탐 20%' : '국·수·영 중 우수 2영역 각 35%, 탐구 30%';
+      case 'dhu': return '국 30·수 30·영 20·탐 20%';
+    }
+  }
   if (s.w && s.w.hold) return '국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(계산 보류)';
   if (s.w && s.w.ist) return '국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(Ⅱ 5% 가산)';
   if (s.w && s.w.pk) { const k = s.w.pk; return `(표준점수·영어 등급점수÷200) × 국 ${k.ko}·수 ${k.ma}·영 ${k.enPts}·탐 2과목 ${k.ta}점 + 가산점`; }
@@ -69,7 +89,7 @@ function ratioText(s) {
   return ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / ');
 }
 // 비고: 계산 보류 사유, 응시 조건, 가산 안내
-const memoText = s => [...(s.unsupported || []), ...(s.req && s.req.math ? ['수학 미적분·기하 필수'] : []), ...(s.req && s.req.sci1 ? ['과학탐구 1과목 이상 필수'] : []), ...(s.w && s.w.note ? [s.w.note] : []), ...(s.min ? ['수능최저: ' + s.min.label] : []), ...(s.req && s.req.sci2 ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
+const memoText = s => [...(s.unsupported || []), ...(s.note ? [s.note] : []), ...(s.req && s.req.math ? ['수학 미적분·기하 필수'] : []), ...(s.req && s.req.sci1 ? ['과학탐구 1과목 이상 필수'] : []), ...(s.w && s.w.note ? [s.w.note] : []), ...(s.min ? ['수능최저: ' + s.min.label] : []), ...(s.req && s.req.sci2 ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
 // 정시 모집단위 검색(공식 확인된 2027 요강 규칙 자료): 대학·군·계열·전형유형·모집단위
 export function searchUnits(units, { univ = '', group = '', track = '', type = '', dept = '', tam = '' } = {}) {
   return units.filter(u => (!univ || u.univ.includes(univ)) && (!group || u.group === group) && (!track || u.track === track) && (!type || u.type.includes(type)) && (!dept || (u.dept || '').includes(dept) || (u.unitName || '').includes(dept)) && (!tam || String(u.scoring.tamCount) === tam))
