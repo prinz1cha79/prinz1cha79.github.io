@@ -1,4 +1,5 @@
-﻿import { esc } from '../../app/shell.js';
+import { mountSportsTarget } from './sports-target-view.mjs';
+import { esc } from '../../app/shell.js';
 import { selectOfficialRows } from '../results/official-sample.mjs';
 
 const ssuGuide = 'https://admission.ssu.ac.kr/upload/SSU%282%29_26101911225.pdf';
@@ -55,7 +56,10 @@ export function mountAdmissionSamples(container) {
         <p role="status">표시된 자격 조건: 자료 부족</p></fieldset>
       <p><a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.page)}</a>
       ${row.classification ? ` · <a href="${esc(row.classification)}" target="_blank" rel="noopener noreferrer">대학알리미 학교 유형</a>` : ''}</p>
+      ${row.unit === '스포츠학부' ? '<details data-sports-target></details>' : ''}
     </article>`).join('') || '<p role="status">이 조건의 공식 샘플이 없습니다.</p>';
+    const sports = container.querySelector('[data-sports-target]');
+    if (sports) mountSportsTarget(sports);
   };
   pick('query').addEventListener('input', render);
   for (const name of ['sector', 'exam']) pick(name).addEventListener('change', render);
