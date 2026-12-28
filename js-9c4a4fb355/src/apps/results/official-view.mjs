@@ -1,4 +1,4 @@
-﻿import { esc } from '../../app/shell.js';
+import { esc } from '../../app/shell.js';
 import { officialSample, selectOfficialRows } from './official-sample.mjs';
 
 const value = input => esc(input ?? '확인 자료 없음');

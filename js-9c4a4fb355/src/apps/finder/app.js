@@ -1,3 +1,4 @@
+import { mountAdmissionSamples } from './admission-samples.mjs';
 import { mountOfficialSample } from '../results/official-view.mjs';
 import { $, esc, loadBundle } from '../../app/shell.js'; import { searchUnits, unitsCsv, setCarry, carryKey, finalQuota } from '../../engine/predict.mjs'; import { search, CATEGORIES, QUAL } from '../../engine/finder.mjs';
 const CK = 'jeongsi_ours_carry_v1'; let book = {}; try { book = JSON.parse(localStorage.getItem(CK)) || {}; } catch { book = {}; }
@@ -16,3 +17,5 @@ function draw() {
 draw(); loadBundle($('#lock')).then(x => { b = x; draw(); });
 
 mountOfficialSample(document.querySelector('#official-sample'));
+
+mountAdmissionSamples(document.querySelector('#admission-samples'));
