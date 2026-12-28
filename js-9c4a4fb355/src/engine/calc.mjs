@@ -55,6 +55,19 @@ function resolveBonus(rules, stu) {
 }
 
 import { SPECIAL } from './univ-special.mjs';
+// 정시 수능최저학력기준: {areas, count, sumMax, must, tam:'avg'|'avgFloor'|'top1', hiMax, label}. 충족이면 null, 아니면 점수를 내지 않는 사유.
+export function minReason(rule, stu) {
+  const g = o => (o && Number.isFinite(o.g) ? o.g : null), t = [g(stu.t1), g(stu.t2)];
+  const tam = t.some(v => v == null) ? null : rule.tam === 'top1' ? Math.min(...t) : rule.tam === 'avgFloor' ? Math.floor((t[0] + t[1]) / 2) : (t[0] + t[1]) / 2;
+  const val = { ko: g(stu.ko), ma: g(stu.ma), en: Number.isFinite(stu.en) ? stu.en : null, tam };
+  if (rule.areas.some(a => val[a] == null) || (rule.hiMax != null && !Number.isFinite(stu.hi))) return '수능최저학력기준을 확인할 영역별 등급이 필요합니다(' + rule.label + ')';
+  const must = rule.must || [], rest = rule.areas.filter(a => !must.includes(a)).map(a => val[a]).sort((a, b) => a - b).slice(0, rule.count - must.length);
+  const sum = must.reduce((n, a) => n + val[a], 0) + rest.reduce((n, v) => n + v, 0);
+  if (rule.hiMax != null && stu.hi > rule.hiMax) return '수능최저학력기준 미충족(' + rule.label + ')';
+  if (sum <= rule.sumMax) return null;
+  if (rule.tam === 'avg' && rule.areas.includes('tam') && Math.floor(sum) <= rule.sumMax) return '탐구 2과목 평균의 소수점 처리 규정을 요강에서 확인하지 못해 최저 충족을 판정하지 않습니다(' + rule.label + ')';
+  return '수능최저학력기준 미충족(' + rule.label + ')';
+}
 export function computeConversion(unit, stu, ds) {
   const sc0 = unit.scoring || {};
   if (sc0.tamConvKey) {   // 입학처가 공지한 탐구 변환표준점수(백분위→점수)로 탐구 점수를 바꿔 계산
@@ -71,6 +84,7 @@ export function computeConversion(unit, stu, ds) {
     if (rq.sci2 && !(isSci(stu.t1 && stu.t1.sub) && isSci(stu.t2 && stu.t2.sub))) why.push('이 모집단위는 과학탐구 2과목 응시자만 지원할 수 있습니다');
     if (why.length) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: why };
   }
+  if (sc0.min) { const why = minReason(sc0.min, stu); if (why) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: [why] }; }
   if (sc0.formula && SPECIAL[sc0.formula]) return SPECIAL[sc0.formula](unit, stu, ds, { bvLookup });
   if (sc0.alts && sc0.alts.length && !(sc0.unsupported && sc0.unsupported.length)) {   // 유형 여러 개 중 높은 점수
     let best = null;

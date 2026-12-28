@@ -84,14 +84,14 @@ function sampleText() {
 function itemHTML(u, s, stuObj) {
   const r = computeConversion(u, s, dataset), nz = naesinSupport(u, naesinRules), key = 'u' + u.id;
   const na = nz.supported ? applyNaesin(u, r.conv, stuObj.naesin, naesinRules) : null;
-  const score = r.status === 'ok' ? `${r.conv.toFixed(2)}<span class="muted"> / ${u.scoring.total}</span>` : '<span class="muted">계산 보류</span>';
+  const score = r.status === 'ok' ? `${r.conv.toFixed(2)}<span class="muted">${u.scoring.total != null ? ' / ' + u.scoring.total : ' (만점 없는 합산점)'}</span>` : '<span class="muted">계산 보류</span>';
   const nline = nz.supported ? (na.status === 'ok' ? `<div>내신(교과) ${na.naesin.toFixed(2)}점 → 수능+내신 합계 <b>${na.total.toFixed(2)}</b></div>` : `<div class="muted">내신: ${esc(na.label)}</div>`) : `<div class="muted"><span class="tag hold">내신 미지원</span> 요강으로 확인한 대학만 계산합니다</div>`;
   const rec = results.find(x => x.univ === u.univ && String(u.dept).includes(String(x.dept).split(',')[0]));
-  const lastY = rec && [...rec.years].reverse().find(y => y.convCut != null), vd = lastY && r.status === 'ok' && lastY.convCut > u.scoring.total * 0.5 ? verdictOf(r.conv, lastY.convCut, u.scoring.total) : null;
+  const lastY = rec && [...rec.years].reverse().find(y => y.convCut != null), vd = lastY && r.status === 'ok' && u.scoring.total != null && lastY.convCut > u.scoring.total * 0.5 ? verdictOf(r.conv, lastY.convCut, u.scoring.total) : null;
   const vline = vd && vd.diffPct != null ? `<div class="muted">작년(${lastY.year}) 대학 발표 컷과의 차이 ${vd.diffPct > 0 ? '+' : ''}${vd.diffPct}% (참고 표시 — 합격 판단 아님, 척도 확인 필요)</div>` : '';
   const src = u.source || {}, nsrc = nz.supported ? nz.rule.source : null;
-  return `<div class="item"><div class="top"><div><span class="tag">${esc(u.group)}군</span><span class="name">${esc(u.univ)}</span> <span class="muted">${esc(u.type)}</span><br>${esc(String(u.dept).slice(0, 40))}</div><div class="score">${score}</div></div>
-  ${r.status !== 'ok' ? `<div class="muted">사유: ${esc(r.reasons.join('; '))}</div>` : ''}${nline}${vline}
+  return `<div class="item"><div class="top"><div><span class="tag">${esc(u.group)}${u.group === '군외' ? '' : '군'}</span><span class="name">${esc(u.univ)}</span> <span class="muted">${esc(u.type)}</span><br>${esc(String(u.dept).slice(0, 40))}</div><div class="score">${score}</div></div>
+  ${r.status !== 'ok' ? `<div class="muted">사유: ${esc(r.reasons.join('; '))}</div>` : u.scoring.totalNote ? `<div class="muted">${esc(u.scoring.totalNote)}</div>` : ''}${nline}${vline}
   ${quotaHTML(u)}
   <button class="ev" data-k="${key}" aria-expanded="${open.has(key)}" aria-controls="p-${key}" style="margin-top:6px">근거 보기</button>
   <div id="p-${key}" ${open.has(key) ? '' : 'hidden'}>
