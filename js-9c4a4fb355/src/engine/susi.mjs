@@ -38,6 +38,7 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   const miss = []; const g = { 국: stu.ko && stu.ko.g, 수: stu.ma && stu.ma.g, 영: stu.en };
   let areas = rule.areas;
   const entries = [stu.t1, stu.t2];
+  if (rule.holdVocational && entries.some(t => t?.sub?.startsWith('직업'))) return pending('직업탐구 등급을 확인할 수 있는 입력이 필요합니다.');
   let tams = entries.map(t => t?.g).filter(x => x != null);
   if (rule.tamGroup && !rule.skipTam) {
     const allowed = rule.tamGroup === 'science' ? scienceSubjects : academicSubjects;

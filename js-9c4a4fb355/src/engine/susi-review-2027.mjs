@@ -12,6 +12,7 @@ const hold = reason => ({status:'need-input',label:'계산 보류 — '+reason})
 const grades = xs => xs.map(x=>x.grade);
 const history = x => x.group === '한' ? '사' : x.group;
 const gradePoint = x => -x.grade;
+const weightedByCredit = (rows, fn) => sum(rows.map(x=>fn(x)*x.credit))/sum(rows.map(x=>x.credit));
 
 function takeCourses(academic, career, count, cap, fn, complete, fallback) {
   const selected=scored(academic.concat(scored(career,fn,cap)),fn,count);
@@ -37,8 +38,8 @@ export function reviewGyogwa(program,input,dept) {
   const config=program.gyogwa;
   if (config.method!=='review-2027') return null;
   const {kind,mode}=config;
-  const termAware=['tongmyong','shinhan','sangji','woosong','mmu'].includes(kind);
-  const fullGraduates=['tongmyong','shinhan','mmu'].includes(kind);
+  const termAware=['tongmyong','shinhan','sangji','woosong','mmu','kornu','sehan'].includes(kind);
+  const fullGraduates=['tongmyong','shinhan','mmu','kornu','sehan','hanseo'].includes(kind);
   const subjects=(input.subjects ?? []).map(x=>({...x,group:x.name==='한국사'?'한':subjectGroup(x.group)}));
   if (!subjects.length || subjects.some(x=>!x.group || (x.achievement==null ? !Number.isInteger(x.grade) || x.grade<1 || x.grade>9 : !/^[ABC]$/.test(x.achievement)))) return hold('교과와 석차등급 또는 진로선택 성취도를 확인해 주세요.');
   if (subjects.some(x=>x.professional)) return hold('전문교과 또는 특성화고의 별도 산식은 확인이 필요합니다.');
@@ -54,6 +55,117 @@ export function reviewGyogwa(program,input,dept) {
   const unitScore = x => config.points[x.grade-1];
 
   switch (kind) {
+    case 'dongyang': {
+      const selected=takeCourses(select(L,['국','수','영','사','과']),convert(select(C,['국','수','영','사','과']),[1,2,3]),15,15,gradePoint,input.completeTranscript);
+      if (selected.length!==15) return need(15);
+      if (!hasAttendance) return hold('미인정 결석일수를 확인해 주세요.');
+      const band=config.bands.findIndex(x=>round(average(grades(selected)),1)<=x);
+      const attendancePoints=(mode==='second'?[40,33,26,19,12]:[10,8,6,4,3])[Math.min(attendance,4)];
+      return finish((config.points[band]+attendancePoints)*10,1);
+    }
+    case 'kyungwoon': {
+      const converted=convert(career,[1,3,5]);
+      const groups=[[core,6,3],[['사','과','한'],3,2]];
+      const selected=groups.flatMap(([tags,count,cap])=>takeCourses(select(academic,tags),select(converted,tags),count,cap,gradePoint,input.completeTranscript));
+      if (selected.length!==9) return need(9);
+      const score=540-(sum(grades(selected))-9)*3;
+      if (!hasAttendance) return {...finish(score,1),max:540,scoreLabel:'교과 성분',note:'전형 총점 보류 — 미인정 결석 기준 출석점수(60점)를 확인해 주세요.'};
+      return finish(score+60-Math.min(attendance,12),1);
+    }
+    case 'gimcheon': {
+      const graded=select(L,['국','수','영','사','과']);
+      const converted=convert(select(C,['국','수','영','사','과']),[1,3,5]);
+      const pool=tag=>takeCourses(select(graded,[tag]),select(converted,[tag]),2,1,gradePoint,input.completeTranscript);
+      const coreRows=core.flatMap(pool);
+      const extra=['사','과'].map(pool).filter(rows=>rows.length===2);
+      if (coreRows.length!==6 || !extra.length) return need(8);
+      if (coreRows.concat(extra.flat()).some(x=>!Number.isInteger(x.credit)||x.credit<1)) return hold('교과별 이수단위를 입력해 주세요.');
+      const choose=fn=>extra.slice().sort((a,b)=>fn(b)-fn(a))[0];
+      const side=choose(rows=>weightedByCredit(rows,unitScore));
+      if (side!==choose(rows=>weightedByCredit(rows,gradePoint))) return hold('사회·과학 교과 선택이 환산 기준에 따라 달라집니다.');
+      return finish(round(weightedByCredit(coreRows.concat(side),unitScore))*10);
+    }
+    case 'kornu': {
+      const rows=academic.concat(convert(career,[2,4,6])).map(x=>({...x,group:history(x)}));
+      const byYear=[1,2,3].map(year=>{
+        const semester=rows.filter(x=>x.term.startsWith(String(year)));
+        const chosen=scored(['국','수','영','사','과'].map(tag=>select(semester,[tag])).filter(x=>x.length)
+          .map(x=>({grade:average(grades(x))})),gradePoint,3);
+        if (chosen.length<3 && !input.completeTranscript) return null;
+        return (sum(grades(chosen))+(3-chosen.length)*9)/3;
+      });
+      if (byYear.some(x=>x==null)) return hold('세 학년 각각 우수 3개 교과를 확인할 수 있는 과목별 학기와 등급이 필요합니다.');
+      const final=round(sum(byYear.map((x,i)=>x*[.3,.35,.35][i])),3);
+      const band=config.bands.findIndex(x=>final<=x);
+      const lower=band===0?1:round(config.bands[band-1]+.01);
+      if (band<0 || final<lower) return hold('산출등급이 공식 반영 구간 사이에 있습니다. 구간 적용 기준을 확인해 주세요.');
+      return finish(config.points[band]);
+    }
+    case 'nambu': {
+      if (!hasAttendance) return hold('미인정 결석일수를 입력해 주세요.');
+      if (!academic.length || academic.some(x=>!Number.isInteger(x.credit)||x.credit<1)) return hold('반영 교과 전 과목의 이수단위와 등급을 확인해 주세요.');
+      if (career.length<3 && !input.completeTranscript) return hold('진로선택 3과목 또는 전체 성적표 확인이 필요합니다.');
+      const careerPoints=['A','B','C'].map((x,i)=>[x,[10,6,2][i]]);
+      const bonus=career.map(x=>careerPoints.find(([tag])=>tag===x.achievement)[1]).sort((a,b)=>b-a).slice(0,3);
+      const averageGrade=round(weightedByCredit(academic,x=>x.grade));
+      const units=sum(academic.map(x=>x.credit));
+      const score=Math.min(900,config.points[Math.floor(averageGrade)-1]+(units>=70?20:0)+round((sum(bonus)+(3-bonus.length)*2)/3));
+      const band=[0,2,4,6,8,10].findIndex(x=>attendance<=x);
+      return finish(score+(band<0?50:[100,92,84,76,68,60][band]));
+    }
+    case 'sehan': {
+      if (career.length) return hold('진로선택이 포함된 경우 공식 등급표의 과목 선발 적용을 확인해 주세요.');
+      const one=scored(academic.filter(x=>x.term.startsWith('1-')),gradePoint,4);
+      const later=scored(academic.filter(x=>!x.term.startsWith('1-')),gradePoint,6);
+      if (one.length!==4 || later.length!==6) return need(10);
+      const final=round(average(grades(one))*.4+average(grades(later))*.6);
+      return finish(config.points[Math.ceil(final)-1]);
+    }
+    case 'jungwon': {
+      const eligibleCareer=dept==='간호학과' ? [] : convert(career,[3,5,7]);
+      const pool=academic.concat(eligibleCareer).map(x=>({...x,group:history(x)}));
+      const picks=['국','수','영','사','과'].map(tag=>scored(select(pool,[tag]),gradePoint,2));
+      if (picks.some(rows=>rows.length===1) && !input.completeTranscript) return hold('누락 교과군의 과목을 확인해 주세요.');
+      const eligible=picks.filter(rows=>rows.length===2);
+      if (eligible.length<2) return need(4);
+      if (eligible.flat().some(x=>!Number.isInteger(x.credit)||x.credit<1)) return hold('선택 교과의 이수단위를 확인해 주세요.');
+      const top=eligible.map(rows=>round(weightedByCredit(rows,unitScore),3)).sort((a,b)=>b-a).slice(0,2);
+      if (mode==='interview60') {
+        const isSixty=['간호학과','스포츠산업학부','스포츠과학부'].includes(dept);
+        const score=isSixty?sum(top)*9+60:sum(top)*13+20;
+        return {...finish(score,3),max:isSixty?600:800,scoreLabel:'교과 성분'};
+      }
+      return finish(sum(top)*15+100,3);
+    }
+    case 'hanseo': {
+      if (!hasAttendance) return hold('지각·조퇴를 제외한 미인정 결석일수를 입력해 주세요.');
+      const groups=[['국'],['영','외'],['수'],['사','과']];
+      const chosen=groups.flatMap(tags=>takeCourses(select(L,tags),[],2,0,gradePoint,input.completeTranscript));
+      const careers=scored(C,x=>({'A':9.5,'B':6.5,'C':3})[x.achievement],2);
+      if (chosen.length!==8 || careers.length<2 && !input.completeTranscript) return need(10);
+      const total=sum(chosen.map(unitScore))+sum(careers.map(x=>({'A':9.5,'B':6.5,'C':3})[x.achievement]))+(2-careers.length)*2;
+      const attendanceBand=[0,4,8,11,15,19,Infinity].findIndex(x=>attendance<=x);
+      return finish(Math.floor((total/10)*1000+1e-8)/1000*45+[50,49,47,45,40,36,30][attendanceBand],3);
+    }
+    case 'ulsan': {
+      if (academic.some(x=>!Number.isInteger(x.credit)||x.credit<1)) return hold('반영 교과별 이수단위를 입력해 주세요.');
+      const chosen=[['국'],['수'],['영'],['사','과','한']].flatMap(tags=>scored(select(academic,tags).filter(x=>x.credit>=2),gradePoint,3));
+      const best=scored(chosen,gradePoint,10);
+      if (best.length!==10) return need(10);
+      const band=config.bands.findIndex(x=>average(grades(best))<=x);
+      return {...finish(config.points[band]),scoreLabel:'공통·일반선택 교과 성분'};
+    }
+    case 'wonkwang': {
+      if (!hasAttendance) return hold('지각·조퇴·결과를 제외한 미인정 결석일수를 입력해 주세요.');
+      const converted=convert(career,[1,3,5]);
+      if (!academic.length || !converted.length) return hold('2015 개정교육과정 성적은 공통·일반 및 진로선택 과목이 필요합니다.');
+      const selected=academic.concat(converted);
+      if (selected.some(x=>!Number.isInteger(x.credit)||x.credit<1)) return hold('반영 교과별 이수단위를 입력해 주세요.');
+      const band=[3,6,15,30,49,Infinity].findIndex(x=>attendance<=x);
+      return finish(500+(9-weightedByCredit(academic,x=>x.grade))*8.75+
+        (9-weightedByCredit(converted,x=>x.grade))*2.5+[10,8,6,4,2,0][band]);
+    }
+
     case 'mmu': {
       const weights=config.deptWeights[dept];
       if (!weights) return hold('건강진단 또는 모집단위별 교과·수능 기준을 확인해 주세요.');
