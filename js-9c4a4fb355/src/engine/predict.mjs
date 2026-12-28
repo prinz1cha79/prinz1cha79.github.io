@@ -51,6 +51,8 @@ const AREA = { ko: '국', ma: '수', en: '영', ta: '탐' };
 function ratioText(s) {
   if (s.w && s.w.hold) return '국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(계산 보류)';
   if (s.w && s.w.ist) return '국·수 표준점수 + 영어·한국사 등급점수 + 과학 2과목 변환표준점수(Ⅱ 5% 가산)';
+  if (s.w && s.w.pk) { const k = s.w.pk; return `(표준점수·영어 등급점수÷200) × 국 ${k.ko}·수 ${k.ma}·영 ${k.enPts}·탐 2과목 ${k.ta}점 + 가산점`; }
+  if (s.w && s.w.cha) return '국 20·수 30(표준점수÷최고점)·영 20·과탐 변환표준점수 2과목 평균 30';
   if (s.w && s.w.sch) return s.w.sch.med ? '800 + (국 20·수 30·영 30·탐 2과목 평균 20)×2' : '800 + (국·수·영 중 높은 2개 40%씩 + 탐 1과목 20%)×2';
   if (s.w && s.w.wku) return s.w.wku.best ? '국·수 높은 표준점수 1개 + 영어 + 탐구 1과목' : `국×${s.w.wku.ko}·수×${s.w.wku.ma} + 영어 + 탐구 2과목(표·백 평균)`;
   if (s.w && s.w.edu) return s.w.edu === 'snue' ? '국·수·탐(2과목) 표준점수 × 266.7/160' : '(국+수+영+탐 2과목) × 500/800 + 한국사';
@@ -61,8 +63,8 @@ function ratioText(s) {
   if (s.sk) return s.sk.alts.map(c => `${c.label}: 국×${c.ko}·수×${c.ma}·탐×${c.ta}·영×${c.en}`).join(' 또는 ');
   if (s.yv) return ({ I: '유형Ⅰ: 국×1.5+수+영+탐 2과목 합', II: '유형Ⅱ: 국+수×1.5+영+탐 합×1.5', III: '유형Ⅲ: 국+수+영+탐 평균' })[s.yv.type] || '';
   if (s.j && s.j.alts) return s.j.alts.map(a => ratioText({ j: { pick: a } })).join(' 또는 ') + ' 중 높은 점수';
-  if (s.j && s.j.pick && s.j.pick.some(g => g.must)) return s.j.pick.map(g => `${g.must.map(x => AREA[x]).join('·')} 필수 + ${g.of.map(x => AREA[x]).join('·')} 중 높은 ${g.w.length - g.must.length}개, 점수 순 ${g.w.join('·')}`).join(' / ');
-  if (s.j && s.j.pick) return s.j.pick.map(g => { const w = g.w.filter(x => x), n = g.of.map(k => AREA[k]).join('·'); return g.of.length === 1 ? `${n} ${w[0]}` : `${n} 중 점수 높은 순 ${w.join('·')}`; }).join(' / ');
+  if (s.j && s.j.pick && s.j.pick.some(g => g.must)) return s.j.pick.map(g => `${g.must.map(x => AREA[x]).join('·')} 필수 + ${g.of.map(x => AREA[x]).join('·')} 중 높은 ${g.w.length - g.must.length}개, 점수 순 ${g.w.map(x => Math.round(x * 100) / 100).join('·')}`).join(' / ');
+  if (s.j && s.j.pick) return s.j.pick.map(g => { const w = g.w.filter(x => x), n = g.of.map(k => AREA[k]).join('·'); return g.of.length === 1 ? `${n} ${w[0]}` : `${g.rest ? '앞에서 쓴 영역을 뺀 ' : ''}${n} 중 점수 높은 순 ${w.map(x => Math.round(x * 100) / 100).join('·')}`; }).join(' / ');
   const r = s.ratio || {};
   return ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / ');
 }

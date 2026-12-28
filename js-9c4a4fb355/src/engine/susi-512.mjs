@@ -49,6 +49,54 @@ export function extra512(program, naesin) {
   const P = x => g.points[x.grade], CP = x => g.careerPoints[x.achievement];
   if (!L.length) return needL();
 
+  if (g.kind === 'lin') {   // 평균 석차등급(둘째 자리) → 총점 - (등급-1)×step
+    const avg = r(wavg(L, x => x.grade), 2);
+    return ok(r(g.max - (avg - 1) * g.step, 2), `평균 석차등급 ${avg}.`);
+  }
+  if (g.kind === 'hs') {   // 반영교과 과목의 배점 단위 가중 평균÷5×100 + 이수단위 합×0.05, 상한 100. choose 는 점수가 높은 교과.
+    if (!tagged(L)) return hold(NEED_TAG);
+    const member = k => x => k === '사' ? ['사', '한'].includes(x.g) : x.g === k;
+    let best = null;
+    const pickFrom = (i, chosen) => {
+      if (i === g.choose.length) {
+        const keys = g.fixed.concat(chosen);
+        if (keys.some(k => !L.some(member(k)))) return;
+        const a = L.filter(x => keys.some(k => member(k)(x))), v = r(Math.min(wavg(a, P) / 5 * 100 + sum(a, x => x.credit) * 0.05, g.max), 2);
+        if (!best || v > best.v) best = { v, keys };
+        return;
+      }
+      for (const k of g.choose[i]) pickFrom(i + 1, chosen.concat(k));
+    };
+    pickFrom(0, []);
+    if (!best) return hold('계산 보류 — 반영교과에 석차등급 과목이 없는 교과가 있습니다. 요강에 처리 규정이 없습니다');
+    return ok(best.v, `반영교과 ${best.keys.join('·')}.`);
+  }
+  if (g.kind === 'hl') {   // 교과별 평균 석차등급 → 상위 교과 가중 평균 → 1012.5-112.5×등급 + 진로 상위 3과목 평균, 상한 900
+    if (!tagged(L) || !tagged(C)) return hold(NEED_TAG);
+    const gr = k => { const a = L.filter(x => k === '사' ? ['사', '한'].includes(x.g) : x.g === k); return a.length ? r(wavg(a, x => x.grade), 5) : null; };
+    const sg = [gr('사'), gr('과')].filter(v => v != null), sq = sg.length ? Math.min(...sg) : null;   // 사회·과학 중 우수한 한 교과
+    const by = { 국: gr('국'), 영: gr('영'), 수: gr('수'), 탐: sq };
+    const need = g.shape === 'nurse' ? ['국', '영', '수', '탐'] : g.shape === 'global' ? ['영'] : [];
+    if (need.some(k => by[k] == null)) return hold('지원 자격 확인 — 반영교과 가운데 석차등급이 없는 교과가 있으면 요강상 불합격입니다');
+    const others = keys => keys.map(k => by[k]).filter(v => v != null).sort((a, b) => a - b);
+    let avg;
+    if (g.shape === 'nurse') avg = by.국 * 0.2 + by.영 * 0.2 + by.수 * 0.4 + by.탐 * 0.2;
+    else {
+      const o = others(g.shape === 'global' ? ['국', '수', '탐'] : ['국', '영', '수', '탐']), n = g.shape === 'global' ? 2 : 3;
+      if (o.length < n) return hold('지원 자격 확인 — 반영교과 가운데 석차등급이 없는 교과가 있으면 요강상 불합격입니다');
+      avg = g.shape === 'global' ? by.영 * 0.5 + (o[0] + o[1]) * 0.25 : (o[0] + o[1] + o[2]) / 3;
+    }
+    const credits = sum(L.concat(C).filter(x => ['국', '수', '영', '사', '과', '한'].includes(x.g)), x => x.credit);
+    if (credits < 40) return hold(`지원 자격 확인 — 반영교과 이수단위 합이 ${credits}입니다(40 이상 필요)`);
+    avg = r(avg, 5);
+    const car = C.length ? r(sum(C.map(CP).sort((a, b) => b - a).slice(0, 3), x => x) / 3, 5) : 0;
+    return ok(r(Math.min(1012.5 - 112.5 * avg + car, 900), 2), `평균 석차등급 ${avg} + 진로 가산 ${car}.`);
+  }
+  if (g.kind === 'avg' && g.koMinCredit) {
+    if (!tagged(L.concat(C))) return hold(NEED_TAG);
+    const ko = sum(L.concat(C).filter(x => x.g === '국'), x => x.credit);
+    if (ko < g.koMinCredit) return hold(`계산 보류 — 국어 이수단위 합이 ${ko}입니다. 요강의 "국어 교과 성적 90% 반영" 적용 방식이 분명하지 않아 점수를 내지 않습니다`);
+  }
   if (g.kind === 'avg') {   // 등급점수(+진로 환산점수)의 단위 가중 평균 × 배율
     let cs = g.careerPoints ? C : [];
     if (g.careerTop) cs = cs.slice().sort((a, b) => CP(b) - CP(a) || b.credit - a.credit).slice(0, g.careerTop);
