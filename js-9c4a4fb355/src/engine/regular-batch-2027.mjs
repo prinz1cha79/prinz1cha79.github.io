@@ -49,7 +49,7 @@ export function regularBatch(unit, stu, ds) {
     }
     case 'marine': {
       const areas = [s[0] * sc.weights[0], s[1] * sc.weights[1], eng, sum(s.slice(2)) * sc.weights[3]];
-      if (stu.ma.sel === '미적분') areas[1] *= 1 + sc.math;
+      if (sc.math && normalize(stu.ma?.sel) === '미적분') areas[1] *= 1 + sc.math;
       if (sc.sci && t.every(science)) areas[3] *= 1.1;
       return finish(sum(areas) + history);
     }

@@ -70,7 +70,7 @@ function openEdit(id) {
   <label>고교 졸업 여부 ${sel('graduated', ['미입력', '졸업예정', '졸업'], s.naesin?.graduated === true ? '졸업' : s.naesin?.graduated === false ? '졸업예정' : '미입력')}</label>
   <label><input name="completeTranscript" type="checkbox" ${s.naesin?.completeTranscript ? 'checked' : ''}> 반영 대상 전체 교과 성적을 입력함</label>
   <label><input name="seowonRegionEligible" type="checkbox" ${s.naesin?.regionEligible ? 'checked' : ''}> 서원대 지역인재 지원 자격 확인</label>
-  <label>봉사시간(한국교원대) ${inp('volunteerHours', s.naesin?.volunteerHours, 64)}</label>
+  <label>봉사시간(한국교원대·영산선학대) ${inp('volunteerHours', s.naesin?.volunteerHours, 64)}</label>
   <label>2학년 미인정 결석일수(경동대, 지각·조퇴·결과 제외) ${inp('secondYearAbsent', s.naesin?.secondYearAbsent, 64)}</label>
   <label>질병 제외 결석일수(경일대) ${inp('nonIllnessAbsent', s.naesin?.nonIllnessAbsent, 64)}</label>
   <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대·송원대·예수대는 지각·조퇴·결과의 대학별 환산분 포함 · 호남대는 졸업예정자 3-1까지, 졸업자 3학년 전체) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
@@ -99,16 +99,18 @@ function sampleText() {
   return TEMPLATE_COLUMNS.join('\t') + '\n' + rows.map(r => r.join('\t')).join('\n');
 }
 function itemHTML(u, s, stuObj) {
-  const r = computeConversion(u, s, dataset), nz = naesinSupport(u, naesinRules), key = 'u' + u.id;
-  const na = nz.supported && !r.component ? applyNaesin(u, r.conv, stuObj.naesin, naesinRules) : null;
+  const r = computeConversion(u, s, dataset, stuObj.naesin), nz = naesinSupport(u, naesinRules), key = 'u' + u.id;
+  const combinedStudent = u.scoring.formula === 'regular-final-2027' && u.scoring.branch === 'luther';
+  const na = nz.supported && !r.component && !combinedStudent ? applyNaesin(u, r.conv, stuObj.naesin, naesinRules) : null;
   const score = r.status === 'ok' ? `${r.conv.toFixed(u.scoring.digits || 2)}<span class="muted">${u.scoring.total != null ? ' / ' + u.scoring.total : ' (만점 없는 합산점)'}</span>` : '<span class="muted">계산 보류</span>';
-  const nline = r.component ? '' : nz.supported ? (na.status === 'ok' ? `<div>내신(교과) ${na.naesin.toFixed(2)}점 → 수능+내신 합계 <b>${na.total.toFixed(2)}</b></div>` : `<div class="muted">내신: ${esc(na.label)}</div>`) : `<div class="muted"><span class="tag hold">내신 미지원</span> 요강으로 확인한 대학만 계산합니다</div>`;
+  const nline = r.component || combinedStudent ? '' : nz.supported ? (na.status === 'ok' ? `<div>내신(교과) ${na.naesin.toFixed(2)}점 → 수능+내신 합계 <b>${na.total.toFixed(2)}</b></div>` : `<div class="muted">내신: ${esc(na.label)}</div>`) : `<div class="muted"><span class="tag hold">내신 미지원</span> 요강으로 확인한 대학만 계산합니다</div>`;
   const rec = results.find(x => x.univ === u.univ && String(u.dept).includes(String(x.dept).split(',')[0]));
   const lastY = rec && [...rec.years].reverse().find(y => y.convCut != null), vd = lastY && r.status === 'ok' && u.scoring.total != null && lastY.convCut > u.scoring.total * 0.5 ? verdictOf(r.conv, lastY.convCut, u.scoring.total) : null;
   const vline = vd && vd.diffPct != null ? `<div class="muted">작년(${lastY.year}) 대학 발표 컷과의 차이 ${vd.diffPct > 0 ? '+' : ''}${vd.diffPct}% (참고 표시 — 합격 판단 아님, 척도 확인 필요)</div>` : '';
   const src = u.source || {}, nsrc = nz.supported ? nz.rule.source : null;
-  return `<div class="item"><div class="top"><div><span class="tag">${esc(u.group)}${u.group === '군외' ? '' : '군'}</span><span class="name">${esc(u.univ)}</span> <span class="muted">${esc(u.type)}</span><br>${esc(String(u.dept).slice(0, 40))}</div><div class="score">${score}</div></div>
-  ${r.component ? `<div>수능 성분 <b>${r.component.score.toFixed(u.scoring.digits ?? 2)} / ${r.component.max}</b>${u.scoring.historyTable ? ' <span class="muted">(가산 전 만점 · 성분에는 한국사 가산 포함)</span>' : ''}</div>` : ''}
+  return `<div class="item"><div class="top"><div><span class="tag">${esc(u.group)}${['가','나','다'].includes(u.group) ? '군' : ''}</span><span class="name">${esc(u.univ)}</span> <span class="muted">${esc(u.type)}</span><br>${esc(String(u.dept).slice(0, 40))}</div><div class="score">${score}</div></div>
+  ${r.component ? `<div>${esc(r.component.label || '수능 성분')} <b>${r.component.score.toFixed(u.scoring.digits ?? 2)} / ${r.component.max}</b>${u.scoring.historyTable && u.scoring.formula !== 'regular-final-2027' ? ' <span class="muted">(가산 전 만점 · 성분에는 한국사 가산 포함)</span>' : ''}</div>` : ''}
+  ${(r.extraComponents || []).map(c => `<div>${esc(c.label)} <b>${c.score.toFixed(2)} / ${c.max}</b></div>`).join('')}
   ${r.status !== 'ok' ? `<div class="muted">사유: ${esc(r.reasons.join('; '))}</div>` : u.scoring.totalNote ? `<div class="muted">${esc(u.scoring.totalNote)}</div>` : ''}${nline}${vline}
   ${quotaHTML(u)}
   <button class="ev" data-k="${key}" aria-expanded="${open.has(key)}" aria-controls="p-${key}" style="margin-top:6px">근거 보기</button>

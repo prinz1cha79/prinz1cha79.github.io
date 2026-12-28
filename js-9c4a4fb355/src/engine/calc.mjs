@@ -1,3 +1,4 @@
+import { regularFinal } from './regular-final-2027.mjs';
 // 정시 환산점 계산 — 화면과 분리된 순수 함수. 로컬 LLM·화면·시험이 같은 함수를 부른다.
 // 입력: unit(대학 자료 JSON, docs/unit-schema.md), student(src/engine/student.mjs 형식), dataset({bv, mx})
 // 출력: { status:'ok'|'unsupported', conv, notes[], warns[], reasons[] }
@@ -73,11 +74,12 @@ export function minReason(rule, stu) {
   if (rule.tam === 'avg' && rule.areas.includes('tam') && Math.floor(sum) <= rule.sumMax) return '탐구 2과목 평균의 소수점 처리 규정을 요강에서 확인하지 못해 최저 충족을 판정하지 않습니다(' + rule.label + ')';
   return '수능최저학력기준 미충족(' + rule.label + ')';
 }
-export function computeConversion(unit, stu, ds) {
+export function computeConversion(unit, stu, ds, naesin) {
   const sc0 = unit.scoring || {};
   if (sc0.formula === 'regular-batch-2027') return regularBatch(unit, stu, ds);
   if (sc0.formula === 'regular-next-2027') return regularNext(unit, stu);
   if (sc0.formula === 'regular-december-2027') return regularDecember(unit, stu);
+  if (sc0.formula === 'regular-final-2027') return regularFinal(unit, stu, naesin);
   if (sc0.formula === 'regular-campus-2027') return regularCampus(unit, stu);
   if (sc0.formula === 'regular-follow-2027') return regularFollow(unit, stu);
   if (sc0.tamConvKey) {   // 입학처가 공지한 탐구 변환표준점수(백분위→점수)로 탐구 점수를 바꿔 계산
