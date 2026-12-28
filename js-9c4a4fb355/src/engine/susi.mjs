@@ -1,3 +1,4 @@
+import { regionalGyogwa } from './susi-regional-2027.mjs';
 import { finalistGyogwa } from './susi-finalists-2027.mjs';
 // 수시 지원 분석: 수능최저 충족 판정, 지원 횟수·중복 점검, 시험·면접 날짜 겹침, 학생부 교과 환산(요강으로 확인한 대학만).
 import { adjustedGrade } from './naesin.mjs';
@@ -21,6 +22,21 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   if (!program) return { status: 'unsupported', label: '미지원 — 요강으로 확인한 전형이 아닙니다' };
   const target = deptName(dept);
   if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
+  if (program.gyogwa?.method === 'regional-2027') {
+    if (program.gyogwa.holdDept?.some(name=>target.includes(name))) return pending(program.gyogwa.holdReason);
+    if (program.gyogwa.deptScoped&&!program.deptOnly.includes(target)) return pending('전형별 모집단위와 지원 자격을 확인해 주세요.');
+    if (program.gyogwa.kind==='sw'&&target==='수학교육과') {
+      const raw=String(stu.ma?.sel??'').replace(/\s+/g,'');
+      if (!validGrade(stu.ma?.g)||!['확률과통계','미적분','기하'].includes(raw)) return pending('수학 선택과목과 등급을 확인해 주세요.');
+      const limit=raw==='확률과통계'?(program.type==='지역인재전형'?3:2):4;
+      const ok=stu.ma.g<=limit;
+      return {status:'ok',ok,label:raw+' '+stu.ma.g+'등급 (기준 '+limit+') — '+(ok?'충족':'미충족')};
+    }
+    if (program.choi?.some(r=>r.when?.deptExact?.includes(target)&&!r.none) &&
+        (![stu.ko?.g,stu.ma?.g,stu.en].every(validGrade) ||
+         ![stu.t1,stu.t2].every(t=>validGrade(t?.g)&&academicSubjects.has(subjectKey(t.sub))) ||
+         subjectKey(stu.t1?.sub)===subjectKey(stu.t2?.sub))) return pending('수능 영역별 등급과 서로 다른 사탐·과탐 2과목을 확인해 주세요. 직탐·미응시는 별도입니다.');
+  }
   if (program.gyogwa?.method === 'finalists-2027') {
     if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
     if (program.gyogwa.deptScoped && !program.deptOnly.includes(target)) return pending('전형별 모집단위를 확인해 주세요.');
@@ -120,6 +136,7 @@ export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '�
   if (program.gyogwa.holdDept?.some(name => target.includes(name))) return pending(program.gyogwa.holdReason);
   if (program.gyogwa.deptScoped && !program.deptOnly.some(name => target === name)) return pending('해당 전형의 모집단위를 확인해 주세요.');
   if (program.gyogwa.method === 'finalists-2027') return finalistGyogwa(program, naesin ?? {}, target);
+  if (program.gyogwa.method === 'regional-2027') return regionalGyogwa(program, naesin ?? {}, target);
   if (program.gyogwa.method === 'review-2027') return reviewGyogwa(program, naesin ?? {}, target);
   const scope = program.gyogwa.deptVariants;
   const exact = String(dept || '').normalize('NFKC').replace(/\s+/g, '');
@@ -170,13 +187,13 @@ void adjustedGrade;
 export function parseSubjectLines(text) {
   return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c, ...rest] = l.split(/[,\t\s]+/); const credit = Number(c), name = '과목' + (i + 1);
     const tags = {}, nums = [];   // 뒤에 붙는 값: 숫자(원점수·성취비율), 교과(국·영·수·사·과·한·기), 공통/일선
-    for (const t of rest) { if (t === '') continue; if (Number.isFinite(Number(t))) nums.push(Number(t)); else if (/^[123]-[12]$/.test(t)) tags.term = t; else if (t === '공통') tags.common = true; else if (/^(일선|일반|선택)$/.test(t)) tags.common = false; else if (t === '전문') tags.professional = true; else if (/^(m|math)$/i.test(t)) tags.math = true; else { const k = subjectGroup(t); if (k) tags.group = k; } }
+    for (const t of rest) { if (t === '') continue; if (Number.isFinite(Number(t))) nums.push(Number(t)); else if (/^[123]-[12]$/.test(t)) tags.term = t; else if (t === '공통') tags.common = true; else if (/^(일선|일반|선택)$/.test(t)) tags.common = false; else if (t === '전문') tags.professional = true; else if (t === '성취') tags.achievementOnly = true; else if (/^(m|math)$/i.test(t)) tags.math = true; else { const k = subjectGroup(t); if (k) tags.group = k; } }
     if (/^[ABC]$/i.test(g) || (tags.professional && /^[DE]$/i.test(g))) { const o = { name, achievement: g.toUpperCase(), credit, ...tags }; delete o.math; if (nums.length >= 3) o.ratio = nums.slice(0, 3); if (nums.length === 4) o.raw = nums[3]; return o; }
     const o = { name, grade: Number(g), credit, ...tags }; if (nums.length) o.raw = nums[0]; if (o.group === '수') o.math = true; return o; });
 }
 // 과목 한 줄 문자열(입력 줄과 같은 형식으로 되돌림)
 export function subjectLineText(x) {
-  const k = subjectGroup(x.group), tail = [...(k ? [k] : x.math ? ['수'] : []), ...(x.common === true ? ['공통'] : x.common === false ? ['일선'] : []), ...(x.professional ? ['전문'] : []), ...(x.term ? [x.term] : [])];
+  const k = subjectGroup(x.group), tail = [...(k ? [k] : x.math ? ['수'] : []), ...(x.common === true ? ['공통'] : x.common === false ? ['일선'] : []), ...(x.professional ? ['전문'] : []), ...(x.achievementOnly ? ['성취'] : []), ...(x.term ? [x.term] : [])];
   return x.achievement ? [x.achievement, x.credit, ...(x.ratio || []), ...(x.ratio && x.raw != null ? [x.raw] : []), ...tail].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...tail].join(',');
 }
 
