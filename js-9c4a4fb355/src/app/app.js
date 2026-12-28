@@ -66,7 +66,7 @@ function openEdit(id) {
   const inp = (n, v, w = 72) => `<input name="${n}" aria-label="${n}" type="number" step="any" value="${v ?? ''}" style="width:${w}px">`;
   box.innerHTML = `<h2>${esc(s.name)} 수정</h2><form id="fm"><div class="row"><label>영어 등급 ${inp('en', u.en, 64)}</label><label>한국사 등급 ${inp('hi', u.hi, 64)}</label><label>내신 평균등급 ${inp('avg', s.naesin && s.naesin.avgGrade, 72)}</label></div>
   ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label><label>등급 ${inp(k + '_g', o.gradeInferred === false ? o.g : null, 60)}</label></div>`).join('')}
-  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수 · 한성대 전문교과는 D,3,수,전문 · 일부 대학은 교과 표시 국·영·수·사·과·한·기 필요 예: 2,4,국 · 제주대는 공통/일선도 2,4,국,공통 · 수원대·배재대는 학기도 2,4,국,2-1 · 배재대 제2외국어는 외, 한문은 한문) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
+  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수 · 한성대 전문교과는 D,3,수,전문 · 일부 대학은 교과 표시 국·영·수·사·과·한·기 필요 예: 2,4,국 · 제주대는 공통/일선도 2,4,국,공통 · 수원대·배재대는 학기도 2,4,국,2-1 · 배재대 제2외국어는 외, 한문은 한문 · 한남대 진로는 성취도·단위·A/B/C 비율·원점수·교과 예: A,3,35,35,30,91,국) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
   <label>미인정 결석일수(대학별 출결 환산 기준 적용, 해당 대학 계산 시 입력) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
@@ -146,7 +146,7 @@ function renderSusi() {
   if (!curId || !state.students.find(s => s.id === curId)) curId = state.students[0].id;
   const so = state.students.find(s => s.id === curId), cs = toCalcStudent(so), P = susiRules.programs || [], dept = window._sd || '', col = window._sc || '';
   const rows = P.map(p => { const na = p.gyogwa ? susiNaesin(susiRules, so.naesin || {}, p, dept) : null;
-    const ch = p.gyogwa?.method === 'batch-2027' && p.requireDept && na.status !== 'ok'
+    const ch = (p.gyogwa?.method === 'next-2027' || (p.gyogwa?.method === 'batch-2027' && p.requireDept)) && na.status !== 'ok'
       ? { ok: null, label: na.label }
       : evaluateChoi(p, cs, dept, col);
     return `<div class="item"><div class="top"><div><span class="tag">${esc(p.category)}</span><span class="name">${esc(p.univ)} ${esc(p.type)}</span></div><button class="addapp" data-id="${p.id}">지원 목록에 담기</button></div>
