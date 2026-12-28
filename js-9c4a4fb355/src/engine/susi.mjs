@@ -1,6 +1,7 @@
 // 수시 지원 분석: 수능최저 충족 판정, 지원 횟수·중복 점검, 시험·면접 날짜 겹침, 학생부 교과 환산(요강으로 확인한 대학만).
 import { adjustedGrade } from './naesin.mjs';
 import { extraGyogwa } from './susi-extra.mjs';
+import { extra512, subjectGroup } from './susi-512.mjs';
 export function programFor(rules, { univ, type }) {
   return (rules.programs || []).find(p => p.univ === univ && p.type === type) || null;
 }
@@ -19,8 +20,9 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   if (rule.none) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
   const miss = []; const g = { 국: stu.ko && stu.ko.g, 수: stu.ma && stu.ma.g, 영: stu.en };
   const tams = [stu.t1 && stu.t1.g, stu.t2 && stu.t2.g].filter(x => x != null);
-  if (rule.tamMode) { g.탐 = tams.length >= 2 ? (rule.tamMode === 'avg-round' ? Math.round((tams[0] + tams[1]) / 2 + 1e-9) : Math.floor((tams[0] + tams[1]) / 2)) : null; }
+  if (rule.tamMode) { g.탐 = tams.length >= 2 ? (rule.tamMode === 'avg' ? (tams[0] + tams[1]) / 2 : rule.tamMode === 'avg-round' ? Math.round((tams[0] + tams[1]) / 2 + 1e-9) : Math.floor((tams[0] + tams[1]) / 2)) : null; }
   else g.탐 = tams.length ? sumLowest(tams, rule.tamBest || 1) : null;
+  if (rule.en12 && g.영 != null && g.영 <= 2) g.영 = 1;
   for (const a of rule.areas) if (g[a] == null) miss.push(a);
   if (rule.hanguksaMax != null && stu.hi == null) miss.push('한국사');
   if (miss.length) return { status: 'need-input', ok: null, label: '입력 필요: ' + miss.join(', ') };
@@ -58,7 +60,7 @@ export function findConflicts(rules, events) {
 // 학교추천 교과 반영 점수 = 교과평균등급점수 × 0.9 (고려대 2027 수시 요강 13쪽)
 export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '고려대', type: '학교추천' })) {
   if (!program || !program.gyogwa) return { status: 'unsupported', label: '미지원' };
-  const ex = extraGyogwa(program, naesin); if (ex) return ex;
+  const ex = extraGyogwa(program, naesin) || extra512(program, naesin); if (ex) return ex;
   if (program.gyogwa.method === 'point-avg') {
     const g = program.gyogwa, all = (naesin && naesin.subjects) || [];
     const L = all.filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);
@@ -101,8 +103,13 @@ void adjustedGrade;
 // 과목별 내신 입력 줄("등급,단위수" 또는 진로선택 "A,단위수")을 과목 목록으로 바꾼다.
 export function parseSubjectLines(text) {
   return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c, ...rest] = l.split(/[,\t\s]+/); const credit = Number(c), name = '과목' + (i + 1);
-    if (/^[ABC]$/i.test(g)) { const o = { name, achievement: g.toUpperCase(), credit }; if (rest.length >= 3) o.ratio = rest.slice(0, 3).map(Number); return o; }
-    const o = { name, grade: Number(g), credit }; if (rest.length && rest[0] !== '' && Number.isFinite(Number(rest[0]))) o.raw = Number(rest[0]); if (/^(수|수학|m|math)$/i.test(rest[1] || '')) o.math = true; return o; });
+    const tags = {}, nums = [];   // 뒤에 붙는 값: 숫자(원점수·성취비율), 교과(국·영·수·사·과·한·기), 공통/일선
+    for (const t of rest) { if (t === '') continue; if (Number.isFinite(Number(t))) nums.push(Number(t)); else if (t === '공통') tags.common = true; else if (/^(일선|일반|선택)$/.test(t)) tags.common = false; else if (/^(m|math)$/i.test(t)) tags.math = true; else { const k = subjectGroup(t); if (k) tags.group = k; } }
+    if (/^[ABC]$/i.test(g)) { const o = { name, achievement: g.toUpperCase(), credit, ...tags }; delete o.math; if (nums.length >= 3) o.ratio = nums.slice(0, 3); return o; }
+    const o = { name, grade: Number(g), credit, ...tags }; if (nums.length) o.raw = nums[0]; if (o.group === '수') o.math = true; return o; });
 }
 // 과목 한 줄 문자열(입력 줄과 같은 형식으로 되돌림)
-export function subjectLineText(x) { return x.achievement ? [x.achievement, x.credit, ...(x.ratio || [])].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...(x.math ? ['수'] : [])].join(','); }
+export function subjectLineText(x) {
+  const k = subjectGroup(x.group), tail = [...(k ? [k] : x.math ? ['수'] : []), ...(x.common === true ? ['공통'] : x.common === false ? ['일선'] : [])];
+  return x.achievement ? [x.achievement, x.credit, ...(x.ratio || []), ...tail].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...tail].join(',');
+}

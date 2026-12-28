@@ -1,0 +1,199 @@
+// 2027 수시 교과 산식(항목 512). 대학 입학처 모집요강 식 그대로이며, 요강에 없는 경우는 점수를 내지 않고 사유를 돌려준다.
+const r = (x, d) => Math.round(x * 10 ** d + 1e-7) / 10 ** d;
+const cut = (x, d) => Math.floor(x * 10 ** d + 1e-7) / 10 ** d;
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const wavg = (a, f) => sum(a, x => f(x) * x.credit) / sum(a, x => x.credit);
+const hold = label => ({ status: 'need-input', label });
+
+// 교과 이름 → 국·영·수·사·과·한(한국사)·기(그 밖). 표시가 없으면 ''.
+export function subjectGroup(s) {
+  const t = String(s || '').trim();
+  if (!t) return '';
+  if (/^(한|한국사)$/.test(t)) return '한';
+  if (/^국(어)?($|\()/.test(t)) return '국';
+  if (/^영(어)?($|\()/.test(t)) return '영';
+  if (/^수(학)?($|\()/.test(t)) return '수';
+  if (/^(사|사회|역사|도덕)($|\()/.test(t)) return '사';
+  if (/^과(학)?($|\()/.test(t)) return '과';
+  return '기';
+}
+const COMMON = ['국어', '수학', '영어', '한국사', '통합사회', '통합과학', '과학탐구실험'];
+function rows(naesin) {
+  return ((naesin && naesin.subjects) || []).filter(x => x.credit > 0).map(x => {
+    let g = subjectGroup(x.group);
+    if (g === '사' && x.name === '한국사') g = '한';
+    const named = x.name && !/^과목\d+$/.test(x.name);
+    return { ...x, g, common: x.common != null ? x.common : named ? COMMON.includes(x.name) : undefined };
+  });
+}
+const band = c => { const t = [96.1, 89.1, 77.1, 60.1, 40.1, 23.1, 11.1, 4.1]; const i = t.findIndex(v => c >= v - 1e-9); return i < 0 ? 9 : i + 1; };
+const NEED_TAG = '줄 끝에 교과(국·영·수·사·과·한, 그 밖은 기)를 붙여 주세요. 예: 2,4,국';
+
+// 상위 n개를 고를 때 동점 과목의 단위수에 따라 결과가 달라지는지 본다(요강에 동점 규정이 없으면 보류).
+function topTie(list, n, key, score) {
+  const pick = dir => list.slice().sort((a, b) => key(b) - key(a) || dir * (b.credit - a.credit)).slice(0, n);
+  const big = score(pick(1)), small = score(pick(-1));
+  return { value: big, ambiguous: Math.abs(big - small) > 1e-9 };
+}
+
+export function extra512(program, naesin) {
+  const g = program.gyogwa;
+  if (g.method !== 'u512') return null;
+  const all = rows(naesin);
+  const inc = x => !g.include || !x.g || g.include.includes(x.g);
+  const L = all.filter(x => x.grade >= 1 && x.grade <= 9 && inc(x));
+  const C = all.filter(x => /^[ABC]$/.test(x.achievement || '') && inc(x));
+  const ok = (score, extra = '') => ({ status: 'ok', score, digits: Math.abs(score * 100 - Math.round(score * 100)) > 1e-6 ? 3 : 2, max: g.max, source: program.source, note: (extra ? extra + ' ' : '') + g.note });
+  const needL = () => hold('과목별 등급·단위수 입력이 필요합니다(진로선택은 성취도 A·B·C)');
+  const tagged = list => list.every(x => x.g);
+  const P = x => g.points[x.grade], CP = x => g.careerPoints[x.achievement];
+  if (!L.length) return needL();
+
+  if (g.kind === 'avg') {   // 등급점수(+진로 환산점수)의 단위 가중 평균 × 배율
+    let cs = g.careerPoints ? C : [];
+    if (g.careerTop) cs = cs.slice().sort((a, b) => CP(b) - CP(a) || b.credit - a.credit).slice(0, g.careerTop);
+    const v = wavg(L.concat(cs), x => x.grade ? P(x) : CP(x));
+    return ok(r(r(v, g.avgRound ?? 9) * (g.mult || 1), g.round ?? 2));
+  }
+  if (g.kind === 'swu') {
+    const credits = sum(L, x => x.credit);
+    if (credits < g.minCredit) return hold(`지원 자격 확인 — 반영교과 석차등급 과목이 ${credits}학점입니다(${g.minCredit}학점 이상 필요)`);
+    const top = C.map(CP).sort((a, b) => b - a).slice(0, 3), bonus = r(sum(top, x => x) / 3, 2);
+    return ok(r(r(wavg(L, P), 2) + bonus, 2), `교과 평균 ${r(wavg(L, P), 2)} + 진로 가산 ${bonus}.`);
+  }
+  if (g.kind === 'duk') {
+    const main = wavg(L, P);
+    let car = C.length ? wavg(C, CP) : null, how = '';
+    if (car == null) { car = main >= 100 - 1e-9 ? 99 : main >= 99 ? 97.9 : main >= 97 ? 95.7 : main >= 95 ? 93.5 : main >= 85 ? 88 : 0; how = `진로선택이 없어 요강 비교내신(CASE 1) ${car}점 적용.`; }
+    return ok(r(main * 9 + car, 2), how);
+  }
+  if (g.kind === 'sku') {
+    if (!tagged(L)) return hold(NEED_TAG);
+    const credits = sum(L, x => x.credit);
+    if (g.minCredit && credits < g.minCredit) return hold(`지원 자격 확인 — 반영교과 석차등급 과목이 ${credits}학점입니다(${g.minCredit}학점 이상 필요)`);
+    const parts = [];
+    for (const k of [['국'], ['영'], ['수'], ['사', '과', '한']]) {
+      const a = L.filter(x => k.includes(x.g));
+      if (!a.length || (!g.top && sum(a, x => x.credit) < 4)) { parts.push(0); continue; }
+      if (!g.top) { parts.push(wavg(a, P)); continue; }
+      const pick = topTie(a, g.top, x => -x.grade, l => wavg(l, P));
+      if (pick.ambiguous) return hold(`계산 보류 — ${k.join('·')} 교과에서 ${g.top}번째 과목과 같은 등급의 과목들 단위수가 달라 점수가 갈립니다. 요강에 동점 과목 선택 규정이 없습니다`);
+      parts.push(pick.value);
+    }
+    return ok(cut(sum(parts, v => v) * 0.25 * 10, 3));
+  }
+  if (g.kind === 'dd') {   // 교과별 단순 평균(단위 가중 없음)
+    const have = L.concat(all.filter(x => x.grade >= 1 && x.grade <= 9 && !inc(x)));
+    if (!tagged(have)) return hold(NEED_TAG);
+    const mean = k => { const a = L.filter(x => k.includes(x.g)); return a.length ? sum(a, P) / a.length : null; };
+    const req = g.required.map(k => mean(k === '사' ? ['사', '한'] : [k]));
+    const opt = g.choose ? g.choose.map(k => mean(k === '사' ? ['사', '한'] : [k])).filter(v => v != null) : null;
+    if (req.includes(null) || (opt && !opt.length)) return hold('지원 자격 확인 — 반영해야 할 교과에 과목이 없으면 요강상 부적격입니다');
+    const v = req.concat(opt ? [Math.max(...opt)] : []);
+    return ok(r(sum(v, x => x) / v.length * 10, 2));
+  }
+  if (g.kind === 'ssu') {
+    if (!tagged(L) || !tagged(C)) return hold(NEED_TAG);
+    let main = 0;
+    for (const [k, w] of Object.entries(g.weights)) {
+      const a = L.filter(x => k === '사' ? ['사', '한'].includes(x.g) : x.g === k);
+      if (!a.length) return hold(`계산 보류 — ${k} 교과 석차등급 과목이 없습니다. 요강에 처리 규정이 없어 점수를 내지 않습니다`);
+      main += cut(wavg(a, P), 5) * w / 100;
+    }
+    const cs = C.filter(x => Object.keys(g.weights).some(k => k === '사' ? ['사', '한'].includes(x.g) : x.g === k));
+    if (!cs.length) return hold('계산 보류 — 반영교과 진로선택 과목이 없습니다. 요강에 처리 규정이 없어 점수를 내지 않습니다');
+    const a = cut(cut(main, 5) * 8, 3), ratio = cs.length >= 3 ? 20 : cs.length === 2 ? 18 : 16;
+    const b = cut(cut(wavg(cs, CP), 5) * 2 * ratio / 20, 3);
+    return ok(cut(a + b, 3), `공통·일반선택 ${a} + 진로선택 ${b}.`);
+  }
+  if (g.kind === 'gachon') {
+    const t2 = x => g.top[x.grade], all2 = wavg(L, t2);
+    if (g.allSubjects) return ok(r(all2, 2));
+    const one = wavg(L, P);
+    if (L.length < 10) return ok(r(one, 2), `석차등급 과목이 10개 미만이라 유형1(전 과목)만 계산.`);
+    const pick = topTie(L, 10, x => -x.grade, a => wavg(a, t2));
+    if (pick.ambiguous && pick.value > one) return hold('계산 보류 — 10번째 과목과 같은 등급의 과목들 단위수가 달라 점수가 갈립니다. 요강에 동점 과목 선택 규정이 없습니다');
+    return ok(r(Math.max(one, pick.value), 2), `유형1 ${r(one, 2)} · 유형2 ${r(pick.value, 2)} 중 높은 점수.`);
+  }
+  if (g.kind === 'inu') {
+    const rest = all.filter(x => x.grade >= 1 && x.grade <= 9);
+    if (!tagged(rest) || !tagged(C)) return hold(NEED_TAG);
+    let total = 0, credits = 0;
+    for (const [k, w] of Object.entries(g.weights)) {
+      const member = x => k === '사' ? ['사', '한'].includes(x.g) : x.g === k;
+      const a = L.filter(member), avg = a.length ? wavg(a, x => x.grade) : null;
+      total += (avg == null ? g.bands.at(-1)[1] : g.bands.find(([hi]) => hi == null || r(avg, 6) < hi)[1]) * w / 100;
+      credits += sum(a.concat(C.filter(member)), x => x.credit);
+    }
+    return ok(r(total + credits * g.bonus, 2), `교과 ${r(total, 2)} + 가산 ${r(credits * g.bonus, 2)}(반영교과 ${credits}학점).`);
+  }
+  if (g.kind === 'jbnu') {
+    let v = wavg(L, P);
+    if (C.length) {
+      const pick = topTie(C, 3, CP, a => wavg(a, CP));
+      if (pick.ambiguous) return hold('계산 보류 — 진로선택 상위 3과목이 동점인데 단위수가 달라 점수가 갈립니다. 요강에 동점 과목 선택 규정이 없습니다');
+      v = v * 0.9 + pick.value * 0.1;
+    }
+    return ok(r(930 + 70 * v / 9.8, 2), C.length ? '' : '진로선택이 없어 공통·일반선택만 반영.');
+  }
+  if (g.kind === 'jnu') {
+    const real = wavg(L, P) * 2.25;
+    let car, how;
+    if (C.length >= 3) { car = r(sum(C.map(CP).sort((a, b) => b - a).slice(0, 3), x => x) / 3, 3); how = `진로 상위 3과목 ${car}`; }
+    else { car = Math.max(3, r(real * 0.06666, 2)); how = `진로 3과목 미만이라 비교내신 ${car}`; }
+    return ok(r(660 + real + car, 2), `기본 660 + 등급과목 ${r(real, 2)} + ${how}.`);
+  }
+  if (g.kind === 'ratio') {   // 진로선택은 성취도 비율로 석차등급을 만들어 함께 평균
+    const bad = C.filter(x => x.achievement !== 'A' && (!Array.isArray(x.ratio) || x.ratio.length !== 3 || x.ratio.some(v => !(v >= 0))));
+    if (bad.length) return hold('진로선택 B·C 과목은 "성취도,단위수,A비율,B비율,C비율"(예: B,3,40,30,30)로 넣어야 계산됩니다');
+    const conv = C.map(x => ({ ...x, grade: x.achievement === 'A' ? 1 : band(x.achievement === 'B' ? x.ratio[1] + x.ratio[2] : x.ratio[2]) }));
+    let list = L.concat(conv);
+    if (g.mergeSemesters) {   // 같은 이름의 과목을 두 학기에 이수하면 등급점수를 산술평균
+      const m = new Map();
+      list.forEach((x, i) => { const year = String(x.term || '').split('-')[0], named = x.name && !/^과목\d+$/.test(x.name); const key = named && year ? year + '|' + x.name : '#' + i; (m.get(key) || m.set(key, []).get(key)).push(x); });
+      list = [...m.values()].map(a => ({ credit: sum(a, x => x.credit), pt: sum(a, P) / a.length }));
+    } else list = list.map(x => ({ credit: x.credit, pt: P(x) }));
+    return ok(r(wavg(list, x => x.pt) * (g.mult || 1) + (g.add || 0), 2));
+  }
+  if (g.kind === 'kangwon') {
+    const main = r(wavg(L, P), 3);
+    if (!C.length) return ok(main, '진로선택이 없어 공통·일반선택 100%.');
+    const car = r(wavg(C, CP), 3);
+    return ok(r(r(main * 0.9, 3) + r(car * 0.1, 3), 3));
+  }
+  if (g.kind === 'gnu') {
+    if (!tagged(L) || !tagged(C)) return hold(NEED_TAG);
+    const credits = sum(L, x => x.credit), base = sum(L, x => P(x) * x.credit) / Math.max(credits, 66);
+    let bonus = 0;
+    for (const k of [['국'], ['영'], ['수'], ['사', '한'], ['과']]) bonus += sum(C.filter(x => k.includes(x.g)).map(CP).sort((a, b) => b - a).slice(0, 3), x => x) / 3;
+    bonus /= 5;
+    return ok(r(850 + base + bonus, 2), `${credits < 66 ? `66학점에 모자란 ${66 - credits}학점은 9등급(0점) 처리. ` : ''}기본 850 + 등급과목 ${r(base, 5)} + 진로 가산 ${r(bonus, 5)}.`);
+  }
+  if (g.kind === 'jeju') {
+    if (L.some(x => x.common === undefined)) return hold('석차등급 과목마다 "공통" 또는 "일선"(일반선택)을 붙여 주세요. 예: 2,4,국,공통 — 제주대는 반영비율이 다릅니다');
+    const A = L.filter(x => x.common), B = L.filter(x => !x.common);
+    const cs = C.slice().sort((a, b) => CP(b) - CP(a) || b.credit - a.credit).slice(0, 3);
+    const av = a => r(wavg(a, x => x.grade ? P(x) : CP(x)), 1), part = (a, w) => r(av(a) * w, 1);
+    let v;
+    if (A.length && B.length && cs.length) v = part(A, 0.3) + part(B.concat(cs), 0.7);
+    else if (!A.length && B.length && cs.length) v = part(B, 0.7) + part(cs, 0.3);
+    else if (A.length && !B.length && cs.length) v = part(A, 0.7) + part(cs, 0.3);
+    else if (A.length && B.length) v = part(A, 0.4) + part(B, 0.6);
+    else v = av(L.concat(cs));
+    return ok(r(v, 1));
+  }
+  if (g.kind === 'kgu') {
+    let l = L, c = C;
+    if (g.track) {
+      const every = all.filter(x => (x.grade >= 1 && x.grade <= 9) || x.achievement);
+      if (!tagged(every)) return hold(NEED_TAG);
+      const other = g.track === '인문' ? '과' : '사';   // 반대 탐구교과는 공통(통합사회·통합과학)만 반영
+      const keep = x => x.g !== other || x.common === true;
+      l = L.filter(keep); c = C.filter(keep);
+      if (!l.length) return needL();
+    }
+    const main = wavg(l, P), car = c.length ? wavg(c, CP) : main;
+    return ok(r((main * 0.9 + car * 0.1) * 0.9, 2), c.length ? '' : '진로선택이 없어 공통·일반선택 평균을 대신 반영.');
+  }
+  return hold('계산 보류 — 알 수 없는 산식');
+}

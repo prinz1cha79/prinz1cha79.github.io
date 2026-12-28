@@ -58,7 +58,7 @@ function openEdit(id) {
   const inp = (n, v, w = 72) => `<input name="${n}" aria-label="${n}" type="number" step="any" value="${v ?? ''}" style="width:${w}px">`;
   box.innerHTML = `<h2>${esc(s.name)} 수정</h2><form id="fm"><div class="row"><label>영어 등급 ${inp('en', u.en, 64)}</label><label>한국사 등급 ${inp('hi', u.hi, 64)}</label><label>내신 평균등급 ${inp('avg', s.naesin && s.naesin.avgGrade, 72)}</label></div>
   ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label></div>`).join('')}
-  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
+  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수 · 일부 대학은 교과 표시 국·영·수·사·과·한·기 필요 예: 2,4,국 · 제주대는 공통/일선도 2,4,국,공통) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
   <label>미인정(무단) 결석일수(중앙대 출결 환산용, 선택) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
@@ -128,7 +128,7 @@ function renderSusi() {
   const rows = P.map(p => { const ch = evaluateChoi(p, cs, dept, col), na = p.gyogwa ? susiNaesin(susiRules, so.naesin || {}, p) : null;
     return `<div class="item"><div class="top"><div><span class="tag">${esc(p.category)}</span><span class="name">${esc(p.univ)} ${esc(p.type)}</span></div><button class="addapp" data-id="${p.id}">지원 목록에 담기</button></div>
     <div>수능최저: <b class="${ch.ok === true ? 'ok' : ch.ok === false ? 'err' : ''}">${esc(ch.label)}</b></div>
-    ${na ? `<div>학생부(교과) 반영 점수: ${na.status === 'ok' ? `<b>${na.score.toFixed(2)}</b> / ${na.max}` : esc(na.label)}</div>` : `<div class="muted">${esc(p.noGyogwaNote || '교과 점수 환산 없음(서류·논술 등 다른 평가 중심)')}</div>`}
+    ${na ? `<div>학생부(교과) 반영 점수: ${na.status === 'ok' ? `<b>${na.score.toFixed(na.digits || 2)}</b> / ${na.max}` : esc(na.label)}</div>` : `<div class="muted">${esc(p.noGyogwaNote || '교과 점수 환산 없음(서류·논술 등 다른 평가 중심)')}</div>`}
     ${(p.exam || []).length ? `<div class="muted">시험·면접: ${p.exam.map(e => esc((e.track ? e.track + ' ' : '') + e.kind + ' ' + e.date + (e.time ? ' ' + e.time + '까지 입실' : ''))).join(' / ')}</div>` : ''}
     <div class="evi"><h4>자료 근거</h4>${esc(p.source.kind)} · 확인일 ${esc(p.source.checkedAt)} · ${esc(p.source.version)}<br><span class="muted">${esc(p.source.ref)} · ${esc(p.source.page)}</span></div></div>`; }).join('');
   const ck = checkApplications(susiRules, apps), cf = findConflicts(susiRules, apps.map(a => ({ univ: a.univ, type: a.type, track: a.track, dept: a.dept, manual: a.manual })));
