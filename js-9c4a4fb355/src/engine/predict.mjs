@@ -56,7 +56,7 @@ function ratioText(s) {
   return ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / ');
 }
 // 비고: 계산 보류 사유, 응시 조건, 가산 안내
-const memoText = s => [...(s.unsupported || []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
+const memoText = s => [...(s.unsupported || []), ...(s.req && s.req.math ? ['수학 미적분·기하 필수'] : []), ...(s.req && s.req.sci2 ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
 // 정시 모집단위 검색(공식 확인된 2027 요강 규칙 자료): 대학·군·계열·전형유형·모집단위
 export function searchUnits(units, { univ = '', group = '', track = '', type = '', dept = '', tam = '' } = {}) {
   return units.filter(u => (!univ || u.univ.includes(univ)) && (!group || u.group === group) && (!track || u.track === track) && (!type || u.type.includes(type)) && (!dept || (u.dept || '').includes(dept) || (u.unitName || '').includes(dept)) && (!tam || String(u.scoring.tamCount) === tam))

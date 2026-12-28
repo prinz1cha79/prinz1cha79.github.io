@@ -63,6 +63,13 @@ export function computeConversion(unit, stu, ds) {
     const a = cv(stu.t1), c = cv(stu.t2); if (!a || !c) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: ['탐구 백분위로 변환표준점수를 찾지 못했습니다(직업탐구 등 입력 불가)'] };
     return computeConversion({ ...unit, scoring: { ...sc0, tamConvKey: null } }, { ...stu, t1: a, t2: c }, ds);
   }
+  const rq = sc0.req;   // 요강의 지정과목: 맞지 않으면 점수를 내지 않는다
+  if (rq) {
+    const why = [];
+    if (rq.math && !/미적|기하/.test((stu.ma && stu.ma.sel) || '')) why.push('이 모집단위는 수학 미적분·기하 응시자만 지원할 수 있습니다');
+    if (rq.sci2 && !(isSci(stu.t1 && stu.t1.sub) && isSci(stu.t2 && stu.t2.sub))) why.push('이 모집단위는 과학탐구 2과목 응시자만 지원할 수 있습니다');
+    if (why.length) return { status: 'unsupported', conv: null, notes: [], warns: [], reasons: why };
+  }
   if (sc0.formula && SPECIAL[sc0.formula]) return SPECIAL[sc0.formula](unit, stu, ds, { bvLookup });
   if (sc0.alts && sc0.alts.length && !(sc0.unsupported && sc0.unsupported.length)) {   // 유형 여러 개 중 높은 점수
     let best = null;

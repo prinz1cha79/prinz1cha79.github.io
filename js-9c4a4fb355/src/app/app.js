@@ -7,6 +7,7 @@ import { applyNaesin, naesinSupport } from '../engine/naesin.mjs';
 import { programFor, evaluateChoi, checkApplications, findConflicts, susiNaesin, parseSubjectLines, subjectLineText } from '../engine/susi.mjs';
 import { decryptJson } from '../engine/vault.mjs';
 import { verdictOf } from '../engine/verdict.mjs';
+import { searchUnits, setCarry, carryKey, finalQuota } from '../engine/predict.mjs';
 
 const $ = s => document.querySelector(s), view = $('#view');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -16,6 +17,13 @@ let susi2028 = { meta: {}, records: [] }, q2028 = '';
 let susiRules = { programs: [], basic: { maxApplications: 6, exemptKinds: [] } }, results = [], apps = [], events = [];
 let units = [], dataset = { mx: {}, bv: {} }, naesinRules = { rules: [] }, dataInfo = '자료를 아직 불러오지 않았습니다.', tab = 'stu', msg = '', curId = null;
 const open = new Set();
+const CK = 'jeongsi_ours_carry_v1';   // 모집인원·이월인원 직접 기록(요강 찾기 화면과 같은 저장소)
+let book = {}; try { book = JSON.parse(localStorage.getItem(CK)) || {}; } catch { book = {}; }
+function quotaHTML(u) {
+  const row = searchUnits([u])[0], c = book[carryKey(row)] || {}, fin = finalQuota(c);
+  const inp = (f, label) => `<label>${label} <input class="cq" data-id="${u.id}" data-f="${f}" size="4" inputmode="numeric" value="${esc(c[f] ?? '')}"></label>`;
+  return `${row.memo ? `<div class="memo"><b>비고</b> ${esc(row.memo)}</div>` : ''}<div class="row quota">${inp('quota', '모집인원')}${inp('carry', '이월인원')}<span>최종 <b>${fin ?? '—'}</b></span><span class="err" role="alert" id="ce-${u.id}"></span></div>`;
+}
 
 async function loadData(url) {
   const [u, d] = await Promise.all([fetch(url + 'units.json').then(r => r.json()), fetch(url + 'dataset.json').then(r => r.json())]);
@@ -84,6 +92,7 @@ function itemHTML(u, s, stuObj) {
   const src = u.source || {}, nsrc = nz.supported ? nz.rule.source : null;
   return `<div class="item"><div class="top"><div><span class="tag">${esc(u.group)}군</span><span class="name">${esc(u.univ)}</span> <span class="muted">${esc(u.type)}</span><br>${esc(String(u.dept).slice(0, 40))}</div><div class="score">${score}</div></div>
   ${r.status !== 'ok' ? `<div class="muted">사유: ${esc(r.reasons.join('; '))}</div>` : ''}${nline}${vline}
+  ${quotaHTML(u)}
   <button class="ev" data-k="${key}" aria-expanded="${open.has(key)}" aria-controls="p-${key}" style="margin-top:6px">근거 보기</button>
   <div id="p-${key}" ${open.has(key) ? '' : 'hidden'}>
    <div class="evi"><h4>자료 근거</h4>${esc(src.kind || '근거 없음')} · 확인일 ${esc(src.checkedAt || '없음')} · 버전 ${esc(src.version || '없음')}<br><span class="muted">${esc(src.ref || '출처 주소 없음')}</span>${nsrc ? `<br>내신 산식: ${esc(nsrc.ref)} · ${esc(nsrc.page)} · 확인일 ${esc(nsrc.checkedAt)}` : ''}</div>
@@ -96,10 +105,11 @@ function renderRes() {
   view.innerHTML = `<div class="card"><div class="row"><label>학생 <select id="sSt">${state.students.map(s => `<option value="${s.id}" ${s.id === curId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
   <label>대학 <input id="fU" value="${esc(f.u)}" size="8"></label><label>학과 <input id="fD" value="${esc(f.d)}" size="10"></label>
   <label>군 <select id="fG"><option value="">전체</option>${['가', '나', '다', '군외'].map(g => `<option ${f.g === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label><button class="pri" id="bGo">찾기</button></div>
-  <div class="muted">${esc(dataInfo)}<br>환산점은 참고용 추정치이며 합격 판단이 아닙니다.</div></div><div id="rt" class="list"></div>`;
+  <div class="muted">${esc(dataInfo)}<br>환산점은 참고용 추정치이며 합격 판단이 아닙니다.<br>모집인원·이월인원은 자료에 없습니다. 대학 공지를 보고 각 칸에 직접 적으면 최종 인원이 계산되고 이 브라우저에만 저장됩니다.</div></div><div id="rt" class="list"></div>`;
   const run = () => { window._f = { u: $('#fU').value.trim(), d: $('#fD').value.trim(), g: $('#fG').value }; curId = $('#sSt').value; const so = state.students.find(x => x.id === curId), s = toCalcStudent(so); const F = window._f;
     const hit = units.filter(u => (!F.u || u.univ.includes(F.u)) && (!F.d || String(u.dept).includes(F.d)) && (!F.g || u.group === F.g)); const shown = hit.slice(0, 60);
     $('#rt').innerHTML = !units.length ? '<div class="card">자료가 없습니다(근거 없음). [자료·도움말]에서 불러오세요.</div>' : `<div class="muted">${hit.length}개 중 ${shown.length}개 표시</div>` + shown.map(u => itemHTML(u, s, so)).join('');
+    document.querySelectorAll('.cq').forEach(el => el.onchange = () => { const u = units.find(x => String(x.id) === el.dataset.id); try { book = setCarry(book, searchUnits([u])[0], el.dataset.f, el.value); localStorage.setItem(CK, JSON.stringify(book)); run(); } catch (e) { $('#ce-' + u.id).textContent = e.message; } });
     document.querySelectorAll('.ev').forEach(b => b.onclick = () => { const k = b.dataset.k, p = document.getElementById('p-' + k), o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!o)); p.hidden = o; o ? open.delete(k) : open.add(k); b.focus(); }); };
   $('#bGo').onclick = run; $('#sSt').onchange = run; run();
 }

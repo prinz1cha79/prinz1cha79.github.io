@@ -37,3 +37,5 @@ input[type=file]{max-width:100%}
 td,th{overflow-wrap:break-word;word-break:keep-all}
 .pv{display:none}
 @media print { .pv{display:inline-block;margin:0 14px 4px 0} label.pvl, .noprint{display:none !important} .card{break-inside:auto} h2,h3{break-after:avoid} tr{break-inside:avoid} thead{display:table-header-group}  header, .banner, nav, #lock, #panel, button, input[type=file], select, label input, textarea { display: none !important; } body { background: #fff; } .card { break-inside: auto; box-shadow: none; border: 1px solid #999; } }
+.memo { margin-top: 6px; padding: 4px 8px; border-left: 3px solid #b7791f; background: #fff8e6; color: #3d2c00; font-size: 13px; }
+.quota input { width: 64px; }
