@@ -46,11 +46,35 @@ export function myPosition(rows, { univ = '', type = '', season = '', mine = {} 
   res.note = '입력한 졸업생 자료(가상 자료 등)의 분포일 뿐 합격 가능성 판단이 아닙니다. 표본이 적으면 해석하지 마세요.'; return res;
 }
 // 정시 모집단위 검색(공식 확인된 2027 요강 규칙 자료): 대학·군·계열·전형유형·모집단위
+const AREA = { ko: '국', ma: '수', en: '영', ta: '탐' };
+// 반영비율 글: 고정 비율, 점수 높은 순 비율(j.pick), 계수식 두 개 중 높은 값(sk.alts)을 그대로 적는다
+function ratioText(s) {
+  if (s.sk) return s.sk.alts.map(c => `${c.label}: 국×${c.ko}·수×${c.ma}·탐×${c.ta}·영×${c.en}`).join(' 또는 ');
+  if (s.yv) return ({ I: '유형Ⅰ: 국×1.5+수+영+탐 2과목 합', II: '유형Ⅱ: 국+수×1.5+영+탐 합×1.5', III: '유형Ⅲ: 국+수+영+탐 평균' })[s.yv.type] || '';
+  if (s.j && s.j.pick) return s.j.pick.map(g => { const w = g.w.filter(x => x), n = g.of.map(k => AREA[k]).join('·'); return g.of.length === 1 ? `${n} ${w[0]}` : `${n} 중 점수 높은 순 ${w.join('·')}`; }).join(' / ');
+  const r = s.ratio || {};
+  return ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / ');
+}
+// 비고: 계산 보류 사유, 응시 조건, 가산 안내
+const memoText = s => [...(s.unsupported || []), ...(s.j && s.j.need === 'sci2' ? ['과학탐구 2과목 필수'] : []), ...(s.j && s.j.need === 'notSci2' ? ['사회탐구 1과목 이상'] : []), ...(s.j && s.j.mathReq ? ['수학 미적분·기하 필수'] : []), ...(s.j && s.j.note ? [s.j.note] : []), ...(s.sk && s.sk.sciB ? ['과학탐구 3% 가산'] : []), ...(s.sk && s.sk.mathB ? ['미적분 3% 가산'] : [])].join(' / ');
+// 정시 모집단위 검색(공식 확인된 2027 요강 규칙 자료): 대학·군·계열·전형유형·모집단위
 export function searchUnits(units, { univ = '', group = '', track = '', type = '', dept = '', tam = '' } = {}) {
   return units.filter(u => (!univ || u.univ.includes(univ)) && (!group || u.group === group) && (!track || u.track === track) && (!type || u.type.includes(type)) && (!dept || (u.dept || '').includes(dept) || (u.unitName || '').includes(dept)) && (!tam || String(u.scoring.tamCount) === tam))
-    .map(u => { const s = u.scoring, r = s.ratio || {}; return { id: u.id, univ: u.univ, group: u.group, track: u.track, type: u.type, dept: u.dept, use: s.use, area: s.area, tamCount: s.tamCount, ratio: ['ko', 'ma', 'maA', 'maB', 'en', 'ta', 'hi'].filter(k => r[k] != null).map(k => `${{ ko: '국', ma: '수', maA: '수(확·통)', maB: '수(미·기)', en: '영', ta: '탐', hi: '한' }[k]} ${r[k]}`).join(' / '), englishMode: s.englishMode, englishTable: s.englishTable, historyTable: s.historyTable, top: s.top, total: s.total, ref: u.source && u.source.ref, version: u.source && u.source.version }; });
+    .map(u => { const s = u.scoring; return { id: u.id, univ: u.univ, group: u.group, track: u.track, type: u.type, dept: u.dept, use: s.use, area: s.area, tamCount: s.tamCount, ratio: ratioText(s), memo: memoText(s), englishMode: s.englishMode, englishTable: s.englishTable, historyTable: s.historyTable, top: s.top, total: s.total, ref: u.source && u.source.ref, version: u.source && u.source.version }; });
 }
-export const unitsCsv = rows => csvOf(['대학', '군', '계열', '전형', '모집단위', '활용지표', '반영영역', '탐구수', '반영비율', '영어', '최저', '출처'], rows.map(r => [r.univ, r.group, r.track, r.type, r.dept, r.use, r.area, r.tamCount, r.ratio, r.englishMode, r.top, r.version]));
+export const unitsCsv = (rows, book = {}) => csvOf(['대학', '군', '계열', '전형', '모집단위', '활용지표', '반영영역', '탐구수', '반영비율', '영어', '표준점수 최고점 반영', '비고', '모집인원(입력)', '이월인원(입력)', '최종인원', '출처'], rows.map(r => { const c = book[carryKey(r)] || {}; return [r.univ, r.group, r.track, r.type, r.dept, r.use, r.area, r.tamCount, r.ratio, r.englishMode, r.top, r.memo, c.quota ?? '', c.carry ?? '', finalQuota(c) ?? '', r.version]; }));
+
+// 이월인원 기록(교사가 대학 공지를 보고 직접 입력). 자료가 새 판으로 바뀌어도 남도록 대학·군·전형·모집단위 이름을 열쇠로 쓴다.
+export const carryKey = r => [r.univ, r.group, r.type, r.dept].join('|');
+const count = v => { if (v == null || String(v).trim() === '') return null; const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > 5000) throw new Error('인원은 0 이상의 정수로 적어 주세요'); return n; };
+export function setCarry(book, row, field, value) {
+  if (field !== 'quota' && field !== 'carry') throw new Error('알 수 없는 항목입니다');
+  const b = { ...book }, k = carryKey(row), e = { ...(b[k] || {}) }, n = count(value);
+  if (n == null) delete e[field]; else e[field] = n;
+  if (Object.keys(e).length) b[k] = e; else delete b[k];
+  return b;
+}
+export const finalQuota = c => (c && c.quota != null ? c.quota + (c.carry || 0) : null);
 
 export const EXAM_TERMS = [1, 2, 3].flatMap(y => [1, 2].flatMap(t => ['중간', '기말'].map(k => `${y}학년 ${t}학기 ${k}`)));
 // 석차% 위치 그래프(SVG 문자열): 과목마다 0~100% 막대에 등급 경계(누적 비율)와 내 위치 점. 왼쪽이 상위

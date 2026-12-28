@@ -1,4 +1,5 @@
 // 대학 전용 산식(요강 산출식을 그대로 옮긴 것). 숫자는 이 함수만 만든다.
+import { pctConvert, ssuConvert, skkuConvert } from './jeongsi-pct.mjs';
 const isSci = s => /물리|화학|생명|지구/.test(s || '');
 const r3 = v => Math.round((v + 1e-9) * 1000) / 1000;
 // 홍익대 서울(수능우수자전형): 수능 반영점수 = Σ(영역별 반영비율 × 점수) + 한국사 가산.
@@ -76,4 +77,4 @@ export function chungbukConvert(unit, stu, ds) {
   R.conv = Math.round((800 + 2 * (ra.ko * v.ko + ra.ma * v.ma + ra.ta * v.ta + ra.en * v.en)) * 100 + 1e-9) / 100;
   R.notes.push('충북대 수능 반영점수(1,000점, 기본점수 800 포함). 한국사는 응시만 확인'); return R;
 }
-export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert, chungbuk: chungbukConvert };
+export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert, chungbuk: chungbukConvert, pct: pctConvert, ssu: ssuConvert, skku: skkuConvert };
