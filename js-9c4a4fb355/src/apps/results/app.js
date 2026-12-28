@@ -1,3 +1,4 @@
+import { mountOfficialSample } from './official-view.mjs';
 import { $, esc, loadBundle } from '../../app/shell.js';
 let alimi = null;
 const f = v => (v == null ? '-' : v);
@@ -12,3 +13,5 @@ function draw() {
 }
 loadBundle($('#lock')).then(b => { if (!b) return; alimi = b.alimi || null; $('#meta').textContent = alimi ? `공시년도 ${alimi.meta.svyYr} · ${alimi.records.length}곳` : '자료 없음'; draw(); });
 $('#q').oninput = draw; $('#sort').onchange = draw;
+
+mountOfficialSample(document.querySelector('#official-sample'));
