@@ -70,11 +70,11 @@ function openEdit(id) {
   <label>고교 졸업 여부 ${sel('graduated', ['미입력', '졸업예정', '졸업'], s.naesin?.graduated === true ? '졸업' : s.naesin?.graduated === false ? '졸업예정' : '미입력')}</label>
   <label><input name="completeTranscript" type="checkbox" ${s.naesin?.completeTranscript ? 'checked' : ''}> 반영 대상 전체 교과 성적을 입력함</label>
   <label><input name="seowonRegionEligible" type="checkbox" ${s.naesin?.regionEligible ? 'checked' : ''}> 서원대 지역인재 지원 자격 확인</label>
-  <label><input name="schoolViolenceClear" type="checkbox" ${s.naesin?.schoolViolenceClear ? 'checked' : ''}> 제주국제대·목포가톨릭대 학교폭력 조치 없음 확인</label>
+  <label><input name="schoolViolenceClear" type="checkbox" ${s.naesin?.schoolViolenceClear ? 'checked' : ''}> 제주국제대·목포가톨릭대·금강대·부산장신대 학교폭력 조치 없음 확인</label>
   <label>봉사시간(한국교원대·영산선학대·목포가톨릭대) ${inp('volunteerHours', s.naesin?.volunteerHours, 64)}</label>
   <label>2학년 미인정 결석일수(경동대, 지각·조퇴·결과 제외) ${inp('secondYearAbsent', s.naesin?.secondYearAbsent, 64)}</label>
   <label>질병 제외 결석일수(경일대) ${inp('nonIllnessAbsent', s.naesin?.nonIllnessAbsent, 64)}</label>
-  <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대·송원대·예수대·제주국제대·목포가톨릭대·총신대는 지각·조퇴·결과의 대학별 환산분 포함 · 호남대는 졸업예정자 3-1까지, 졸업자 3학년 전체) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
+  <label>미인정 결석일수(해당 대학 기준에 맞춰 입력 · 목포해양대·송원대·예수대·제주국제대·목포가톨릭대·총신대는 지각·조퇴·결과의 대학별 환산분 포함 · 영남신학대는 2학년과 3학년 1학기만 · 호남대는 졸업예정자 3-1까지, 졸업자 3학년 전체) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);
     const area = (k, choice) => {

@@ -251,6 +251,14 @@ export function reviewGyogwa(program,input,dept) {
       const chosen=takeCourses(academic,convert(career,[2,4,6]),10,10,gradePoint,input.completeTranscript);
       if (chosen.length<10) return need(10);
       const g=round(average(grades(chosen)),1);
+      if (config.max===700 || config.max===500) {
+        const air=config.max===500;
+        const tail=air?[290,280,270,260,250]:[440,430,420];
+        const score=g<2 ? config.max
+          : g>=7 ? tail[Math.floor((g-7)*(air?2:1)+1e-7)]
+          : config.max-10*(1+Math.floor((g-2)*(air?4:5)+1e-7));
+        return {...finish(score),scoreLabel:'교과 성분'};
+      }
       if (g<2) return finish(1000);
       if (g>=7) return finish(config.points[Math.floor(g)-7]);
       return finish(980-20*Math.floor((g-2)*5+1e-7));

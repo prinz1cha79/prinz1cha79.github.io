@@ -33,7 +33,7 @@ export function finalSchoolsGyogwa(program,input,dept) {
     return hold('과목별 석차등급과 성취도를 확인해 주세요.');
   }
   if (rows.some(x=>!/^([123])-[12]$/.test(x.term??''))) return hold('과목별 학기 입력이 필요합니다.');
-  const full = ['mokpo','luther','chongshin','knuh','dts','dcath'].includes(kind);
+  const full = ['geumgang','bpu','mokpo','luther','chongshin','knuh','dts','dcath'].includes(kind);
   if (full && typeof input.graduated!=='boolean') return hold('졸업 여부가 필요합니다.');
   const terms = full && input.graduated ? [...regularTerms,'3-2'] : regularTerms;
   const active = rows.filter(x=>terms.includes(x.term));
@@ -42,6 +42,32 @@ export function finalSchoolsGyogwa(program,input,dept) {
   const dated = collection => terms.every(term=>collection.some(x=>x.term===term));
   const absent = input.absent;
   switch (kind) {
+    case 'geumgang': {
+      if (!dated(active)||!validUnits(active)||active.some(x=>x.professional||x.achievementOnly||
+        (x.achievement!=null&&!/^[ABC]$/.test(x.achievement)))) return hold('전체 학기, 이수단위 및 진로선택 구분이 필요합니다.');
+      const points=[100,99,96,93,90,85,80,70,60];
+      const score=10*weighted(active,x=>x.achievement?{A:100,B:96,C:90}[x.achievement]:points[x.grade-1]);
+      if (input.schoolViolenceClear!==true || program.gyogwa.qualification) return component(score);
+      return result(score,{scoreLabel:'전형 환산점수'});
+    }
+    case 'bpu': {
+      if (!dated(ranked)||!ranked.length||ranked.some(x=>x.grade!==ranked[0].grade)) return hold('복합 등급의 학년·과목 평균 및 환산 순서가 확인되지 않았습니다.');
+      const score=1050-50*ranked[0].grade;
+      if (input.schoolViolenceClear!==true || program.gyogwa.qualification) return component(score);
+      return result(score,{scoreLabel:'전형 환산점수'});
+    }
+    case 'ytus': {
+      const scope=ranked.filter(x=>['2-1','2-2','3-1'].includes(x.term));
+      if (scope.some(x=>!x.group)) return hold('해당 학기별 교과 구분이 필요합니다.');
+      const selected=['2-1','2-2','3-1'].map(term=>scope.filter(x=>x.term===term&&['국','영','사'].includes(x.group)));
+      if (selected.some(year=>!['국','영','사'].every(x=>year.some(y=>y.group===x))) ||
+          new Set(selected.flat().map(x=>x.grade)).size!==1) {
+        return hold('2학년·3학년 1학기 배율과 단위 가중 해석이 모두 같은 점수인 조합만 계산합니다.');
+      }
+      const score=515-35*selected[0][0].grade;
+      if (!validCount(absent)) return component(score,480);
+      return component(score+bands(absent,[2,6,15,30,Infinity],[120,102.5,85,67.5,50]),600,'학생부 성분(교과·출석)');
+    }
     case 'mokpo': {
       if (input.graduated || active.some(x=>!x.group) || career.length) return hold('졸업생 3학년 2학기 또는 성취도 유형과 인정과목 범위를 확인해 주세요.');
       const years = ['1','2','3'].map(y=>ranked.filter(x=>x.term.startsWith(y)));
