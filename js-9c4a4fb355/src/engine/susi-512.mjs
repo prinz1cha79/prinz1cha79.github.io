@@ -49,6 +49,76 @@ export function extra512(program, naesin) {
   const P = x => g.points[x.grade], CP = x => g.careerPoints[x.achievement];
   if (!L.length) return needL();
 
+  if (g.kind === 'topn') {   // 교과 묶음별 상위 n과목 점수 평균(부족분은 missPoint) × 비율 → A, 진로선택 상위 n과목 → B. (A×aMul + B×bMul) × 이수단위 가중치. 설정은 모두 자료(g)에 있다
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
+    if (!all9.length) return needL();
+    if (!tagged(all9) || !tagged(ach)) return hold(NEED_TAG);
+    const top = (list, n, miss) => { const v = list.sort((a, b) => b - a).slice(0, n); return (v.reduce((s, x) => s + x, 0) + miss * (n - v.length)) / n; };
+    const d = g.digits ?? 3;
+    const A = r(g.sets.reduce((s, m) => s + top(all9.filter(x => m.of.includes(x.g)).map(P), m.n, g.miss) * m.w, 0), d);
+    const B = g.career ? r(top(ach.filter(x => g.career.of.includes(x.g)).map(CP), g.career.n, g.career.miss), d) : 0;
+    let C = 1, note = '';
+    if (g.credit) {
+      const units = sum(all9.concat(ach).filter(x => g.credit.of.includes(x.g)), x => x.credit);
+      C = units >= g.credit.min ? g.credit.hi : g.credit.lo; note = ` · 이수단위 ${units} → ×${C}`;
+    }
+    return ok(r((A * g.aMul + B * (g.bMul || 0) + (g.base || 0)) * C, d), `일반 ${A}${g.career ? ' · 진로 ' + B : ''}${note}.`);
+  }
+  if (g.kind === 'wavg9') {   // 석차등급 과목 점수의 단위 가중 평균 × wMain + 진로선택 평균 × wCareer. 진로가 없으면 일반과목 100%. 없는 교과는 9등급·정해진 단위로 채운다
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
+    if (!all9.length) return needL();
+    if (!tagged(all9) || !tagged(ach)) return hold(NEED_TAG);
+    const gl = all9.filter(x => g.groups.includes(x.g)), car = ach.filter(x => g.groups.includes(x.g));
+    if (!gl.length) return needL();
+    const pad = Object.entries(g.fill || {}).filter(([k]) => !gl.concat(car).some(x => x.g === k || (k === '사' && x.g === '한'))).map(([k, credit]) => ({ g: k, credit, grade: 9 }));
+    const main = wavg(gl.concat(pad), P), c = car.length ? wavg(car, CP) : null;
+    const score = c == null ? main : main * g.wMain + c * (1 - g.wMain);
+    return ok(r(score, 3), `일반 ${r(main, 3)}${c == null ? ' (진로선택 없음 → 100%)' : ' · 진로 ' + r(c, 3)}${pad.length ? ' · 없는 교과 ' + pad.map(x => x.g).join('·') + '는 9등급' : ''}.`);
+  }
+  if (g.kind === 'jj') {   // 전주대: 단위 합 10 이상 교과 중 평균등급이 좋은 3개 교과(3개 미만이면 전 과목) → 700+300×(10-평균)/9 + 진로선택 상위 3과목 가산
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
+    if (!all9.length) return needL();
+    if (!tagged(all9) || !tagged(ach)) return hold(NEED_TAG);
+    const G = x => x.g === '한' ? '사' : x.g;
+    const pick = countCareer => {
+      const groups = ['국', '영', '수', '사', '과'].map(k => ({ list: all9.filter(x => G(x) === k), units: sum((countCareer ? all9.concat(ach) : all9).filter(x => G(x) === k), x => x.credit) }))
+        .filter(m => m.list.length && m.units >= 10).map(m => ({ ...m, avg: wavg(m.list, x => x.grade) })).sort((a, b) => a.avg - b.avg);
+      if (groups.length < 3) return [wavg(all9, x => x.grade)];
+      const tied = groups.filter(m => Math.abs(m.avg - groups[2].avg) < 1e-9);
+      const sure = groups.slice(0, 3).filter(m => Math.abs(m.avg - groups[2].avg) >= 1e-9);
+      return tied.length > 3 - sure.length ? tied.map(t => wavg(sure.concat(tied.filter(x => x !== t).slice(0, 2 - sure.length), t).flatMap(m => m.list), x => x.grade)) : [wavg(groups.slice(0, 3).flatMap(m => m.list), x => x.grade)];
+    };
+    const cand = pick(false).concat(pick(true));
+    if (cand.some(v => Math.abs(v - cand[0]) > 1e-9)) return hold('계산 보류 — 반영 교과를 고르는 기준(10단위에 진로선택 포함 여부·평균이 같은 교과)에 따라 결과가 달라집니다');
+    const avg = cand[0];
+    let bonus, note;
+    if (ach.length) {
+      const t = topTie(ach, 3, CP, v => r(wavg(v, CP), 2));
+      if (t.ambiguous) return hold('계산 보류 — 성취도가 같은 진로선택 과목의 단위수에 따라 가산점이 달라집니다(요강에 선택 순서 없음)');
+      bonus = t.value; note = `진로 가산 ${bonus}`;
+    } else { bonus = g.noCareer[Math.min(6, Math.max(0, Math.floor(avg) - 1))]; note = `진로선택 미이수 비교내신 ${bonus}`; }
+    return ok(r(g.base + g.real * (10 - avg) / 9 + bonus, 3), `반영 평균등급 ${r(avg, 3)} · ${note}.`);
+  }
+  if (g.kind === 'mok') {   // 목원대: 석차등급 상위 nMain과목 + 진로선택 상위 nCar과목(부족분 miss)의 환산점수 합 × 총점 ÷ 만점합
+    const main = L.map(P).sort((a, b) => b - a).slice(0, g.nMain);
+    if (main.length < g.nMain) return hold(`계산 보류 — 석차등급 과목이 ${g.nMain}개 미만인 경우의 처리가 요강에 없습니다`);
+    const car = C.map(CP).sort((a, b) => b - a).slice(0, g.nCar), miss = g.nCar - car.length;
+    const total = sum(main, x => x) + sum(car, x => x) + miss * g.miss;
+    return ok(r(total * g.max / g.full, 2), `환산점수 합 ${total}${miss ? ` (진로선택 부족 ${miss}과목은 ${g.miss}점)` : ''}.`);
+  }
+  if (g.kind === 'ky') {   // 건양대: 교과 묶음별 상위 n과목(동점은 단위가 큰 과목)의 단위 가중 평균등급(둘째 자리) → 1000-(등급-1)×20
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9);
+    if (!all9.length) return needL();
+    if (!tagged(all9)) return hold(NEED_TAG);
+    const best = (list, n) => list.slice().sort((a, b) => a.grade - b.grade || b.credit - a.credit).slice(0, n);
+    const picked = g.sets.flatMap(m => best(all9.filter(x => m.of.includes(x.g)), m.n));
+    const need = sum(g.sets, m => m.n);
+    if (picked.length < need) return hold(`계산 보류 — 반영과목 ${need}개를 채우지 못한 경우의 단위수 처리가 요강에 분명하지 않습니다`);
+    const units = sum(picked, x => x.credit);
+    if (g.minCredit && units < g.minCredit) return hold(`계산 보류 — 이수단위 합 ${units}(${g.minCredit} 미만)일 때의 등급 변환 방법이 요강에 분명하지 않습니다`);
+    const avg = r(wavg(picked, x => x.grade), 2);
+    return ok(r(g.max - (avg - 1) * g.step, 2), `평균등급 ${avg} (${need}과목).`);
+  }
   if (g.kind === 'lin') {   // 평균 석차등급(둘째 자리) → 총점 - (등급-1)×step
     const avg = r(wavg(L, x => x.grade), 2);
     return ok(r(g.max - (avg - 1) * g.step, 2), `평균 석차등급 ${avg}.`);

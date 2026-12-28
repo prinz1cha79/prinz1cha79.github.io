@@ -24,7 +24,7 @@ export function pctConvert(unit, stu, ds, h) {
     return v == null ? null : Math.min(j.areaCap ?? Infinity, v * (1 + rate));   // areaCap: 가산 후 영역 만점 상한
   });
   const nTam = tv.filter(v => v != null).length;
-  if (nTam < (j.tam === 'top1' ? 1 : 2)) return no(j.tam === 'top1' ? '탐구 성적이 필요합니다' : '탐구 2과목 성적이 필요합니다');
+  if (nTam < (j.tam === 'split' ? 0 : j.tam === 'top1' ? 1 : 2)) return no(j.tam === 'top1' ? '탐구 성적이 필요합니다' : '탐구 2과목 성적이 필요합니다');
   const ko = val(stu.ko, kind.ko), ma0 = val(stu.ma, kind.ma);
   if (ko == null || ma0 == null) return no('국어·수학 성적이 필요합니다');
   const adv = /미적|기하/.test(stu.ma.sel || '');
@@ -40,13 +40,14 @@ export function pctConvert(unit, stu, ds, h) {
   const ta = j.tam === 'top1' ? Math.max(...have) : j.tam === 'sum2' ? tv[0] + tv[1] : (tv[0] + tv[1]) / 2;
   const v = { ko, ma, en, ta }, name = { ko: '국', ma: '수', en: '영', ta: '탐', hi: '한' };
   if (j.hiArea) v.hi = j.hiArea[stu.hi - 1];
+  if (j.tam === 'split') { v.t1 = tv[0] ?? 0; v.t2 = tv[1] ?? 0; name.t1 = '탐1'; name.t2 = '탐2'; }   // 탐구 두 과목을 따로 한 영역씩 고르는 대학
   // j.alts: 반영비율 조합이 여러 개면 높은 점수. gr.must: 반드시 반영하는 영역(나머지 자리는 of 에서 높은 순). gr.rest: 앞 묶음에서 쓴 영역은 제외.
   const pickSum = (val, picks) => {
     let t = 0; const used = [], keys = [];
     for (const gr of picks) {
       let ord = gr.of.filter(x => !(gr.rest && keys.includes(x))).map(x => [x, val[x]]).sort((a, b) => b[1] - a[1]);
       if (gr.must) ord = [...ord.slice(0, gr.w.length - gr.must.length), ...gr.must.map(x => [x, val[x]])].sort((a, b) => b[1] - a[1]);
-      ord.forEach(([x, val2], i) => { const w = gr.w[i] || 0; if (w) { t += val2 * w / 100; used.push(name[x]); keys.push(x); } });
+      ord.forEach(([x, val2], i) => { const w = gr.w[i] || 0; if (w) { const q = 10 ** (j.areaRound ?? 0); t += j.areaRound != null ? Math.round(val2 * w / 100 * j.mult * q + 1e-7) / q / j.mult : val2 * w / 100; used.push(name[x]); keys.push(x); } });
     }
     return { t, used };
   };
