@@ -2,29 +2,57 @@
 import { adjustedGrade } from './naesin.mjs';
 import { extraGyogwa } from './susi-extra.mjs';
 import { extra512, subjectGroup } from './susi-512.mjs';
+import { TAM_SUB } from './student.mjs';
 export function programFor(rules, { univ, type }) {
   return (rules.programs || []).find(p => p.univ === univ && p.type === type) || null;
 }
 const sumLowest = (arr, n) => arr.slice().sort((a, b) => a - b).slice(0, n).reduce((a, b) => a + b, 0);
+const deptName = text => String(text || '').normalize('NFKC').replace(/\s+/g, '').replace(/\(.*\)$/, '');
+const pending = label => ({ status: 'need-input', ok: null, label: '계산 보류 — ' + label });
+const subjectKey = name => String(name || '').normalize('NFKC').replace(/[\s·]/g, '').toUpperCase();
+const academicSubjects = new Set(TAM_SUB.map(subjectKey));
+const scienceSubjects = new Set(TAM_SUB.filter(name => /^(물리|화학|생명|지구)/.test(name)).map(subjectKey));
+const validGrade = grade => Number.isInteger(grade) && grade >= 1 && grade <= 9;
 export function evaluateChoi(program, stu, dept = '', college = '') {
   if (!program) return { status: 'unsupported', label: '미지원 — 요강으로 확인한 전형이 아닙니다' };
+  const target = deptName(dept);
+  if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
   if (program.deptOnly && !program.deptOnly.some(d => dept.includes(d)) && dept) return { status: 'unsupported', label: '미지원 — 이 모집단위는 요강 확인 대상이 아닙니다' };
   if (!program.choi || !program.choi.length) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
   const needCollege = program.choi.some(r => r.when && r.when.collegeOnly);
-  const rule = program.choi.find(r => { const w = r.when || {}; if (w.deptOnly) return dept && w.deptOnly.some(d => dept.includes(d)); if (w.collegeOnly) return college && w.collegeOnly.some(c => college.includes(c)); if (w.deptExclude) return !w.deptExclude.some(d => dept.includes(d)); return true; });
+  const rule = program.choi.find(r => { const w = r.when || {}; if (w.deptExact) return w.deptExact.includes(target); if (w.deptOnly) return dept && w.deptOnly.some(d => dept.includes(d)); if (w.collegeOnly) return college && w.collegeOnly.some(c => college.includes(c)); if (w.deptExclude) return !w.deptExclude.some(d => dept.includes(d)); return true; });
   if (!rule) {
     if (needCollege && !college) return { status: 'need-input', ok: null, label: '입력 필요: 단과대(모집단위가 속한 대학)' };
     return { status: 'unsupported', label: '미지원 — 해당 모집단위 기준을 찾지 못했습니다' };
   }
   if (rule.hold) return { status: 'need-input', ok: null, label: '확인 필요: ' + rule.hold };
   if (rule.none) return { status: 'none', ok: true, label: '수능최저학력기준 없음(요강 확인)' };
+  if (rule.mathSubjects) {
+    const choice = String(stu.ma?.sel || '').replace(/\s+/g, '');
+    if (choice === '확률과통계') return { status: 'ok', ok: false, label: '수학 미적분·기하 필수 → 미충족' };
+    if (!rule.mathSubjects.includes(choice)) return pending('수학 선택과목(미적분·기하)을 입력해 주세요.');
+  }
   const miss = []; const g = { 국: stu.ko && stu.ko.g, 수: stu.ma && stu.ma.g, 영: stu.en };
-  const tams = [stu.t1 && stu.t1.g, stu.t2 && stu.t2.g].filter(x => x != null);
+  let areas = rule.areas;
+  const entries = [stu.t1, stu.t2];
+  let tams = entries.map(t => t?.g).filter(x => x != null);
+  if (rule.tamGroup) {
+    const allowed = rule.tamGroup === 'science' ? scienceSubjects : academicSubjects;
+    if (entries.some(t => t?.g != null && !academicSubjects.has(subjectKey(t.sub)) && !t.sub?.startsWith('직업'))) return pending('탐구 선택과목을 입력해 주세요.');
+    const selected = entries.filter(t => allowed.has(subjectKey(t?.sub)));
+    if (selected.some(t => !validGrade(t.g))) return pending('해당 탐구 과목의 등급을 입력해 주세요.');
+    const count = rule.tamMode ? 2 : 1;
+    const knownNoScience = rule.allowNoTam && !selected.length && entries.every(t => academicSubjects.has(subjectKey(t?.sub)) && validGrade(t.g))
+      && new Set(entries.map(t => subjectKey(t.sub))).size === entries.length;
+    if (knownNoScience) areas = areas.filter(a => a !== '탐');
+    else if (new Set(selected.map(t => subjectKey(t.sub))).size < count) return pending(`${rule.tamGroup === 'science' ? '과학탐구' : '사회·과학탐구'} ${count}과목의 과목명과 등급을 확인해 주세요.`);
+    tams = selected.map(t => t.g);
+  }
   if (rule.tamMode) { g.탐 = tams.length >= 2 ? (rule.tamMode === 'avg' ? (tams[0] + tams[1]) / 2 : rule.tamMode === 'avg-round' ? Math.round((tams[0] + tams[1]) / 2 + 1e-9) : Math.floor((tams[0] + tams[1]) / 2)) : null; }
   else g.탐 = tams.length ? sumLowest(tams, rule.tamBest || 1) : null;
   if (rule.en12 && g.영 != null && g.영 <= 2) g.영 = 1;
-  for (const a of rule.areas) if (g[a] == null) miss.push(a);
-  if (rule.hanguksaMax != null && stu.hi == null) miss.push('한국사');
+  for (const a of areas) if (g[a] == null || (rule.tamGroup && a !== '탐' && !validGrade(g[a]))) miss.push(a);
+  if (rule.hanguksaMax != null && (stu.hi == null || (rule.tamGroup && !validGrade(stu.hi)))) miss.push('한국사');
   if (miss.length) return { status: 'need-input', ok: null, label: '입력 필요: ' + miss.join(', ') };
   if (rule.statDown && /확/.test((stu.ma && stu.ma.sel) || '') && g.수 != null) g.수 += rule.statDown;   // 확률과 통계는 수학 등급을 낮춰 본다
   if (rule.any) {   // 여러 조건 중 하나라도 맞으면 충족
@@ -33,12 +61,13 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
     return { status: 'ok', ok: hit.ok, sum: hit.v, maxSum: hit.maxSum, pick: hit.pick, hanguksa: stu.hi, hanguksaMax: null, detail: g,
       label: `${res.map(x => `${x.must.join('·')} 포함 ${x.pick}개 합 ${x.v}(기준 ${x.maxSum})`).join(' 또는 ')} → ${hit.ok ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
   }
-  const must = rule.must || []; const rest = rule.areas.filter(a => !must.includes(a)).map(a => g[a]);
+  const must = rule.must || []; const rest = areas.filter(a => !must.includes(a)).map(a => g[a]);
   const sum = must.reduce((t, a) => t + g[a], 0) + sumLowest(rest, rule.pick - must.length);
   const sumOk = rule.eachMax != null ? sumLowest(rest, rule.pick - must.length) >= 0 && rest.slice().sort((a, b) => a - b).slice(0, rule.pick - must.length).every(v => v <= rule.eachMax) && must.every(a => g[a] <= rule.eachMax) : sum <= rule.maxSum, hOk = rule.hanguksaMax == null || stu.hi <= rule.hanguksaMax;
-  const hTxt = rule.hanguksaMax == null ? ' · 한국사 응시 필수' : ` · 한국사 ${stu.hi}등급 (기준 ${rule.hanguksaMax}등급 이내)`;
+  const hTxt = rule.hanguksaMax != null ? ` · 한국사 ${stu.hi}등급 (기준 ${rule.hanguksaMax}등급 이내)`
+    : rule.tamGroup ? '' : ' · 한국사 응시 필수';
   return { status: 'ok', ok: sumOk && hOk, sum, maxSum: rule.maxSum, pick: rule.pick, hanguksa: stu.hi, hanguksaMax: rule.hanguksaMax, detail: g,
-    label: `${must.length ? must.join('·') + ' 포함 ' : ''}${rule.areas.join('·')} 중 ${rule.pick}개 영역 ${rule.eachMax != null ? `각 ${rule.eachMax}등급 이내(등급 ${rest.slice().sort((a, b) => a - b).slice(0, rule.pick - must.length).join('·')})` : `등급 합 ${sum} (기준 ${rule.maxSum} 이내)`}${hTxt} → ${sumOk && hOk ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
+    label: `${must.length ? must.join('·') + ' 포함 ' : ''}${areas.join('·')} 중 ${rule.pick}개 영역 ${rule.eachMax != null ? `각 ${rule.eachMax}등급 이내(등급 ${rest.slice().sort((a, b) => a - b).slice(0, rule.pick - must.length).join('·')})` : `등급 합 ${sum} (기준 ${rule.maxSum} 이내)`}${hTxt} → ${sumOk && hOk ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
 }
 export function checkApplications(rules, apps) {
   const b = rules.basic, ex = new Set(b.exemptKinds); const problems = [];
@@ -65,9 +94,12 @@ export function findConflicts(rules, events) {
   return out;
 }
 // 학교추천 교과 반영 점수 = 교과평균등급점수 × 0.9 (고려대 2027 수시 요강 13쪽)
-export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '고려대', type: '학교추천' })) {
+export function susiNaesin(rules, naesin, program = programFor(rules, { univ: '고려대', type: '학교추천' }), dept = '') {
   if (!program || !program.gyogwa) return { status: 'unsupported', label: '미지원' };
-  const ex = extraGyogwa(program, naesin) || extra512(program, naesin); if (ex) return ex;
+  const target = deptName(dept);
+  if (program.requireDept && !target) return pending('모집단위를 입력해 주세요.');
+  const variant = program.gyogwa.deptVariants?.[target];
+  const ex = extraGyogwa(program, naesin) || extra512(program, naesin, variant); if (ex) return ex;
   if (program.gyogwa.method === 'point-avg') {
     const g = program.gyogwa, all = (naesin && naesin.subjects) || [];
     const L = all.filter(x => x.grade >= 1 && x.grade <= 9 && x.credit > 0);

@@ -15,6 +15,7 @@ export function subjectGroup(s) {
   if (/^수(학)?($|\()/.test(t)) return '수';
   if (/^(사|사회|역사|도덕)($|\()/.test(t)) return '사';
   if (/^과(학)?($|\()/.test(t)) return '과';
+  if (['체육', '예술', '기타교과'].includes(t)) return t;
   return '기';
 }
 const COMMON = ['국어', '수학', '영어', '한국사', '통합사회', '통합과학', '과학탐구실험'];
@@ -36,9 +37,13 @@ function topTie(list, n, key, score) {
   return { value: big, ambiguous: Math.abs(big - small) > 1e-9 };
 }
 
-export function extra512(program, naesin) {
+export function extra512(program, naesin, variant) {
   const g = program.gyogwa;
   if (g.method !== 'u512') return null;
+  if (variant && (naesin?.subjects || []).some(x => !Number.isFinite(x.credit) || x.credit <= 0
+    || (!/^[ABC]$/.test(x.achievement || '') && (!Number.isInteger(x.grade) || x.grade < 1 || x.grade > 9)))) {
+    return hold('계산 보류 — 반영 교과의 모든 과목에 유효한 석차등급 또는 성취도와 이수단위를 입력해 주세요.');
+  }
   const all = rows(naesin);
   const inc = x => !g.include || !x.g || g.include.includes(x.g);
   const L = all.filter(x => x.grade >= 1 && x.grade <= 9 && inc(x));
@@ -47,6 +52,13 @@ export function extra512(program, naesin) {
   const needL = () => hold('과목별 등급·단위수 입력이 필요합니다(진로선택은 성취도 A·B·C)');
   const tagged = list => list.every(x => x.g);
   const P = x => g.points[x.grade], CP = x => g.careerPoints[x.achievement];
+  if (variant === 'dju-all') {
+    const graded = all.filter(x => Number.isInteger(x.grade) && x.grade >= 1 && x.grade <= 9);
+    if (graded.some(x => !x.g || x.g === '기')) return hold('계산 보류 — 한의예과는 석차등급 전 과목을 입력하고 줄 끝에 체육·예술·기타교과를 구분해 주세요.');
+    const selected = graded.filter(x => x.credit >= 1 && x.g !== '체육' && x.g !== '예술');
+    if (!selected.length) return needL();
+    return { ...ok(r(900 - (r(wavg(selected, x => x.grade), 2) - 1) * 10, 2)), note: '한의예과 교과중점: 체육·예술 제외, 1학점 이상 석차등급 전 과목. 출결과 학교폭력 감점은 별도입니다.' };
+  }
   if (!L.length) return needL();
 
   if (g.kind === 'topn') {   // 교과 묶음별 상위 n과목 점수 평균(부족분은 missPoint) × 비율 → A, 진로선택 상위 n과목 → B. (A×aMul + B×bMul) × 이수단위 가중치. 설정은 모두 자료(g)에 있다
@@ -87,6 +99,57 @@ export function extra512(program, naesin) {
     if (g.bonus) { const units = sum(all9.concat(ach).filter(x => g.bonus.of.includes(x.g)), x => x.credit); if (units >= g.bonus.min) { k = 1 + g.bonus.rate; note = ` · 이수단위 ${units} → 가산 ${g.bonus.rate * 100}%`; } }
     const score = (g.base || 0) + avg * k * g.mult;
     return ok(r(Math.min(score, g.cap ?? Infinity), 2), `반영과목 평균 ${r(avg, 4)}${note}.`);
+  }
+  if (['dju', 'hsu', 'knu9', 'wsu'].includes(g.kind)) {   // 대전·호서·경남·우석(2027 수시 요강). 국·영·수·사·과·한국사 과목을 쓴다
+    const G = x => x.g === '한' ? '사' : x.g, MAIN = ['국', '영', '수', '사', '과'];
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
+    if (!all9.length) return needL();
+    if (!tagged(all9) || !tagged(ach)) return hold(NEED_TAG);
+    const L9 = all9.filter(x => MAIN.includes(G(x))), Cs = ach.filter(x => MAIN.includes(G(x)));
+    if (!L9.length) return needL();
+    const best = list => list.slice().sort((a, b) => a.grade - b.grade || b.credit - a.credit);
+    if (g.kind === 'dju') {   // 교과군별 석차등급 상위 2과목(이수학점 2 이상, 부족분은 9등급 2학점) → 900-(A-1)×10
+      const picked = ['국', '수', '영', '사'].map(k => {
+        const own = best(L9.filter(x => x.credit >= 2 && (k === '사' ? ['사', '과'].includes(G(x)) : G(x) === k))).slice(0, 2);
+        while (own.length < 2) own.push({ grade: 9, credit: 2, padded: true });
+        return own;
+      });
+      const A = r(picked.reduce((s, m) => s + wavg(m, x => x.grade) * 0.25, 0), 2);
+      const pad = picked.flat().filter(x => x.padded).length;
+      const units = sum(all9.concat(ach).filter(x => ['국', '수', '영'].includes(x.g)), x => x.credit);
+      return ok(r(900 - (A - 1) * 10, 2), `교과군 성적 합 ${A}${pad ? ` · 부족 ${pad}과목은 9등급` : ''}${units < 52 ? ` · 국·수·영 ${units}학점: 간호·물리치료·임상병리·응급구조·중등특수교육은 15점 감산(값에 미반영)` : ''}.`);
+    }
+    if (g.kind === 'hsu') {   // 석차등급 상위 12과목 + 진로선택 상위 3과목(환산등급)의 평균 → 구간 점수
+      const conv = x => { const i = 'ABC'.indexOf(x.achievement); return r([1, 3, 5][i] + x.ratio[i] / 100, 2); };
+      if (Cs.length && Cs.some(x => !Array.isArray(x.ratio) || x.ratio.length !== 3 || x.ratio.some(v => !(v >= 0)))) return hold('진로선택 과목은 "성취도,단위수,A비율,B비율,C비율"(예: A,3,40,30,30)로 넣어야 계산됩니다(A 과목도 필요)');
+      if (Cs.length > 0 && Cs.length < 3) return hold('계산 보류 — 진로선택이 1~2과목인 경우의 처리가 요강에 없습니다');
+      const need = Cs.length ? 12 : 15;
+      if (L9.length < need) return hold(`계산 보류 — 석차등급 과목이 ${need}개 미만인 경우의 처리가 요강에 없습니다`);
+      const s1 = sum(best(L9).slice(0, need), x => x.grade), s2 = sum(Cs.map(conv).sort((a, b) => a - b).slice(0, 3), x => x);
+      const avg = r((s1 + r(s2, 2)) / 15, 2);
+      const i = [1.99, 2.49, 3.49, 4.49, 5.49, 6.49, 7.49, 8.49, 8.99].findIndex(v => avg <= v + 1e-9);
+      return ok([1000, 900, 800, 700, 600, 500, 400, 300, 200, 0][i < 0 ? 9 : i], `평균 석차등급 ${avg}.`);
+    }
+    if (g.kind === 'knu9') {   // 석차등급 과목 + 진로선택(최대 2과목, A=1·B=3·C=5등급) 중 점수 상위 10과목 → 720 + 180 × 합/(과목수×100)
+      const pt = [100, 96, 89, 77, 60, 40, 23, 11, 0];
+      const car = Cs.map(x => ({ A: 100, B: 89, C: 60 })[x.achievement]).sort((a, b) => b - a).slice(0, 2);
+      const top = L9.map(x => pt[x.grade - 1]).concat(car).sort((a, b) => b - a).slice(0, 10);
+      return ok(r(720 + 180 * r(sum(top, x => x) / (top.length * 100), 3), 2), `반영 ${top.length}과목.`);
+    }
+    // 약학·한약·한의예과는 반영 교과의 석차등급 전 과목을 사용한다.
+    const useAll = variant === 'wsu-all';
+    if (!useAll && L9.length < 10) return hold('계산 보류 — 석차등급 과목이 10개 미만인 경우의 처리가 요강에 없습니다');
+    const top = useAll ? L9 : best(L9).slice(0, 10), avg = r(wavg(top, x => 105 - 5 * x.grade), 2);
+    let plus, how;
+    if (Cs.length) { plus = Math.max(...Cs.map(x => ({ A: 10, B: 6, C: 2 })[x.achievement])); how = `진로 가산 ${plus}`; }
+    else {
+      const band1 = Math.floor(wavg(top, x => x.grade) + 1e-9), band2 = Math.floor(wavg(L9, x => x.grade) + 1e-9);
+      if (band1 !== band2) return hold('계산 보류 — 진로선택이 없는 경우 가산점에 쓰는 평균등급의 과목 범위가 요강에 없습니다');
+      plus = 11 - band1; how = `진로 미이수 가산 ${plus}`;
+    }
+    const result = ok(r(360 + avg - 60 + plus, 2), `환산 평균 ${avg} · ${how}.`);
+    if (useAll) result.note = `반영교과 석차등급 전 ${top.length}과목 · 환산 평균 ${avg} · ${how}. 학교폭력 감점은 별도입니다.`;
+    return result;
   }
   if (g.kind === 'wavg9') {   // 석차등급 과목 점수의 단위 가중 평균 × wMain + 진로선택 평균 × wCareer. 진로가 없으면 일반과목 100%. 없는 교과는 9등급·정해진 단위로 채운다
     const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));

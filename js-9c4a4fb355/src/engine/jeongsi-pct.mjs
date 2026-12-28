@@ -87,6 +87,7 @@ export function pctConvert(unit, stu, ds, h) {
   const k = 10 ** (j.floor ?? j.round ?? 2);
   const addM = j.mathAdd && adv && sel.includes('수') ? ma0 * j.mathAdd : 0;
   let total = (sum * j.mult + (j.base || 0) + hist + enAdd + addSci + addM) * (j.factor || 1);
+  if (j.holdAbove != null && total > j.holdAbove + 1e-9) return no('계산 보류 — 가산점 적용 후 전형 만점을 넘을 때 상한 처리 방법이 요강에 명시되어 있지 않습니다.');
   if (j.cap != null) total = Math.min(total, j.cap);
   R.conv = (j.floor ? Math.floor(total * k + 1e-7) : Math.round(total * k + 1e-7)) / k;
   R.sel = sel; R.parts = { base: sum * j.mult, addE: enAdd, addH: hist, addSci };

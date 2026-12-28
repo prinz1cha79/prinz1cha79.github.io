@@ -135,7 +135,7 @@ function renderSusi() {
   if (!state.students.length) { view.innerHTML = '<div class="card">먼저 [학생]에서 샘플 학생을 넣어 주세요. (근거 없음)</div>'; return; }
   if (!curId || !state.students.find(s => s.id === curId)) curId = state.students[0].id;
   const so = state.students.find(s => s.id === curId), cs = toCalcStudent(so), P = susiRules.programs || [], dept = window._sd || '', col = window._sc || '';
-  const rows = P.map(p => { const ch = evaluateChoi(p, cs, dept, col), na = p.gyogwa ? susiNaesin(susiRules, so.naesin || {}, p) : null;
+  const rows = P.map(p => { const ch = evaluateChoi(p, cs, dept, col), na = p.gyogwa ? susiNaesin(susiRules, so.naesin || {}, p, dept) : null;
     return `<div class="item"><div class="top"><div><span class="tag">${esc(p.category)}</span><span class="name">${esc(p.univ)} ${esc(p.type)}</span></div><button class="addapp" data-id="${p.id}">지원 목록에 담기</button></div>
     <div>수능최저: <b class="${ch.ok === true ? 'ok' : ch.ok === false ? 'err' : ''}">${esc(ch.label)}</b></div>
     ${na ? `<div>학생부(교과) 반영 점수: ${na.status === 'ok' ? `<b>${na.score.toFixed(na.digits || 2)}</b> / ${na.max}` : esc(na.label)}</div>` : `<div class="muted">${esc(p.noGyogwaNote || '교과 점수 환산 없음(서류·논술 등 다른 평가 중심)')}</div>`}
