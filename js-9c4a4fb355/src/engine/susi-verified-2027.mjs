@@ -15,8 +15,49 @@ const missing='반영 학년의 교과 및 과목별 성적을 확인해 주세�
 const graduation='졸업 여부를 확인해 주세요.';
 const years=['1','2','3'];
 
+const educationKinds=new Set(['seoul-edu','gyeongin-edu','gwangju-edu']);
+const educationPoints=[8,7,6,5,4,3,2,1,0];
+const gwangjuPoints=[100,95,90,85,80,75,70,40,0];
+const eduAchievement=['A','B','C','D','E'];
+const terms=['1-1','1-2','2-1','2-2','3-1','3-2'];
+
+function educationGyogwa(program,input) {
+  const rule=program.gyogwa;
+  if (typeof input.graduated!=='boolean') return hold(graduation);
+  const seoul=rule.kind==='seoul-edu';
+  if (seoul&&input.graduated) return hold('학교장추천은 해당 학년도 국내 고교 졸업예정자 전형입니다.');
+  if (input.completeTranscript!==true) return hold('반영 대상 전 과목 입력 여부를 확인해 주세요.');
+  const included=terms.slice(0,input.graduated?6:5);
+  const supplied=input.subjects??[];
+  if (supplied.some(x=>!terms.includes(x.term))) return hold('과목별 학기를 확인해 주세요.');
+  const rows=supplied.filter(x=>included.includes(x.term));
+  if (rows.some(x=>!Number.isInteger(x.credit)||x.credit<1||
+      (!validGrade(x.grade)&&(!eduAchievement.includes(x.achievement)||(['D','E'].includes(x.achievement)&&!x.professional))))) {
+    return hold('석차등급 또는 성취도, 이수단위 및 5단계 성취평가 구분을 확인해 주세요.');
+  }
+  if (included.some(term=>!rows.some(x=>x.term===term))) return hold('해당 반영 학기의 교과 성적을 확인해 주세요.');
+  if (seoul&&rows.some(x=>x.professional&&!x.achievementOnly)) return hold('전문교과가 진로선택인지 별도 성취평가 과목인지 확인해 주세요.');
+  const gwangju=rule.kind==='gwangju-edu';
+  const values=gwangju?gwangjuPoints:educationPoints;
+  const achievement=gwangju?[95,85,75,40,0]:[8,6,4,2,0];
+  const point=x=>validGrade(x.grade)?values[x.grade-1]:achievement[eduAchievement.indexOf(x.achievement)];
+  const average=xs=>sum(xs.map(x=>point(x)*x.credit))/sum(xs.map(x=>x.credit));
+  let score;
+  if (seoul) {
+    const isCareer=x=>!validGrade(x.grade)&&!x.achievementOnly;
+    const main=rows.filter(x=>!isCareer(x)), career=rows.filter(isCareer);
+    if (!main.length||!career.length) return hold('비진로 교과와 진로선택 양쪽의 성적이 필요합니다.');
+    score=round(500+25*average(main),4)+round(80+2.5*average(career),4);
+  } else {
+    score=gwangju?average(rows):(600+50*average(rows))*.7;
+  }
+  return {status:'ok',score:round(score,rule.digits),max:rule.max,digits:rule.digits,source:program.source,
+    scoreLabel:gwangju?'교과 산출 척도':'교과 성분',note:'전형 총점 보류 — '+rule.component};
+}
+
 export function verifiedGyogwa(program,input,dept) {
   const rule=program.gyogwa;
+  if (educationKinds.has(rule.kind)) return educationGyogwa(program,input);
   if (rule.hold) return hold(rule.hold);
   if (rule.graduateTerms&&typeof input.graduated!=='boolean') return hold(graduation);
   if (input.completeTranscript!==true) return hold('반영 대상 전체 과목이 입력되었는지 확인해 주세요.');
@@ -130,6 +171,15 @@ export function verifiedChoi(program,stu,dept) {
   const names=entries.slice(2).map(t=>subjectKey(t?.sub));
   if (!validGrade(stu.en)||entries.some(x=>!validGrade(x?.g)||x.gradeInferred===true)||
       names.some(n=>!permitted.has(n))||names[0]===names[1]) return hold('성적표 등급과 서로 다른 사탐·과탐 두 과목을 확인해 주세요.');
+  if (rule.min==='seoul-edu'||rule.min==='gyeongin-edu') {
+    if (!validGrade(stu.hi)||stu.absentAreas?.some(k=>['ko','ma','en','hi','t1','t2'].includes(k))) return hold('필수 응시 영역과 한국사 성적표 등급을 확인해 주세요.');
+    const seoul=rule.min==='seoul-edu';
+    const tam=seoul?(stu.t1.g+stu.t2.g)/2:Math.min(stu.t1.g,stu.t2.g);
+    const grades=[stu.ko.g,stu.ma.g,stu.en,tam].sort((a,b)=>a-b);
+    const total=sum(grades.slice(0,seoul?2:4));
+    const ok=total<=(seoul?6:14)&&(!seoul||stu.hi<=4);
+    return {status:'ok',ok,label:(seoul?'2':'4')+'영역 합 '+total+' (기준 '+(seoul?6:14)+') · 한국사 '+stu.hi+'등급 — '+(ok?'충족':'미충족')};
+  }
   const math=subjectKey(stu.ma.sel);
   if(rule.min==='jesus'&&!['확률과통계','미적분','기하'].includes(math)) return hold('수학 선택과목을 확인해 주세요.');
   const rest=[stu.ko.g,stu.en,Math.min(stu.t1.g,stu.t2.g)].sort((a,b)=>a-b);
