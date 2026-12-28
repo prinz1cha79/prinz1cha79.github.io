@@ -99,7 +99,7 @@ void adjustedGrade;
 export function parseSubjectLines(text) {
   return String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map((l, i) => { const [g, c, ...rest] = l.split(/[,\t\s]+/); const credit = Number(c), name = '과목' + (i + 1);
     if (/^[ABC]$/i.test(g)) { const o = { name, achievement: g.toUpperCase(), credit }; if (rest.length >= 3) o.ratio = rest.slice(0, 3).map(Number); return o; }
-    const o = { name, grade: Number(g), credit }; if (rest.length && rest[0] !== '' && Number.isFinite(Number(rest[0]))) o.raw = Number(rest[0]); if (rest[1] === '수' || /^m(ath)?$/i.test(rest[1] || '')) o.math = true; return o; });
+    const o = { name, grade: Number(g), credit }; if (rest.length && rest[0] !== '' && Number.isFinite(Number(rest[0]))) o.raw = Number(rest[0]); if (/^(수|수학|m|math)$/i.test(rest[1] || '')) o.math = true; return o; });
 }
 // 과목 한 줄 문자열(입력 줄과 같은 형식으로 되돌림)
 export function subjectLineText(x) { return x.achievement ? [x.achievement, x.credit, ...(x.ratio || [])].join(',') : [x.grade, x.credit, ...(x.raw != null ? [x.raw] : []), ...(x.math ? ['수'] : [])].join(','); }

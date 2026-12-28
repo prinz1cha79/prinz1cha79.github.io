@@ -58,7 +58,7 @@ function openEdit(id) {
   const inp = (n, v, w = 72) => `<input name="${n}" aria-label="${n}" type="number" step="any" value="${v ?? ''}" style="width:${w}px">`;
   box.innerHTML = `<h2>${esc(s.name)} 수정</h2><form id="fm"><div class="row"><label>영어 등급 ${inp('en', u.en, 64)}</label><label>한국사 등급 ${inp('hi', u.hi, 64)}</label><label>내신 평균등급 ${inp('avg', s.naesin && s.naesin.avgGrade, 72)}</label></div>
   ${[['국어', 'ko', KO_SEL, 'sel', u.ko], ['수학', 'ma', MA_SEL, 'sel', u.ma], ['탐구1', 't1', TAM_SUB, 'sub', u.t1], ['탐구2', 't2', TAM_SUB, 'sub', u.t2]].map(([lab, k, list, key, o]) => `<div class="row"><b style="min-width:52px">${lab}</b>${sel(k + '_' + key, list, o[key])}<label>표준 ${inp(k + '_s', o.s)}</label><label>백분위 ${inp(k + '_p', o.p)}</label></div>`).join('')}
-  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 또는 수학 2,4,92,수) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
+  <label>과목별 내신(한 줄에 한 과목: 등급,단위수 / 예: 2,4 · 진로선택은 A,3 · 서강 성취비율 A,3,40,30,30 · 외대 원점수 2,4,92 · 수학 과목은 끝에 수를 붙여 2,4,92,수) — 수시 교과 환산용<textarea name="subs" rows="4" style="width:100%">${esc(((s.naesin && s.naesin.subjects) || []).map(subjectLineText).join('\n'))}</textarea></label>
   <label>미인정(무단) 결석일수(중앙대 출결 환산용, 선택) ${inp('absent', s.naesin && s.naesin.absent, 64)}</label>
   <div class="row"><button class="pri">저장</button><span id="emsg" class="err" role="alert"></span></div></form>`;
   $('#fm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), n = k => +f.get(k);

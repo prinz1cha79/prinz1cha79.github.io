@@ -28,7 +28,9 @@ export function extraGyogwa(program, naesin) {
   }
   if (m === 'sogang-gyogwa') {
     if (!L.length) return hold('과목별 등급·단위수 입력이 필요합니다');
-    if (!C.length || C.some(x => !Array.isArray(x.ratio) || x.ratio.length !== 3 || x.ratio.some(v => !(v >= 0)))) return hold('계산 보류 — 진로선택 과목마다 "성취도,단위수,A비율,B비율,C비율"(예: A,3,40,30,30) 입력이 필요합니다(성취비율은 학교생활기록부 과목별 성취도 분포)');
+    const bad = C.filter(x => !Array.isArray(x.ratio) || x.ratio.length !== 3 || x.ratio.some(v => !(v >= 0)));
+    if (!C.length) return hold('계산 보류 — 진로선택 과목(성취도 A·B·C)이 없습니다. 서강대 비율계산은 진로선택 줄마다 "성취도,단위수,A비율,B비율,C비율"(예: A,3,40,30,30)을 넣어야 계산됩니다');
+    if (bad.length) return hold('계산 보류 — 모든 진로선택 줄에 성취비율을 넣어야 계산됩니다. 비율이 없는 줄: ' + bad.map(x => x.name || '진로선택').join('·') + ' → "성취도,단위수,A비율,B비율,C비율"(예: A,3,40,30,30)로 고쳐 주세요');
     const avg = r(sum(L, x => x.grade * x.credit) / sum(L, x => x.credit), 4), s1 = r((10 - avg) * 100, 2);
     const conv = x => { const i = 'ABC'.indexOf(x.achievement); return x.ratio[i] / 2 + sum(x.ratio.slice(i + 1), v => v); };
     const s2 = Math.min(100, r(sum(C, conv) / 2, 2));

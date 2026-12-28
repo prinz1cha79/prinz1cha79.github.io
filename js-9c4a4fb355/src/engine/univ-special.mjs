@@ -66,4 +66,14 @@ export function yonseiConvert(unit, stu, ds, h) {
   R.conv = r4(sum * y.mult - hist); R.parts = { sum: r4(sum), eng, hist };
   R.notes.push('연세대 수능 반영점수(' + (sc.total || 950) + '점 환산). 학생부 점수(교과 최대 50점)는 포함하지 않음'); return R;
 }
-export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert };
+// 충북대: 영역별 [기본점수(800×비율) + (취득 표준점수/전국 최고 표준점수)×실질반영점수(200×비율)], 탐구 2과목은 표준점수 합/최고점 합, 영어는 [기본 + 등급점수×실질/10]. 총점 소수 셋째 자리에서 반올림.
+export function chungbukConvert(unit, stu, ds) {
+  const sc = unit.scoring, ra = sc.ratio, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
+  const mx = (ds && ds.mx) || {}, nm = s => String(s || '').replace(/\s|·|ㆍ/g, '').replace(/Ⅰ/g, 'I').replace(/Ⅱ/g, 'II');
+  const mK = mx['국어'], mM = mx['수학'], m1 = mx[nm(stu.t1.sub)], m2 = mx[nm(stu.t2.sub)], e = (sc.englishTable || [])[stu.en - 1];
+  if (!(mK && mM && m1 && m2) || e == null) return { ...R, status: 'unsupported', reasons: ['전국 최고 표준점수(국어·수학·탐구 과목)와 영어 등급이 필요합니다'] };
+  const v = { ko: (stu.ko.s || 0) / mK, ma: (stu.ma.s || 0) / mM, ta: ((stu.t1.s || 0) + (stu.t2.s || 0)) / (m1 + m2), en: e / 10 };
+  R.conv = Math.round((800 + 2 * (ra.ko * v.ko + ra.ma * v.ma + ra.ta * v.ta + ra.en * v.en)) * 100 + 1e-9) / 100;
+  R.notes.push('충북대 수능 반영점수(1,000점, 기본점수 800 포함). 한국사는 응시만 확인'); return R;
+}
+export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert, chungbuk: chungbukConvert };
