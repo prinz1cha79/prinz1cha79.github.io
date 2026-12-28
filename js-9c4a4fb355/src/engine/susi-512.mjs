@@ -53,6 +53,32 @@ export function extra512(program, naesin) {
     const avg = r(wavg(L, x => x.grade), 2);
     return ok(r(g.max - (avg - 1) * g.step, 2), `평균 석차등급 ${avg}.`);
   }
+  if (g.kind === 'kj') {   // 국립공주대: 변환점수(8~0) 평균(둘째 자리)×50+500 + 진로선택 평균(A5·B3·C1). 반영 이수단위 100 미만이면 ×0.9
+    const avg = r(wavg(L, P), 2), car = C.length ? r(sum(C, CP) / C.length, 2) : 0;
+    const credits = sum(L.concat(C), x => x.credit), k = credits < g.minCredit ? 0.9 : 1;
+    if (k < 1 && !tagged(L.concat(C))) return hold(NEED_TAG);
+    return ok(r((avg * 50 + 500 + car) * k, 2), `변환점수 평균 ${avg} + 진로 가산 ${car}${k < 1 ? ` · 반영 이수단위 ${credits}(100 미만)라 ×0.9` : ''}.`);
+  }
+  if (g.kind === 'pk') {   // 국립부경대: 반영교과 평균등급(다섯째 자리 버림) - 진로 차감등급 → 등급별 점수표 사이를 직선 보간. 이수단위 60 미만이면 5점 삭감
+    const all9 = all.filter(x => x.grade >= 1 && x.grade <= 9), ach = all.filter(x => /^[ABC]$/.test(x.achievement || ''));
+    if (!tagged(all9) || !tagged(ach)) return hold(NEED_TAG);
+    const inSet = x => g.groups.includes(x.g);
+    const unsure = all9.filter(x => !inSet(x) && x.common === undefined && ['사', '과', '한'].includes(x.g));
+    if (unsure.length) return hold('계산 보류 — 이 계열은 공통과목만 반영하는 교과가 있습니다. 과목명(통합사회·통합과학·한국사 등)을 함께 넣어 주세요');
+    const gl = all9.filter(x => inSet(x) || x.common === true);
+    if (!gl.length) return needL();
+    const base = cut(wavg(gl, x => x.grade), 4), car = ach.filter(inSet);
+    const pts = x => x.credit / 5 * { A: 2, B: 1.5, C: 1 }[x.achievement];
+    const heavy = x => g.heavy && ['수', '과'].includes(x.g) && /기하|(Ⅱ|II)\s*$/.test(x.name || '');
+    const unknown = x => g.heavy && ['수', '과'].includes(x.g) && (!x.name || /^과목\d+$/.test(x.name));
+    const lo = r(sum(car, x => pts(x) * (heavy(x) ? 1.5 : 1)), 5), hi = r(sum(car, x => pts(x) * (heavy(x) || unknown(x) ? 1.5 : 1)), 5);
+    const down = v => v >= g.cuts[0] - 1e-9 ? 0.2 : v >= g.cuts[1] - 1e-9 ? 0.1 : 0;
+    if (down(lo) !== down(hi)) return hold('계산 보류 — 진로선택 가중치(기하·과학Ⅱ 1.5)에 따라 결과가 달라집니다. 진로선택 과목명을 넣어 주세요');
+    const grade = Math.max(1, r(base - down(lo), 5)), i = Math.min(Math.floor(grade) - 1, 7), t = g.table;
+    const credits = sum(gl, x => x.credit);
+    const score = cut(t[i] - (grade - (i + 1)) * (t[i] - t[i + 1]) - (credits < 60 ? 5 : 0), 3);
+    return ok(score, `반영등급 ${grade}(교과 ${base} - 진로 ${down(lo)})${credits < 60 ? ' · 이수단위 60 미만 5점 삭감' : ''}.`);
+  }
   if (g.kind === 'hs') {   // 반영교과 과목의 배점 단위 가중 평균÷5×100 + 이수단위 합×0.05, 상한 100. choose 는 점수가 높은 교과.
     if (!tagged(L)) return hold(NEED_TAG);
     const member = k => x => k === '사' ? ['사', '한'].includes(x.g) : x.g === k;
@@ -102,6 +128,42 @@ export function extra512(program, naesin) {
     if (g.careerTop) cs = cs.slice().sort((a, b) => CP(b) - CP(a) || b.credit - a.credit).slice(0, g.careerTop);
     const v = wavg(L.concat(cs), x => x.grade ? P(x) : CP(x));
     return ok(r(r(v, g.avgRound ?? 9) * (g.mult || 1), g.round ?? 2));
+  }
+  if (g.kind === 'split') {   // 석차등급 평균×(genMax/100) + 진로 성취도 평균×(careerMax/100). 진로가 없으면 석차등급만으로 총점
+    if (g.needTag && !tagged(all.filter(x => x.grade >= 1 || /^[ABC]$/.test(x.achievement || '')))) return hold(NEED_TAG);
+    const gen = wavg(L, P), car = C.length ? wavg(C, CP) : null;
+    const v = car == null ? gen * (g.genMax + g.careerMax) / 100 : gen * g.genMax / 100 + car * g.careerMax / 100;
+    return ok(r(v, g.round ?? 2), car == null ? '진로선택 성취도가 없어 석차등급 과목만 1,000점으로 환산.' : `석차등급 평균 ${r(gen, 2)} · 진로 평균 ${r(car, 2)}.`);
+  }
+  if (g.kind === 'kku') {   // 건국대(글로컬): 기준점수 단위 가중 평균×100. 반영 70단위 이하면 ×0.96 − (70 − 단위)×0.002. 광역계는 인문·자연 중 높은 값
+    const ach = all.filter(x => !(x.grade >= 1) && /^[ABC]$/.test(x.achievement || '')), num = all.filter(x => x.grade >= 1 && x.grade <= 9);
+    if (!tagged(num.concat(ach))) return hold(NEED_TAG);
+    const vals = [];
+    for (const set of g.sets) {
+      const gl = num.filter(x => set.includes(x.g)), al = ach.filter(x => set.includes(x.g));
+      if (al.some(x => x.achievement !== 'A')) return hold('계산 보류 — 석차등급이 없는 과목의 성취도 B·C는 성취도별 학생비율로 등급을 매기는데, 비율 입력이 없습니다');
+      const list = gl.concat(al);
+      if (!list.length) return needL();
+      const credits = sum(list, x => x.credit), v = wavg(list, x => (x.grade ? P(x) : g.points[1])) * 100;
+      vals.push({ v: credits <= 70 ? v * 0.96 - (70 - credits) * 0.002 : v, credits });
+    }
+    const best = vals.sort((a, b) => b.v - a.v)[0];
+    return ok(r(best.v, 3), best.credits <= 70 ? `반영 ${best.credits}단위(70 이하)라 ×0.96 차감식을 적용.` : '');
+  }
+  if (g.kind === 'wise') {   // 동국대(WISE): 등급점수(진로는 성취도 점수) 단위 평균(셋째 자리 반올림, 100 상한)×10×이수단위 가중치
+    const list = all.filter(x => (x.grade >= 1 && x.grade <= 9) || /^[ABC]$/.test(x.achievement || ''));
+    if (!tagged(list)) return hold(NEED_TAG);
+    const use = list.filter(x => g.groups.includes(x.g));
+    if (use.length < g.minSubjects) return hold(`계산 보류 — 반영교과 과목이 ${use.length}개입니다(${g.minSubjects}과목 미만은 사정 제외)`);
+    const val = x => (x.grade ? P(x) : CP(x));
+    let extra = 0;
+    for (const re of g.bonusNames || []) {
+      const hit = use.filter(x => re === 'bio2' ? /생명과학\s*(Ⅱ|II)\s*$/.test(x.name || '') : /^화학\s*(Ⅱ|II)\s*$/.test(x.name || ''));
+      if (hit.length) extra += Math.max(...hit.map(val)) * 0.05;
+    }
+    const credits = sum(use, x => x.credit), avg = Math.min(100, r((sum(use, x => val(x) * x.credit) + extra) / credits, 2));
+    const k = credits >= 90 ? 1 : credits >= 60 ? 0.98 : 0.97;
+    return ok(r(avg * 10 * k, 2), `등급점수 평균 ${avg} · 반영 ${credits}단위(가중치 ${k}).`);
   }
   if (g.kind === 'swu') {
     const credits = sum(L, x => x.credit);

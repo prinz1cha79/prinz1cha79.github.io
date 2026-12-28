@@ -1,5 +1,5 @@
 // 대학 전용 산식(요강 산출식을 그대로 옮긴 것). 숫자는 이 함수만 만든다.
-import { pctConvert, ssuConvert, skkuConvert, wsumConvert } from './jeongsi-pct.mjs';
+import { pctConvert, ssuConvert, skkuConvert, ericaConvert, kusConvert, kkumedConvert, wsumConvert } from './jeongsi-pct.mjs';
 const isSci = s => /물리|화학|생명|지구/.test(s || '');
 const r3 = v => Math.round((v + 1e-9) * 1000) / 1000;
 // 홍익대 서울(수능우수자전형): 수능 반영점수 = Σ(영역별 반영비율 × 점수) + 한국사 가산.
@@ -13,7 +13,8 @@ export function hongikConvert(unit, stu) {
   const eng = (sc.englishTable || [])[stu.en - 1], hist = (sc.historyTable || [])[stu.hi - 1];
   if (eng == null || hist == null) return { ...R, status: 'unsupported', reasons: ['영어·한국사 등급이 필요합니다'] };
   let sum;
-  if (/택\s*2/.test(sc.area || '')) { const top = Object.entries({ 국: v.국, 수: v.수, 탐: v.탐 }).sort((a, b) => b[1] - a[1]).slice(0, 2); sum = top.reduce((a, [, x]) => a + x * ra.ko / 100, 0) + eng * ra.en / 100; R.sel = top.map(x => x[0]); }
+  if (/국수\s*택\s*1/.test(sc.area || '')) { const k = v.국 >= v.수 ? '국' : '수'; sum = v[k] * ra.ko / 100 + v.탐 * ra.ta / 100 + eng * ra.en / 100; R.sel = [k, '탐', '영']; }
+  else if (/택\s*2/.test(sc.area || '')) { const top = Object.entries({ 국: v.국, 수: v.수, 탐: v.탐 }).sort((a, b) => b[1] - a[1]).slice(0, 2); sum = top.reduce((a, [, x]) => a + x * ra.ko / 100, 0) + eng * ra.en / 100; R.sel = top.map(x => x[0]); }
   else { sum = v.국 * ra.ko / 100 + v.수 * ra.ma / 100 + v.탐 * ra.ta / 100 + eng * ra.en / 100; R.sel = ['국', '수', '탐', '영']; }
   R.conv = r3(sum + hist); R.parts = { base: sum, addH: hist }; R.notes.push('홍익대 산식: 탐구는 2과목 표준점수 합, 영어·한국사는 환산표'); return R;
 }
@@ -77,4 +78,4 @@ export function chungbukConvert(unit, stu, ds) {
   R.conv = Math.round((800 + 2 * (ra.ko * v.ko + ra.ma * v.ma + ra.ta * v.ta + ra.en * v.en)) * 100 + 1e-9) / 100;
   R.notes.push('충북대 수능 반영점수(1,000점, 기본점수 800 포함). 한국사는 응시만 확인'); return R;
 }
-export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert, chungbuk: chungbukConvert, pct: pctConvert, ssu: ssuConvert, skku: skkuConvert, wsum: wsumConvert };
+export const SPECIAL = { hongik: hongikConvert, sogang: sogangConvert, khu: khuConvert, yonsei: yonseiConvert, chungbuk: chungbukConvert, pct: pctConvert, ssu: ssuConvert, skku: skkuConvert, erica: ericaConvert, kus: kusConvert, kkumed: kkumedConvert, wsum: wsumConvert };

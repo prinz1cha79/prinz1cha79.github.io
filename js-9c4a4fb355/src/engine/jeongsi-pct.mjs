@@ -103,6 +103,71 @@ export function ssuConvert(unit, stu, ds, h) {
   return R;
 }
 
+// 한양대(ERICA) 2027 정시: 국어·수학 = 표준점수÷최고점×반영점수, 탐구 = (변환표준점수1+2, 가산 대상 과목은 3% 더함)÷(변환 최고점×2)×반영점수,
+// 영어 = 등급 환산점수×반영점수÷100, 한국사 = 가산점. 입학처 계산기와 같이 총점만 소수 셋째 자리로 반올림한다. 배점은 unit.scoring.er(자료).
+export function ericaConvert(unit, stu, ds, h) {
+  const sc = unit.scoring, s = sc.er, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
+  const no = m => ({ ...R, status: 'unsupported', reasons: [m] });
+  const b = ds.bv && ds.bv[sc.bv.key], mx = ds.mx || {};
+  if (!b || !mx['국어'] || !mx['수학']) return no('변환표준점수 표 또는 표준점수 최고점이 자료에 없어 계산하지 않습니다');
+  const eng = sc.englishTable[stu.en - 1], hist = sc.historyTable[stu.hi - 1];
+  if (eng == null || hist == null) return no('영어·한국사 등급이 필요합니다');
+  if (stu.ko.s == null || stu.ma.s == null) return no('국어·수학 표준점수가 필요합니다');
+  const tv = [stu.t1, stu.t2].map(t => {
+    if (!t || !t.sub) return null;
+    const v = h.bvLookup(b, t.p).v;
+    return v == null ? null : v * (s.bonus && isSci(t.sub) === (s.bonus === 'sci') ? 1.03 : 1);
+  });
+  if (tv.some(v => v == null)) return no('탐구 2과목 백분위가 필요합니다');
+  const top = h.bvLookup(b, 100).v;
+  const total = stu.ko.s / mx['국어'] * s.ko + stu.ma.s / mx['수학'] * s.ma + eng * s.en / 100 + (tv[0] + tv[1]) / (top * 2) * s.ta + hist;
+  R.conv = Math.round(total * 1000 + 1e-7) / 1000;
+  R.sel = ['국', '수', '영', '탐']; R.parts = { base: total - hist, addH: hist };
+  if (s.bonus) R.notes.push((s.bonus === 'sci' ? '과학' : '사회') + '탐구 과목당 3% 가산');
+  return R;
+}
+
+// 고려대(세종) 2027 정시: (국·수 표준점수, 영어 등급점수, 탐구 변환표준점수 합+과탐 가산)의 비율합 ÷ 각 최고점의 비율합 × 반영총점.
+// 탐구 합은 가산을 넣어도 최고점의 2배를 넘지 않는다. 반올림 규정이 없어 소수 셋째 자리까지 보인다. 비율은 unit.scoring.kus(자료).
+export function kusConvert(unit, stu, ds, h) {
+  const sc = unit.scoring, s = sc.kus, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
+  const no = m => ({ ...R, status: 'unsupported', reasons: [m] });
+  const b = ds.bv && ds.bv[sc.bv.key], mx = ds.mx || {};
+  if (!b || !mx['국어'] || !mx['수학']) return no('변환표준점수 표 또는 표준점수 최고점이 자료에 없어 계산하지 않습니다');
+  const eng = sc.englishTable[stu.en - 1];
+  if (eng == null) return no('영어 등급이 필요합니다');
+  if (stu.ko.s == null || stu.ma.s == null) return no('국어·수학 표준점수가 필요합니다');
+  const tv = [stu.t1, stu.t2].map(t => {
+    if (!t || !t.sub) return null;
+    const v = h.bvLookup(b, t.p).v;
+    return v == null ? null : v * (s.sci && isSci(t.sub) ? 1.03 : 1);
+  });
+  if (tv.some(v => v == null)) return no('탐구 2과목 백분위가 필요합니다');
+  const top = h.bvLookup(b, 100).v;
+  const a = stu.ko.s * s.ko + stu.ma.s * s.ma + eng * s.en + Math.min(tv[0] + tv[1], top * 2) * s.ta;
+  const full = mx['국어'] * s.ko + mx['수학'] * s.ma + 100 * s.en + top * 2 * s.ta;
+  R.conv = Math.round(a / full * s.total * 1000 + 1e-7) / 1000;
+  R.sel = ['국', '수', '영', '탐']; R.parts = { base: R.conv };
+  R.notes.push((s.sci ? '과학탐구 과목당 3% 가산 · ' : '') + '반올림 자릿수는 요강에 없어 셋째 자리까지 보입니다');
+  return R;
+}
+
+// 건국대(글로컬) 2027 정시 의예과: 국·수 = 표준점수÷전국 최고×배점, 영어 = 등급 환산÷1등급 환산×200, 과탐 = 과목별 (표준점수÷과목 최고) 평균×300.
+export function kkumedConvert(unit, stu, ds) {
+  const sc = unit.scoring, R = { status: 'ok', conv: null, notes: [], warns: [], reasons: [] };
+  const no = m => ({ ...R, status: 'unsupported', reasons: [m] });
+  const mx = ds.mx || {}, key = s => String(s || '').replace(/\s/g, '').replace(/Ⅱ$/, 'II').replace(/Ⅰ$/, 'I');
+  const eng = sc.englishTable[stu.en - 1];
+  if (eng == null) return no('영어 등급이 필요합니다');
+  if (stu.ko.s == null || stu.ma.s == null || !mx['국어'] || !mx['수학']) return no('국어·수학 표준점수가 필요합니다');
+  const t = [stu.t1, stu.t2].map(x => (x && x.s != null && mx[key(x.sub)] ? x.s / mx[key(x.sub)] : null));
+  if (t.some(v => v == null)) return no('과학탐구 2과목의 과목명과 표준점수가 필요합니다');
+  const total = stu.ko.s / mx['국어'] * 200 + stu.ma.s / mx['수학'] * 300 + eng / sc.englishTable[0] * 200 + (t[0] + t[1]) / 2 * 300;
+  R.conv = Math.round(total * 1000 + 1e-7) / 1000; R.sel = ['국', '수', '영', '탐']; R.parts = { base: R.conv };
+  R.notes.push('반올림 자릿수는 요강에 없어 셋째 자리까지 보입니다');
+  return R;
+}
+
 // 성균관대 2027 정시 일반계열: 계수식 여러 개 중 높은 점수(우수 영역 우대). 국·수는 표준점수 또는 백분위, 영어는 등급 환산, 탐구는 자체 변환표준점수(또는 백분위),
 // 과탐·미적분 3% 가산, 각 연산마다 소수 셋째 자리에서 반올림, 한국사 감점. 계수·환산표·가산 대상은 unit.scoring.sk(자료)에 있다.
 const rr = v => Math.round(v * 100 + 1e-7) / 100;

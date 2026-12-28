@@ -26,6 +26,13 @@ export function evaluateChoi(program, stu, dept = '', college = '') {
   for (const a of rule.areas) if (g[a] == null) miss.push(a);
   if (rule.hanguksaMax != null && stu.hi == null) miss.push('한국사');
   if (miss.length) return { status: 'need-input', ok: null, label: '입력 필요: ' + miss.join(', ') };
+  if (rule.statDown && /확/.test((stu.ma && stu.ma.sel) || '') && g.수 != null) g.수 += rule.statDown;   // 확률과 통계는 수학 등급을 낮춰 본다
+  if (rule.any) {   // 여러 조건 중 하나라도 맞으면 충족
+    const res = rule.any.map(a => { const m = a.must || []; const v = m.reduce((t, x) => t + g[x], 0) + sumLowest(a.areas.filter(x => !m.includes(x)).map(x => g[x]), a.pick - m.length); return { ...a, v, ok: v <= a.maxSum }; });
+    const hit = res.find(x => x.ok) || res[0];
+    return { status: 'ok', ok: hit.ok, sum: hit.v, maxSum: hit.maxSum, pick: hit.pick, hanguksa: stu.hi, hanguksaMax: null, detail: g,
+      label: `${res.map(x => `${x.must.join('·')} 포함 ${x.pick}개 합 ${x.v}(기준 ${x.maxSum})`).join(' 또는 ')} → ${hit.ok ? '충족' : '미충족'}${rule.note ? ' · 참고: ' + rule.note : ''}` };
+  }
   const must = rule.must || []; const rest = rule.areas.filter(a => !must.includes(a)).map(a => g[a]);
   const sum = must.reduce((t, a) => t + g[a], 0) + sumLowest(rest, rule.pick - must.length);
   const sumOk = rule.eachMax != null ? sumLowest(rest, rule.pick - must.length) >= 0 && rest.slice().sort((a, b) => a - b).slice(0, rule.pick - must.length).every(v => v <= rule.eachMax) && must.every(a => g[a] <= rule.eachMax) : sum <= rule.maxSum, hOk = rule.hanguksaMax == null || stu.hi <= rule.hanguksaMax;
